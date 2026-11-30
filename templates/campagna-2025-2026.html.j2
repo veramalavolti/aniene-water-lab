@@ -148,6 +148,39 @@
   </div>
 </section>
 
+{# Le osservazioni naturalistiche: stanno dopo i dati chimici perché sono
+   l'altra metà della stessa domanda, non un'appendice. Il testo a sinistra,
+   una sola fotografia di spalla per alleggerire. #}
+<section class="sezione sezione-chiara" id="natura">
+  <div class="contenitore">
+    {{ parti.testa_doppia(c.gommone.natura.etichetta, c.gommone.natura.titolo, c.gommone.natura.intro) }}
+    <div class="testo-lato">
+      <div>
+        {{ parti.paragrafi(c.gommone.natura.paragrafi) }}
+        <div class="natura-voci">
+          {% for v in c.gommone.natura.voci %}
+          <article>
+            <h3>{{ v.titolo }}</h3>
+            <p>{{ v.testo|t }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="spalla">
+        <figure class="natura-foto">
+          {% set d = dimensioni(c.gommone.natura.foto) %}
+          <img src="assets/img/{{ c.gommone.natura.foto }}" alt="{{ c.gommone.natura.foto_descrizione }}"
+               loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
+          <figcaption>{{ c.gommone.natura.foto_descrizione }}</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="nota">
+      <p><b>{{ c.gommone.natura.pressioni.titolo }}.</b> {{ c.gommone.natura.pressioni.testo|t }}</p>
+    </div>
+  </div>
+</section>
+
 <section class="sezione">
   <div class="contenitore">
     {{ parti.testa('Come', c.gommone.metodologia.titolo) }}

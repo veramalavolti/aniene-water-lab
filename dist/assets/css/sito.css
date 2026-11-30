@@ -1491,6 +1491,30 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 /* dentro le schede bianche il grassetto torna scuro, altrimenti sparisce */
 .fww-passi .passo { --grassetto: var(--teal); }
 
+/* ------------------------------------------- le osservazioni naturalistiche
+   Le voci sono brevi e tutte della stessa forma: un elenco di blocchi separati
+   da una riga, non schede riquadrate, perché accompagnano il testo e non
+   devono pesare quanto le schede dei parametri. */
+.natura-voci { display: grid; gap: 1.1rem; margin-top: 1.8rem; }
+.natura-voci article {
+  padding-left: 1.1rem; border-left: 3px solid var(--lime-dark);
+}
+.natura-voci h3 {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .01em;
+  color: var(--teal); margin-bottom: .25rem;
+}
+.natura-voci p { color: var(--text-dim); margin: 0; }
+
+/* La fotografia di spalla: quadrata e non troppo alta, altrimenti un verticale
+   da 1050x1400 occupa da solo tutta la colonna. L'inquadratura tiene i nidi,
+   che stanno nella metà alta. */
+.natura-foto img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; }
+
+@media (max-width: 900px) {
+  .natura-foto img { aspect-ratio: 16 / 10; object-position: center 40%; }
+}
+
 /* ------------------------------------------------- il percorso a tappe
    Le tappe in fila, unite da una linea che si colora fino a dove siamo
    arrivati, e sotto una tappa per volta. */

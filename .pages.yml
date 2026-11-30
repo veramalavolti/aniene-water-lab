@@ -648,6 +648,29 @@ content:
                   - { name: data, label: Data, type: string }
                   - { name: punti, label: Punti, type: text }
               - { name: chiusura, label: Paragrafi di chiusura, type: text, list: true }
+          - name: natura
+            label: "Sezione: le osservazioni naturalistiche"
+            type: object
+            fields:
+              - { name: etichetta, label: Sopratitolo, type: string }
+              - { name: titolo, label: Titolo, type: string }
+              - { name: intro, label: Testo introduttivo, type: text }
+              - { name: paragrafi, label: Paragrafi, type: text, list: true }
+              - { name: foto, label: Fotografia, type: image, options: { media: fotografie, path: foto } }
+              - { name: foto_descrizione, label: Didascalia della fotografia, type: text }
+              - name: voci
+                label: Che cosa si osserva
+                type: object
+                list: true
+                fields:
+                  - { name: titolo, label: Titolo, type: string }
+                  - { name: testo, label: Testo, type: text }
+              - name: pressioni
+                label: Riquadro sulle pressioni
+                type: object
+                fields:
+                  - { name: titolo, label: Titolo, type: string }
+                  - { name: testo, label: Testo, type: text }
           - name: metodologia
             label: Metodologia
             type: object

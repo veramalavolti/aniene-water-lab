@@ -449,6 +449,94 @@ gommone:
         hanno comunque una combinazione molto forte: per esempio Lanificio a
         febbraio, Settecamini a maggio, Longarina e Tor Cervara a maggio, per i
         quali manca però il dato sull'ossigeno.
+  # Quello che il gommone vede e nessun kit misura: lo stato dell'ecosistema
+  # intorno all'acqua. Viene dal capitolo sulle osservazioni naturalistiche
+  # della relazione delle campagne in gommone 2025-2026.
+  natura:
+    etichetta: Oltre la chimica
+    titolo: Il fiume visto da vicino
+    intro: >-
+      Le analisi dicono che cosa c'è nell'acqua. Percorrere lo stesso tratto in
+      stagioni diverse dice **come sta il fiume intorno all'acqua**: la fascia
+      di vegetazione, gli animali che la usano, la forma delle sponde, le
+      pressioni che la stringono.
+    paragrafi:
+      - >-
+        Sono i **bioindicatori**: organismi e habitat che raccontano una
+        condizione che nessun reagente misura. Una garzaia attiva, un nido
+        scavato nell'argilla, un tratto di riva ghiaiosa dove gli uccelli
+        cercano larve dicono che quel pezzo di fiume funziona ancora come
+        ambiente di alimentazione, rifugio e riproduzione.
+      - >-
+        Dal gommone si raggiungono tratti che da terra non si vedono. Il
+        livello dell'acqua cambia quello che si riesce a osservare: con la
+        piena il fiume trasporta e deposita materiali, in magra riemergono
+        accumuli rimasti sommersi per mesi. La vegetazione fa lo stesso: in
+        inverno, cadute le foglie, si vede quello che d'estate è coperto.
+      - >-
+        Queste osservazioni non sostituiscono le analisi, le completano:
+        descrivono lo **stato degli habitat**, quali specie trovano ancora da
+        mangiare e dove nidificare, e in quali punti il corridoio fluviale si
+        interrompe.
+    foto: foto/gommone-garzaia.jpg
+    foto_descrizione: >-
+      La garzaia individuata vicino a Ponte Lucano: i nidi degli aironi si
+      vedono d'inverno, quando gli alberi perdono le foglie.
+    voci:
+      - titolo: La fascia di vegetazione
+        testo: >-
+          Fra Ponte Lucano e il Grande Raccordo Anulare la vegetazione riparia
+          è ancora relativamente ricca e varia: **pioppi neri e grigi, salici,
+          olmi, ontani**, e
+          sotto alloro, sambuco e rovi. Avvicinandosi alla confluenza nel
+          Tevere si semplifica e lascia spazio al canneto. È la misura di
+          quanto il corridoio ecologico regga man mano che il contesto si fa
+          urbano.
+      - titolo: La garzaia e l'avifauna
+        testo: >-
+          Vicino a Ponte Lucano, accanto al depuratore di Guidonia, gli aironi
+          nidificano. Lungo le discese sono stati osservati **aironi,
+          garzette, germani reali, gallinelle d'acqua, cormorani, gabbiani e
+          rapaci**, piccoli passeriformi come l'usignolo di fiume e, sulle rive
+          fangose, il piro piro. Nelle scarpate argillose della Tenuta del
+          Cavaliere ci sono nidi scavati di **martin pescatore e gruccione**:
+          vuol dire che in qualche punto la forma naturale delle rive è ancora
+          intatta.
+      - titolo: Pesci e punti di alimentazione
+        testo: >-
+          I pesci si concentrano dove sboccano fossi e collettori. A Vigna
+          Mangani, dove arrivano il Fosso della Marranella e le acque di
+          esubero dell'Acquedotto Vergine, aironi e pesci sono stati visti
+          insieme più volte. A maggio, sui bassi fondali del fosso di
+          Pratolungo a Tor Cervara, sono state osservate **carpe in frega**,
+          cioè in riproduzione; altrove cefali e avannotti.
+      - titolo: Le rive ghiaiose
+        testo: >-
+          I tratti di sponda sabbiosa, fangosa o ghiaiosa sembrano i meno
+          interessanti del fiume e sono fra i più importanti: lì gli uccelli
+          cercano **larve, vermi e piccoli molluschi**, i macroinvertebrati che
+          dicono quanto quel microambiente è vivo.
+      - titolo: I mammiferi
+        testo: >-
+          Sono state osservate **nutrie**, specie alloctona invasiva che può
+          incidere su vegetazione e sponde, mangiandole e scavando tane, e
+          **volpi**, autoctone e a
+          proprio agio anche negli ambienti periurbani. In acqua anche
+          carcasse di cinghiali e pecore.
+    pressioni:
+      titolo: Le pressioni che si vedono a occhio
+      testo: >-
+        Accanto alla fauna, le discese documentano quello che il fiume subisce.
+        **Rifiuti ingombranti**, frigoriferi compresi, galleggiano, si
+        incastrano fra i tronchi o restano sulle sponde, e in alcuni punti
+        restringono il passaggio dell'acqua: non solo nel tratto urbano, ma
+        anche in aree agricole e poco abitate. Nel tratto urbano
+        **insediamenti e orti non regolamentati** occupano sponde e aree
+        golenali, tolgono la vegetazione spontanea e in alcuni casi bruciano
+        materiali, con fumi che ristagnano lungo il corridoio del fiume. Non è
+        una questione di decoro: è la continuità del corridoio ecologico dentro
+        la città.
+
   metodologia:
     titolo: Metodologia
     voci:
@@ -483,8 +571,6 @@ gommone:
       descrizione: Schiuma e materiale in sospensione in corrispondenza di un'immissione.
     - file: foto/gommone-tronchi.jpg
       descrizione: Tronchi e rifiuti accumulati in alveo, che ostacolano il deflusso.
-    - file: foto/gommone-garzaia.jpg
-      descrizione: La garzaia individuata in prossimità di Ponte Lucano.
     - file: foto/riva-rifiuti.jpg
       descrizione: Rifiuti ingombranti lungo le sponde.
 
