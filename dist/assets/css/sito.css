@@ -39,45 +39,13 @@
   --larghezza: 1180px;
   --altezza-testata: 92px;
   --larghezza-testo: 66ch;
-  /* LA SCALA TIPOGRAFICA.
-     Ogni testo del sito prende una di queste misure e nessun'altra: erano
-     cinquantadue, molte distanti fra loro un decimo di millimetro, cioè
-     differenze che nessuno vede ma che tolgono al sito la sua regola. Due
-     famiglie, perché due sono i mestieri del testo.
-
-     I titoli, in carattere stretto: cinque gradini, ciascuno visibilmente
-     più grande del precedente.
-       h1       il titolo della pagina
-       h2       il titolo di una sezione
-       blocco   il titolo di un blocco dentro la sezione
-       h3       il titolo di una scheda grande
-       h4       il titolo di una scheda compatta
-       h5       il titolo di un riquadro minuscolo
-     Il testo, in carattere normale: dal corpo giù, un gradino ogni volta
-     che il testo conta un po' meno.
-       intro    l'occhiello sotto un titolo, una citazione
-       corpo    il testo che si legge davvero
-       piccolo  il testo di servizio dentro una scheda
-       mini     didascalie, tabelle, bottoni piccoli
-       micro    dettagli, unità di misura, righe di legenda
-       nano     le etichette maiuscole spaziate
-     I numeri grandi hanno tre misure loro, perché non sono né titoli né
-     testo: sono cifre da leggere a colpo d'occhio. */
+  /* scala tipografica: ogni livello si distingue dal successivo */
   --t-h1: clamp(2.3rem, 4.2vw, 3.8rem);
   --t-h2: clamp(1.55rem, 2.1vw, 1.95rem);
-  --t-blocco: clamp(1.45rem, 1.8vw, 1.7rem);
   --t-h3: clamp(1.25rem, 1.5vw, 1.45rem);
-  --t-h4: 1.15rem;
-  --t-h5: 1.04rem;
-  --t-intro: 1.2rem;
+  --t-h4: clamp(1.1rem, 1.2vw, 1.2rem);
   --t-corpo: 1.08rem;
-  --t-piccolo: .94rem;
-  --t-mini: .86rem;
-  --t-micro: .8rem;
-  --t-nano: .74rem;
-  --t-numero-grande: 2.4rem;
-  --t-numero: 1.75rem;
-  --t-numero-piccolo: 1.45rem;
+  --t-piccolo: .92rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -178,7 +146,7 @@ a:hover { color: var(--verde-testo); }
   font-family: var(--font-display); font-size: 1.65rem; font-weight: 900;
   text-transform: uppercase; letter-spacing: .02em; line-height: 1;
 }
-.marchio-claim { font-size: var(--t-micro); color: var(--text-inv-dim); letter-spacing: .04em; }
+.marchio-claim { font-size: .8rem; color: var(--text-inv-dim); letter-spacing: .04em; }
 .menu { margin-inline: auto; min-width: 0; }
 .menu ul {
   display: flex; gap: 1.9rem; list-style: none; margin: 0; padding: 0;
@@ -187,14 +155,14 @@ a:hover { color: var(--verde-testo); }
 .menu ul::-webkit-scrollbar { display: none; }
 /* le voci hanno un'area da toccare alta a sufficienza anche sul telefono */
 .menu a {
-  color: var(--text-inv-dim); text-decoration: none; font-size: var(--t-piccolo); font-weight: 600;
+  color: var(--text-inv-dim); text-decoration: none; font-size: 1rem; font-weight: 600;
   white-space: nowrap; padding-block: .6rem; border-bottom: 2px solid transparent;
 }
 .menu a:hover { color: var(--lime); }
 .menu a[aria-current="page"] { color: var(--lime); border-bottom-color: var(--lime); }
 
 .testata-azione {
-  flex: none; white-space: nowrap; padding: .62rem 1.25rem; font-size: var(--t-mini);
+  flex: none; white-space: nowrap; padding: .62rem 1.25rem; font-size: .92rem;
 }
 
 /* Sotto i 1100px il menu scende su una riga sua: la testata diventa più alta
@@ -209,7 +177,8 @@ a:hover { color: var(--verde-testo); }
   :root { --altezza-testata: 112px; }
   .marchio-segno { width: 36px; height: 36px; }
   .marchio-nome { font-size: 1.4rem; }
-  .marchio-claim { font-size: var(--t-nano); }
+  .marchio-claim { font-size: .74rem; }
+  .menu a { font-size: .95rem; }
 }
 
 /* --------------------------------------------------------------------- hero */
@@ -256,14 +225,14 @@ a:hover { color: var(--verde-testo); }
   font-size: var(--t-h1); font-weight: 900; text-transform: uppercase;
   margin-bottom: 1.1rem; letter-spacing: .004em;
 }
-.hero p { font-size: var(--t-intro); color: var(--text-inv-dim); max-width: 56ch; }
+.hero p { font-size: 1.06rem; color: var(--text-inv-dim); max-width: 56ch; }
 .hero figure { margin: 0; display: flex; flex-direction: column; justify-content: center; }
 .hero figure img {
   /* l'immagine segue l'altezza del testo accanto, come negli altri blocchi */
   width: 100%; flex: 1 1 0; height: 0; min-height: 230px; max-height: 500px;
   object-fit: cover; border-radius: var(--radius-lg);
 }
-.hero figcaption { font-size: var(--t-micro); color: var(--text-inv-dim); padding: .5rem 0 0; }
+.hero figcaption { font-size: .78rem; color: var(--text-inv-dim); padding: .5rem 0 0; }
 @media (max-width: 900px) {
   .hero-griglia { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero figure img { height: 220px; }
@@ -322,12 +291,12 @@ main { padding-bottom: 4rem; }
 .testa-doppia .titolo-sezione { margin-bottom: 0; }
 /* Un tetto alla riga serve lo stesso: su uno schermo molto largo una riga da
    cento caratteri non si segue più. */
-.testa-doppia .occhiello-testo { margin-bottom: 0; max-width: 78ch; font-size: var(--t-intro); }
+.testa-doppia .occhiello-testo { margin-bottom: 0; max-width: 78ch; font-size: 1.06rem; }
 @media (max-width: 860px) {
   .testa-doppia { grid-template-columns: 1fr; gap: .8rem; margin-bottom: 1.6rem; }
 }
 
-.occhiello-testo { font-size: var(--t-intro); color: var(--text-dim); max-width: var(--larghezza-testo); margin-bottom: 2rem; }
+.occhiello-testo { font-size: 1.12rem; color: var(--text-dim); max-width: var(--larghezza-testo); margin-bottom: 2rem; }
 .sezione-scura .occhiello-testo { color: var(--text-inv-dim); }
 
 /* ------------------------------------------------------ riquadri e campagne */
@@ -348,16 +317,16 @@ main { padding-bottom: 4rem; }
   background: var(--lime-light); transform: translateY(-3px); box-shadow: var(--shadow-md);
 }
 .campagna-anni {
-  font-family: var(--font-display); font-size: var(--t-numero); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.75rem; font-weight: 900;
   line-height: 1; color: var(--teal);
 }
 .campagna-nome {
-  font-weight: 800; font-size: var(--t-micro); text-transform: uppercase;
+  font-weight: 800; font-size: .78rem; text-transform: uppercase;
   letter-spacing: .07em; color: var(--teal); opacity: .75;
 }
-.campagna-desc { font-size: var(--t-mini); line-height: 1.45; color: var(--teal); opacity: .85; }
+.campagna-desc { font-size: .88rem; line-height: 1.45; color: var(--teal); opacity: .85; }
 .campagna-vai {
-  margin-top: .55rem; font-size: var(--t-mini); font-weight: 800; color: var(--teal);
+  margin-top: .55rem; font-size: .88rem; font-weight: 800; color: var(--teal);
   display: inline-flex; align-items: center; gap: .35rem;
 }
 .campagna-box:hover .campagna-vai { gap: .6rem; }
@@ -367,11 +336,11 @@ main { padding-bottom: 4rem; }
   border-radius: var(--radius-md); overflow: hidden; }
 .numeri > div { background: var(--teal); padding: 1.3rem 1.4rem; }
 .numero-valore {
-  font-family: var(--font-display); font-size: var(--t-numero-grande); font-weight: 900;
+  font-family: var(--font-display); font-size: 2.4rem; font-weight: 900;
   color: var(--lime); line-height: 1;
 }
-.numero-etichetta { font-size: var(--t-mini); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-top: .35rem; line-height: 1.3; }
-.numero-dettaglio { font-size: var(--t-micro); color: var(--text-inv-dim); margin-top: .2rem; line-height: 1.4; }
+.numero-etichetta { font-size: .84rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-top: .35rem; line-height: 1.3; }
+.numero-dettaglio { font-size: .82rem; color: var(--text-inv-dim); margin-top: .2rem; line-height: 1.4; }
 
 @media (max-width: 860px) {
   .campagne-griglia { grid-template-columns: 1fr; }
@@ -409,9 +378,9 @@ main { padding-bottom: 4rem; }
   content: ''; position: absolute; left: -8.5px; top: .4rem; width: 14px; height: 14px;
   border-radius: 50%; background: var(--cream-card); border: 3px solid var(--lime-dark);
 }
-.cronologia-anni { font-size: var(--t-micro); font-weight: 800; letter-spacing: .1em; color: var(--verde-testo); text-transform: uppercase; }
+.cronologia-anni { font-size: .8rem; font-weight: 800; letter-spacing: .1em; color: var(--verde-testo); text-transform: uppercase; }
 .cronologia-nome {
-  display: block; font-family: var(--font-display); font-size: var(--t-h3); font-weight: 800;
+  display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); line-height: 1.1; margin-bottom: .2rem;
 }
 
@@ -423,10 +392,10 @@ main { padding-bottom: 4rem; }
   border-radius: var(--radius-md); padding: 1.4rem 1.5rem; box-shadow: var(--shadow-sm);
 }
 .scheda h3 {
-  font-size: var(--t-h4); font-weight: 800; text-transform: uppercase;
+  font-size: 1.25rem; font-weight: 800; text-transform: uppercase;
   color: var(--teal); margin-bottom: var(--sotto-scheda);
 }
-.scheda p { font-size: var(--t-piccolo); color: var(--text-dim); margin-bottom: 0; }
+.scheda p { font-size: .95rem; color: var(--text-dim); margin-bottom: 0; }
 .scheda p + p { margin-top: .6rem; }
 
 /* schede dei parametri, con foto */
@@ -446,19 +415,19 @@ main { padding-bottom: 4rem; }
 .parametro > img { width: 100%; height: 170px; object-fit: cover; }
 .parametro-corpo { padding: 1.3rem 1.4rem; }
 .parametro h3 {
-  font-size: var(--t-h3); font-weight: 800; text-transform: uppercase; color: var(--teal);
+  font-size: 1.3rem; font-weight: 800; text-transform: uppercase; color: var(--teal);
   margin-bottom: var(--sotto-scheda);
 }
-.parametro-unita { font-size: var(--t-micro); font-weight: 700; color: var(--text-dim); letter-spacing: .04em; }
+.parametro-unita { font-size: .8rem; font-weight: 700; color: var(--text-dim); letter-spacing: .04em; }
 .parametro dl { margin: .9rem 0 0; }
 .parametro dt {
-  font-family: var(--font-display); font-size: var(--t-piccolo); font-weight: 800;
+  font-family: var(--font-display); font-size: .95rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .04em; color: var(--teal); margin-top: .8rem;
 }
-.parametro dd { margin: .1rem 0 0; font-size: var(--t-piccolo); color: var(--text-dim); }
+.parametro dd { margin: .1rem 0 0; font-size: .94rem; color: var(--text-dim); }
 .stato {
   display: inline-block; margin-top: .4rem; padding: .15rem .6rem; border-radius: var(--radius-pill, 999px);
-  font-size: var(--t-nano); font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
 }
 .stato-critico { background: rgba(176, 58, 46, .12); color: #8E2B22; }
 .stato-attenzione { background: rgba(233, 194, 59, .2); color: #6A5410; }
@@ -475,11 +444,11 @@ main { padding-bottom: 4rem; }
 .elenco-numerato li {
   counter-increment: n; position: relative; padding: .85rem 1rem .85rem 3.4rem;
   background: var(--cream-card); border: 1px solid var(--border); border-radius: var(--radius-md);
-  color: var(--text-dim); font-size: var(--t-corpo);
+  color: var(--text-dim); font-size: .97rem;
 }
 .elenco-numerato li::before {
   content: counter(n, decimal-leading-zero); position: absolute; left: 1rem; top: .75rem;
-  font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.55rem; font-weight: 900;
   color: var(--verde-testo); line-height: 1;
 }
 
@@ -491,23 +460,23 @@ main { padding-bottom: 4rem; }
   padding: .85rem 1.1rem;
 }
 .stazione-codice {
-  font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.55rem; font-weight: 900;
   color: var(--verde-testo); line-height: 1;
 }
 .stazione-nome { display: block; font-weight: 800; color: var(--teal); }
-.stazioni-elenco p { font-size: var(--t-piccolo); color: var(--text-dim); margin: .15rem 0 0; }
+.stazioni-elenco p { font-size: .93rem; color: var(--text-dim); margin: .15rem 0 0; }
 
 /* ------------------------------------------------------------------ citazione */
 
 .citazione {
   border-left: 4px solid var(--lime); background: var(--cream-card);
   padding: 1.3rem 1.6rem; margin: 1.8rem 0; border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-size: var(--t-intro); font-weight: 500; color: var(--teal); box-shadow: var(--shadow-sm);
+  font-size: 1.12rem; font-weight: 500; color: var(--teal); box-shadow: var(--shadow-sm);
 }
 .nota {
   border-left: 4px solid var(--l3); background: #FBF6E3;
   padding: 1rem 1.3rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  font-size: var(--t-piccolo); color: #4F4310; margin: 1.4rem 0;
+  font-size: .95rem; color: #4F4310; margin: 1.4rem 0;
 }
 .nota p:last-child { margin-bottom: 0; }
 /* La stessa nota su fondo scuro. Prima era scritta a mano nel template e si
@@ -527,7 +496,7 @@ main { padding-bottom: 4rem; }
 .avvertenza {
   margin: 1.2rem 0 0; padding-top: 1rem;
   border-top: 2px solid var(--l5);
-  font-size: var(--t-piccolo); line-height: 1.55; color: var(--text);
+  font-size: .92rem; line-height: 1.55; color: var(--text);
 }
 .avvertenza strong { color: var(--l5); }
 
@@ -541,7 +510,7 @@ main { padding-bottom: 4rem; }
   background: var(--lime); color: var(--teal);
   border: 2px solid var(--teal); border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-weight: 800; font-size: var(--t-piccolo); line-height: 1.2;
+  font-weight: 800; font-size: .92rem; line-height: 1.2;
   text-decoration: none; text-align: left; cursor: pointer;
   transition: background .18s ease, transform .18s ease;
 }
@@ -551,7 +520,7 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
 }
 /* la taglia piccola serve dentro le schede, dove il bottone è un dettaglio */
 .bottone-piccolo, .report-azione, .rete-card .vai, .anni-bottone {
-  padding: .45rem .95rem; font-size: var(--t-mini); border-width: 1.5px;
+  padding: .45rem .95rem; font-size: .84rem; border-width: 1.5px;
 }
 .bottone-chiaro { background: var(--lime); color: var(--teal); }
 .bottoni { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
@@ -565,10 +534,10 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
 }
 .ancora-box:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 .ancora-box strong {
-  display: block; font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 800;
+  display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal);
 }
-.ancora-box span { font-size: var(--t-piccolo); color: var(--text-dim); }
+.ancora-box span { font-size: .92rem; color: var(--text-dim); }
 @media (max-width: 760px) { .ancore { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ gallerie */
@@ -579,7 +548,7 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   border-radius: var(--radius-md); overflow: hidden;
 }
 .galleria img { width: 100%; height: 210px; object-fit: cover; }
-.galleria figcaption { padding: .6rem .85rem; font-size: var(--t-mini); color: var(--text-dim); }
+.galleria figcaption { padding: .6rem .85rem; font-size: .84rem; color: var(--text-dim); }
 
 .foto-affiancata {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
@@ -594,7 +563,7 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
 .foto-affiancata img {
   width: 100%; flex: 1 1 0; height: 0; min-height: 170px; object-fit: cover;
 }
-.foto-affiancata figcaption { padding: .6rem .85rem; font-size: var(--t-mini); color: var(--text-dim); }
+.foto-affiancata figcaption { padding: .6rem .85rem; font-size: .84rem; color: var(--text-dim); }
 @media (max-width: 900px) { .foto-affiancata { grid-template-columns: 1fr; } }
 
 /* -------------------------------------------------------------------- report */
@@ -608,17 +577,17 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .report-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.report-tipo { font-size: var(--t-nano); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--l5); }
-.report-card h3 { font-size: var(--t-h4); font-weight: 800; color: var(--teal); text-transform: none; }
-.report-card p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0; }
-.report-peso { font-size: var(--t-micro); color: var(--text-dim); font-weight: 700; margin-top: auto; padding-top: .5rem; }
+.report-tipo { font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--l5); }
+.report-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--teal); text-transform: none; }
+.report-card p { font-size: .92rem; color: var(--text-dim); margin: 0; }
+.report-peso { font-size: .82rem; color: var(--text-dim); font-weight: 700; margin-top: auto; padding-top: .5rem; }
 
 /* ------------------------------------------------------------------ partner */
 
 .partner-gruppo { margin-bottom: 2.4rem; }
 .partner-testa { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: baseline; margin-bottom: .5rem; }
-.partner-testa h3 { font-size: var(--t-blocco); font-weight: 800; text-transform: uppercase; color: var(--teal); }
-.partner-anni { font-family: var(--font-display); font-size: var(--t-h4); font-weight: 800; color: var(--verde-testo); }
+.partner-testa h3 { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: var(--teal); }
+.partner-anni { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: var(--verde-testo); }
 .loghi { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
 .logo-box {
   display: flex; align-items: center; justify-content: center; gap: .6rem;
@@ -627,7 +596,7 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   flex: 0 1 190px;
 }
 .logo-box img { max-height: 52px; width: auto; object-fit: contain; }
-.logo-box span { font-size: var(--t-mini); font-weight: 700; color: var(--teal); text-align: center; }
+.logo-box span { font-size: .84rem; font-weight: 700; color: var(--teal); text-align: center; }
 /* Sul telefono i riquadri da 190px stanno uno per riga e lasciano mezza
    pagina vuota: diventano tre per riga, più piccoli e tutti della stessa
    misura, così la fila si legge come una fila. */
@@ -635,40 +604,39 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   .loghi { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .logo-box { min-height: 68px; padding: .55rem .5rem; flex: initial; }
   .logo-box img { max-height: 34px; max-width: 100%; }
-  .logo-box span { font-size: var(--t-nano); }
+  .logo-box span { font-size: .72rem; }
 }
 
 /* ------------------------------------------------------------------- modulo */
 
 .modulo { display: grid; gap: 1rem; max-width: 620px; }
-.modulo label { display: grid; gap: .3rem; font-size: var(--t-mini); font-weight: 700; color: var(--teal); }
+.modulo label { display: grid; gap: .3rem; font-size: .88rem; font-weight: 700; color: var(--teal); }
 .modulo input, .modulo textarea {
   font: inherit; padding: .7rem .9rem; border: 1px solid var(--border);
   border-radius: var(--radius-sm); background: var(--cream-card); color: var(--text);
 }
 .modulo textarea { min-height: 140px; resize: vertical; }
-.modulo-nota { font-size: var(--t-mini); color: var(--text-dim); margin: 0; }
 
 .articolo {
   display: grid; gap: .4rem; padding: 1.5rem 1.6rem; background: var(--cream-card);
   border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
 }
-.articolo h3 { font-size: var(--t-blocco); font-weight: 800; color: var(--teal); }
-.articolo-occhiello { font-size: var(--t-nano); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--verde-testo); }
+.articolo h3 { font-size: 1.4rem; font-weight: 800; color: var(--teal); }
+.articolo-occhiello { font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--verde-testo); }
 
 /* -------------------------------------------------------------- piè di pagina */
 
 footer {
   background: var(--teal-deep); color: var(--text-inv-dim);
-  padding-block: 2.6rem; font-size: var(--t-piccolo);
+  padding-block: 2.6rem; font-size: .92rem;
 }
 footer .contenitore { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
-footer h2 { font-size: var(--t-blocco); font-weight: 900; text-transform: uppercase; color: var(--text-inv); margin-bottom: .6rem; }
+footer h2 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: var(--text-inv); margin-bottom: .6rem; }
 footer a { color: var(--lime); }
 footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
 /* un bersaglio da toccare non scende sotto i 24px, anche col dito */
 footer li a { display: inline-block; padding-block: .35rem; }
-.footer-legale { margin-top: 1.4rem; font-size: var(--t-micro); opacity: .75; }
+.footer-legale { margin-top: 1.4rem; font-size: .82rem; opacity: .75; }
 @media (max-width: 760px) { footer .contenitore { grid-template-columns: 1fr; } }
 
 /* =========================================================== DASHBOARD DATI */
@@ -683,7 +651,7 @@ footer li a { display: inline-block; padding-block: .35rem; }
 }
 .dash-par {
   padding: .5rem .9rem; border: 1px solid rgba(240, 237, 230, .25); border-radius: var(--radius-sm);
-  background: transparent; color: var(--text-inv-dim); font-size: var(--t-mini); font-weight: 700;
+  background: transparent; color: var(--text-inv-dim); font-size: .85rem; font-weight: 700;
   cursor: pointer; white-space: nowrap; transition: all .15s ease;
 }
 .dash-par:hover { border-color: var(--lime); color: var(--lime); }
@@ -693,17 +661,17 @@ footer li a { display: inline-block; padding-block: .35rem; }
   display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: end;
   padding: 1rem 1.2rem; background: #FBFAF7; border-bottom: 1px solid var(--border);
 }
-.dash-controlli label { display: grid; gap: .25rem; font-size: var(--t-micro); font-weight: 700; color: var(--teal); }
+.dash-controlli label { display: grid; gap: .25rem; font-size: .8rem; font-weight: 700; color: var(--teal); }
 .dash-controlli select {
-  font: inherit; font-size: var(--t-piccolo); padding: .5rem .8rem; min-height: 40px;
+  font: inherit; font-size: .9rem; padding: .5rem .8rem; min-height: 40px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--cream-card); color: var(--teal);
 }
 .dash-controlli .a-destra { margin-left: auto; display: flex; gap: .6rem; align-items: center; }
 
 .dash-intestazione { padding: 1.3rem 1.5rem .4rem; }
-.dash-intestazione h3 { font-size: var(--t-h3); font-weight: 800; text-transform: uppercase; color: var(--teal); }
-.dash-intestazione p { font-size: var(--t-piccolo); color: var(--text-dim); margin: .35rem 0 0; max-width: 75ch; }
+.dash-intestazione h3 { font-size: 1.6rem; font-weight: 800; text-transform: uppercase; color: var(--teal); }
+.dash-intestazione p { font-size: .95rem; color: var(--text-dim); margin: .35rem 0 0; max-width: 75ch; }
 
 .dash-grafico { position: relative; padding: .5rem 1rem 1rem; }
 .dash-grafico svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -720,17 +688,17 @@ footer li a { display: inline-block; padding-block: .35rem; }
 /* linee di soglia */
 .soglia-linea { stroke-width: 2; stroke-dasharray: 7 4; cursor: pointer; }
 .soglia-area { fill: transparent; cursor: pointer; }
-.soglia-etichetta { font-size: 11px; font-weight: 700; font-family: var(--font-body); }
+.soglia-etichetta { font-size: 10.5px; font-weight: 700; font-family: var(--font-body); }
 .soglia-sfondo { opacity: .92; }
 .soglia-gruppo:hover .soglia-linea { stroke-dasharray: none; stroke-width: 3; }
 
 .dash-legenda {
   display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center;
-  padding: .3rem 1.5rem 1rem; font-size: var(--t-mini); color: var(--text-dim);
+  padding: .3rem 1.5rem 1rem; font-size: .84rem; color: var(--text-dim);
 }
 .pastiglia {
   display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .5rem;
-  border-radius: 2px; font-size: var(--t-micro); font-weight: 800;
+  border-radius: 2px; font-size: .78rem; font-weight: 800;
 }
 .punto-colore { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .lvl-1 { background: var(--l1); color: #fff; }
@@ -755,19 +723,19 @@ footer li a { display: inline-block; padding-block: .35rem; }
   display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .7rem;
   min-height: 32px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--cream-card); font-size: var(--t-micro); font-weight: 700;
+  background: var(--cream-card); font-size: .78rem; font-weight: 700;
   color: var(--teal); cursor: pointer;
 }
 .stz[aria-pressed="false"] { opacity: .45; border-style: dashed; }
 
 .dash-guida {
   padding: .9rem 1.5rem; background: #F4F7F6; border-top: 1px solid var(--border);
-  font-size: var(--t-piccolo); color: var(--text-dim); line-height: 1.55;
+  font-size: .92rem; color: var(--text-dim); line-height: 1.55;
 }
 .dash-guida strong { color: var(--teal); }
 .dash-pie {
   display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;
-  padding: 1rem 1.5rem; border-top: 1px solid var(--border); font-size: var(--t-mini); color: var(--text-dim);
+  padding: 1rem 1.5rem; border-top: 1px solid var(--border); font-size: .84rem; color: var(--text-dim);
   background: #FBFAF7;
 }
 .dash-pie .bottone { margin-left: auto; }
@@ -776,29 +744,29 @@ footer li a { display: inline-block; padding-block: .35rem; }
 .suggerimento {
   position: absolute; z-index: 20; max-width: 330px; padding: .85rem 1rem;
   background: var(--teal); color: var(--text-inv); border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg); font-size: var(--t-mini); line-height: 1.5;
+  box-shadow: var(--shadow-lg); font-size: .85rem; line-height: 1.5;
   pointer-events: none; opacity: 0; transform: translateY(4px);
   transition: opacity .12s ease, transform .12s ease;
 }
 .suggerimento[data-visibile="si"] { opacity: 1; transform: translateY(0); }
 .suggerimento h4 {
-  font-family: var(--font-display); font-size: var(--t-h5); font-weight: 800;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 800;
   text-transform: uppercase; color: var(--lime); margin-bottom: var(--sotto-scheda);
 }
 .suggerimento p { margin: 0 0 .5rem; color: var(--text-inv-dim); }
 .suggerimento p:last-child { margin-bottom: 0; }
 .suggerimento .cause-titolo {
-  display: block; font-size: var(--t-nano); font-weight: 800; letter-spacing: .08em;
+  display: block; font-size: .74rem; font-weight: 800; letter-spacing: .08em;
   text-transform: uppercase; color: var(--lime); margin-top: .2rem;
 }
 
 .dash-tabella { border-top: 1px solid var(--border); }
 .dash-tabella summary { padding: 1rem 1.5rem; font-weight: 700; color: var(--teal); cursor: pointer; }
 .tabella-scroll { overflow-x: auto; padding: 0 1.5rem 1.5rem; }
-table.dati { border-collapse: collapse; width: 100%; font-size: var(--t-mini); }
+table.dati { border-collapse: collapse; width: 100%; font-size: .86rem; }
 table.dati th, table.dati td { padding: .45rem .7rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
 table.dati th:first-child, table.dati td:first-child { text-align: left; }
-table.dati thead th { position: sticky; top: 0; background: var(--cream-card); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); }
+table.dati thead th { position: sticky; top: 0; background: var(--cream-card); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); }
 td.oltre { font-weight: 800; }
 
 @media (max-width: 760px) {
@@ -829,7 +797,7 @@ td.oltre { font-weight: 800; }
 .sezione-scura .foto-larga img { border-radius: var(--radius-md); }
 .sezione-scura .foto-larga figcaption { color: var(--text-inv-dim); padding: .6rem .2rem 0; }
 .foto-larga img { width: 100%; height: clamp(170px, 20vw, 260px); object-fit: cover; object-position: center 58%; }
-.foto-larga figcaption { padding: .7rem 1.1rem; font-size: var(--t-mini); color: var(--text-dim); }
+.foto-larga figcaption { padding: .7rem 1.1rem; font-size: .88rem; color: var(--text-dim); }
 
 /* Mappa dei punti di campionamento accanto all'elenco delle stazioni */
 .luoghi { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
@@ -837,7 +805,7 @@ td.oltre { font-weight: 800; }
   border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
   box-shadow: var(--shadow-sm); }
 .luoghi .mappa img { width: 100%; }
-.luoghi .mappa figcaption { padding: .7rem 1rem; font-size: var(--t-mini); color: var(--text-dim); }
+.luoghi .mappa figcaption { padding: .7rem 1rem; font-size: .86rem; color: var(--text-dim); }
 @media (max-width: 980px) {
   .luoghi { grid-template-columns: 1fr; }
   .luoghi .mappa { position: static; order: -1; }
@@ -868,7 +836,7 @@ td.oltre { font-weight: 800; }
 }
 /* una riga non scende sotto un'altezza minima, altrimenti la foto diventa una striscia */
 .capitolo-blocco { min-height: 230px; }
-.capitolo-blocco figcaption { padding: .55rem .85rem; font-size: var(--t-mini); color: var(--text-dim); }
+.capitolo-blocco figcaption { padding: .55rem .85rem; font-size: .84rem; color: var(--text-dim); }
 @media (max-width: 900px) {
   .capitolo-blocco, .capitolo-blocco.rovescio { grid-template-columns: 1fr; }
   .capitolo-blocco.rovescio .capitolo-testo { order: 0; }
@@ -881,7 +849,7 @@ td.oltre { font-weight: 800; }
   border-left: 5px solid var(--teal-light); border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: 1.4rem 1.6rem; box-shadow: var(--shadow-sm);
 }
-.riquadro h3 { font-size: var(--t-h4); font-weight: 800; text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-scheda); }
+.riquadro h3 { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-scheda); }
 .riquadro p:last-child { margin-bottom: 0; }
 
 /* Fresh Water Watch: la rete internazionale a cui mandiamo i dati */
@@ -891,11 +859,11 @@ td.oltre { font-weight: 800; }
   border: 1.5px solid var(--lime-border);
   border-radius: var(--radius-lg); padding: 2.2rem 2.4rem;
 }
-.fww h3 { font-size: var(--t-h2); font-weight: 900; text-transform: uppercase; margin-bottom: var(--sotto-blocco); }
+.fww h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 900; text-transform: uppercase; margin-bottom: var(--sotto-blocco); }
 .fww p { color: var(--text-inv-dim); max-width: none; }
 /* La riga che dice che cosa farne, sopra i due codici. */
 .qr-titolo {
-  font-size: var(--t-nano); font-weight: 800; letter-spacing: .12em;
+  font-size: .72rem; font-weight: 800; letter-spacing: .12em;
   text-transform: uppercase; color: var(--lime); margin: 0;
 }
 
@@ -910,9 +878,9 @@ td.oltre { font-weight: 800; }
   grid-row: 1 / span 2; align-self: center;
   width: 118px; height: 118px; max-width: none;
 }
-.fww-qr .qr-nome { align-self: end; font-size: var(--t-piccolo); font-weight: 800; color: var(--teal); line-height: 1.2; }
+.fww-qr .qr-nome { align-self: end; font-size: .95rem; font-weight: 800; color: var(--teal); line-height: 1.2; }
 .fww-qr .qr-desc {
-  align-self: start; font-size: var(--t-micro); line-height: 1.45;
+  align-self: start; font-size: .82rem; line-height: 1.45;
   color: var(--text-dim); font-weight: 600;
 }
 @media (max-width: 860px) {
@@ -940,15 +908,15 @@ td.oltre { font-weight: 800; }
   grid-row: 1 / span 3; display: grid; place-items: center;
   width: 54px; height: 66px; border-radius: var(--radius-sm);
   background: rgba(176, 58, 46, .09); border: 1.5px solid rgba(176, 58, 46, .3);
-  color: var(--l5); font-family: var(--font-display); font-size: var(--t-mini); font-weight: 900;
+  color: var(--l5); font-family: var(--font-display); font-size: .85rem; font-weight: 900;
   letter-spacing: .04em;
 }
 .report-card:hover .report-icona { background: var(--l5); color: #fff; border-color: var(--l5); }
-.report-card h3 { font-size: var(--t-h4); font-weight: 800; color: var(--teal); text-transform: none; line-height: 1.25; }
-.report-card p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0; }
+.report-card h3 { font-size: 1.18rem; font-weight: 800; color: var(--teal); text-transform: none; line-height: 1.25; }
+.report-card p { font-size: .94rem; color: var(--text-dim); margin: 0; }
 .report-azione { margin-top: .5rem; justify-self: start; }
-.report-azione::after { content: '↓'; font-size: var(--t-h5); }
-.report-meta { font-size: var(--t-micro); color: var(--text-dim); font-weight: 600; }
+.report-azione::after { content: '↓'; font-size: 1.05rem; }
+.report-meta { font-size: .8rem; color: var(--text-dim); font-weight: 600; }
 
 /* ===================================================== bottoni di navigazione */
 
@@ -964,14 +932,14 @@ td.oltre { font-weight: 800; }
   flex: none; display: grid; place-items: center;
   width: 2.6rem; height: 2.6rem; border-radius: 50%;
   background: var(--teal); color: var(--lime);
-  font-family: var(--font-display); font-size: var(--t-h3); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 900;
 }
 .bottone-sezione strong {
-  font-family: var(--font-display); font-size: var(--t-h3); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 800;
   text-transform: uppercase; color: inherit; line-height: 1.1;
 }
 .bottone-sezione span:not(.bottone-sezione-numero) {
-  font-size: var(--t-piccolo); color: var(--teal); opacity: .8;
+  font-size: .9rem; color: var(--teal); opacity: .8;
 }
 .bottone-sezione:hover span:not(.bottone-sezione-numero) { opacity: 1; }
 
@@ -991,7 +959,7 @@ td.oltre { font-weight: 800; }
 
 .dash-barra { align-items: center; }
 .dash-barra-titolo {
-  font-size: var(--t-micro); font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
   color: var(--text-inv-dim); margin-right: .4rem;
 }
 .dash-par.tutti { border-color: var(--lime); color: var(--lime); }
@@ -1001,11 +969,11 @@ td.oltre { font-weight: 800; }
 .dash-punti-azioni { display: flex; gap: .4rem; }
 .dash-mini {
   padding: .4rem .8rem; min-height: 32px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--cream-card); color: var(--teal); font-size: var(--t-micro); font-weight: 700; cursor: pointer;
+  background: var(--cream-card); color: var(--teal); font-size: .78rem; font-weight: 700; cursor: pointer;
 }
 .dash-mini:hover { background: var(--teal); color: var(--cream); }
 .stz .solo {
-  margin-left: .1rem; padding: 0 .3rem; border-radius: 2px; font-size: var(--t-nano);
+  margin-left: .1rem; padding: 0 .3rem; border-radius: 2px; font-size: .68rem;
   background: rgba(26, 51, 64, .08); color: var(--text-dim);
 }
 .stz:hover .solo { background: var(--teal); color: var(--cream); }
@@ -1013,8 +981,8 @@ td.oltre { font-weight: 800; }
 /* vista con tutti i parametri insieme */
 .piccoli-multipli { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 1rem 1.5rem 1.5rem; }
 .mini-grafico { background: #FBFAF7; border: 1px solid var(--border); border-radius: var(--radius-md); padding: .9rem 1rem; }
-.mini-grafico h4 { font-family: var(--font-display); font-size: var(--t-h5); font-weight: 800; text-transform: uppercase; color: var(--teal); }
-.mini-grafico .mini-unita { font-size: var(--t-nano); color: var(--text-dim); margin-bottom: .3rem; }
+.mini-grafico h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; color: var(--teal); }
+.mini-grafico .mini-unita { font-size: .76rem; color: var(--text-dim); margin-bottom: .3rem; }
 .mini-grafico svg { width: 100%; height: auto; display: block; }
 .mini-grafico button { width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 .mini-grafico:hover { border-color: var(--lime-dark); }
@@ -1022,7 +990,7 @@ td.oltre { font-weight: 800; }
 @media (max-width: 760px) {
   .piccoli-multipli { padding-inline: 1rem; }
   .report-card { grid-template-columns: 44px 1fr; gap: .4rem .8rem; padding: 1.2rem 1.2rem; }
-  .report-icona { width: 44px; height: 56px; font-size: var(--t-nano); }
+  .report-icona { width: 44px; height: 56px; font-size: .75rem; }
 }
 
 /* ======================================================= obiettivi in colonne */
@@ -1036,26 +1004,26 @@ td.oltre { font-weight: 800; }
 .obiettivi-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
 .obiettivi-griglia > div { border-top: 2px solid var(--lime); padding-top: .8rem; }
 .obiettivi-griglia b {
-  display: block; font-family: var(--font-display); font-size: var(--t-numero); font-weight: 900;
+  display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 900;
   color: var(--lime); line-height: 1; margin-bottom: .35rem;
 }
-.obiettivi-griglia p { font-size: var(--t-piccolo); color: var(--text-inv-dim); margin: 0; line-height: 1.55; }
+.obiettivi-griglia p { font-size: .94rem; color: var(--text-inv-dim); margin: 0; line-height: 1.55; }
 @media (max-width: 980px) { .obiettivi-griglia { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .obiettivi-griglia { grid-template-columns: 1fr; } .obiettivi { padding: 1.6rem 1.4rem; } }
 
 /* ============================================ citizen science: testo e foto */
 
 .cs-griglia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-.cs-testo > p { font-size: var(--t-corpo); }
+.cs-testo > p { font-size: 1.05rem; }
 .limiti {
   border-left: 4px solid var(--l3); background: #FBF6E3;
   border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1.3rem 1.5rem;
 }
 .limiti h3 {
-  font-family: var(--font-display); font-size: var(--t-h3); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
   text-transform: uppercase; color: #5A4A0C; margin-bottom: var(--sotto-scheda);
 }
-.limiti p, .limiti li { font-size: var(--t-piccolo); line-height: 1.6; color: #4F4310; }
+.limiti p, .limiti li { font-size: .95rem; line-height: 1.6; color: #4F4310; }
 .limiti ul { padding-left: 1.15rem; margin: .5rem 0 .7rem; }
 .griglia-foto { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
 .griglia-foto figure {
@@ -1065,7 +1033,7 @@ td.oltre { font-weight: 800; }
 .griglia-foto .larga { grid-column: 1 / -1; }
 .griglia-foto img { display: block; width: 100%; height: 200px; object-fit: cover; }
 .griglia-foto .larga img { height: 250px; }
-.griglia-foto figcaption { padding: .5rem .8rem; font-size: var(--t-mini); font-weight: 700; color: var(--teal); }
+.griglia-foto figcaption { padding: .5rem .8rem; font-size: .84rem; font-weight: 700; color: var(--teal); }
 /* Il riquadro dei consigli parte alla stessa altezza del primo campo del
    modulo, non dell'etichetta che lo sopravanza: allineato all'etichetta
    sembrava spinto in alto. I 29px sono la riga dell'etichetta più il suo
@@ -1085,16 +1053,16 @@ td.oltre { font-weight: 800; }
 }
 .articolo-evidenza .testo { padding: 2.2rem 2.4rem; }
 .articolo-evidenza .occhiello {
-  font-size: var(--t-nano); font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
   color: var(--l5); display: block; margin-bottom: .5rem;
 }
 .articolo-evidenza h3 {
-  font-size: var(--t-h2); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 900; text-transform: uppercase;
   color: var(--teal); line-height: 1.05; margin-bottom: var(--sotto-scheda);
 }
-.articolo-firma { font-size: var(--t-mini); font-weight: 700; color: var(--text-dim); margin-bottom: 1rem; }
+.articolo-firma { font-size: .92rem; font-weight: 700; color: var(--text-dim); margin-bottom: 1rem; }
 .articolo-sommario {
-  font-size: var(--t-intro); line-height: 1.6; color: var(--teal);
+  font-size: 1.1rem; line-height: 1.6; color: var(--teal);
   border-left: 4px solid var(--lime); padding-left: 1rem; margin-bottom: 1.2rem;
 }
 .articolo-evidenza figure { margin: 0; }
@@ -1111,7 +1079,7 @@ td.oltre { font-weight: 800; }
   margin-top: 1.4rem; padding: 1.8rem 2.2rem; border-radius: var(--radius-lg);
   background: var(--lime-soft); border: 1.5px solid var(--lime-border);
 }
-.newsletter h3 { font-size: var(--t-blocco); font-weight: 900; text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco); }
+.newsletter h3 { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco); }
 .newsletter p { margin: 0; color: var(--text-dim); max-width: 60ch; }
 @media (max-width: 760px) { .newsletter { grid-template-columns: 1fr; padding: 1.4rem; } }
 
@@ -1128,15 +1096,15 @@ td.oltre { font-weight: 800; }
 a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--lime-dark); }
 .rete-card .logo { display: flex; align-items: center; }
 .rete-card .logo img { max-height: 58px; max-width: 170px; width: auto; object-fit: contain; }
-.rete-card h3 { font-size: var(--t-h4); font-weight: 800; color: var(--teal); text-transform: none; line-height: 1.25; }
-.rete-card p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0; }
+.rete-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--teal); text-transform: none; line-height: 1.25; }
+.rete-card p { font-size: .9rem; color: var(--text-dim); margin: 0; }
 .rete-card .vai { justify-self: start; margin-top: .3rem; }
 
 /* Chi ha collaborato senza un logo fra quelli qui sopra: un elenco, non una
    griglia di riquadri, perché sono nomi e basta. */
 .grazie { margin-top: 2.2rem; }
 .grazie h3 {
-  font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .01em; color: var(--teal); margin: 0 0 var(--sotto-scheda);
 }
 .grazie > p { color: var(--text-dim); max-width: 60ch; margin: 0 0 1.1rem; }
@@ -1147,7 +1115,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .grazie-elenco li {
   background: var(--cream-card); border: 1px solid var(--border);
   border-radius: 999px; padding: .4rem .9rem;
-  font-size: var(--t-piccolo); font-weight: 500; color: var(--teal);
+  font-size: .9rem; font-weight: 500; color: var(--teal);
   box-shadow: var(--shadow-sm);
 }
 
@@ -1177,15 +1145,15 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .vantaggi-segno .icona { width: 1.35rem; height: 1.35rem; }
 .vantaggi b {
   align-self: center;
-  font-family: var(--font-display); font-size: var(--t-numero-piccolo); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.45rem; font-weight: 900;
   color: var(--verde-testo); line-height: 1;
 }
 .vantaggi h4 { margin-top: .55rem; }
 .vantaggi h4 {
-  font-family: var(--font-display); font-size: var(--t-h4); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); line-height: 1.15;
 }
-.vantaggi p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0; line-height: 1.55; }
+.vantaggi p { font-size: .94rem; color: var(--text-dim); margin: 0; line-height: 1.55; }
 
 /* Il richiamo alla rete, in chiusura di home: deve farsi notare quel tanto
    che basta a essere cliccato, non quanto una sezione vera. Fondo appena
@@ -1199,7 +1167,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   border-radius: var(--radius-md);
 }
 .richiamo-rete h2 {
-  font-size: var(--t-blocco); font-weight: 800; text-transform: uppercase;
+  font-size: 1.45rem; font-weight: 800; text-transform: uppercase;
   color: var(--teal); margin-bottom: var(--sotto-scheda);
 }
 .richiamo-rete p:last-of-type { color: var(--text-dim); margin: 0; max-width: 62ch; }
@@ -1217,13 +1185,13 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   background: var(--cream-card); border: 1px solid var(--border);
 }
 .foto-inserita img { width: 100%; height: clamp(180px, 20vw, 240px); object-fit: cover; }
-.foto-inserita figcaption { padding: .55rem .85rem; font-size: var(--t-mini); color: var(--text-dim); }
+.foto-inserita figcaption { padding: .55rem .85rem; font-size: .84rem; color: var(--text-dim); }
 
 /* la metodologia: testo a sinistra, la rete internazionale a destra */
 .metodo-griglia { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .fww-stretto { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.8rem 1.9rem; position: sticky; top: calc(var(--altezza-testata) + 24px); }
 .fww-stretto .fww-qr { justify-self: stretch; }
-.fww-stretto h3 { font-size: var(--t-blocco); }
+.fww-stretto h3 { font-size: 1.45rem; }
 @media (max-width: 980px) {
   .metodo-griglia { grid-template-columns: 1fr; }
   .fww-stretto { position: static; }
@@ -1231,7 +1199,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* titolo di un blocco interno, più presente di un sottotitolo di paragrafo */
 .titolo-blocco {
-  font-family: var(--font-display); font-size: var(--t-blocco);
+  font-family: var(--font-display); font-size: clamp(1.45rem, 1.8vw, 1.7rem);
   font-weight: 900; text-transform: uppercase; color: var(--teal);
   letter-spacing: .01em; margin: 2.4rem 0 1.1rem;
   padding-bottom: .5rem; border-bottom: 3px solid var(--lime);
@@ -1242,17 +1210,13 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 /* ============================================ messa a punto per il telefono */
 
 @media (max-width: 760px) {
-  body { line-height: 1.65; }
+  body { font-size: 1.02rem; line-height: 1.65; }
   /* su schermo stretto i livelli si avvicinano: li riapro per tenere
      distinti titolo di pagina, titolo di sezione e sottotitolo */
   :root {
     --t-h1: 2.35rem;
     --t-h2: 1.5rem;
-    --t-blocco: 1.5rem;
     --t-h3: 1.18rem;
-    --t-intro: 1.1rem;
-    --t-corpo: 1.02rem;
-    --t-numero-grande: 2.1rem;
     /* su schermo stretto si stringe tutto insieme: le fasce e gli stacchi
        che devono valere quanto una fascia. Prima la fascia scendeva a 2,6rem
        e il sottotitolo restava a 3,6: due stacchi di pari grado diversi. */
@@ -1266,9 +1230,10 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   .sezione + .sezione-chiara,
   .sezione + .sezione-scura { padding-top: var(--stacco-banda); }
   .hero { padding-block: 1.8rem 1.6rem; }
+  .hero p { font-size: 1.02rem; }
   .hero-compatto { padding-block: 1.8rem; }
-  .occhiello-testo { margin-bottom: 1.4rem; }
-  .titolo-blocco { margin-top: 1.8rem; }
+  .occhiello-testo { font-size: 1.02rem; margin-bottom: 1.4rem; }
+  .titolo-blocco { font-size: 1.5rem; margin-top: 1.8rem; }
   .foto-larga img { height: clamp(150px, 44vw, 210px); }
   .foto-inserita img { height: clamp(150px, 44vw, 200px); }
   .doppia > div { padding: 1.4rem 1.2rem; }
@@ -1277,16 +1242,15 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   .fww, .fww-stretto { padding: 1.4rem 1.3rem; }
   .cronologia li { padding-left: 1.2rem; }
   .numeri > div { padding: 1.1rem 1.2rem; }
+  .numero-valore { font-size: 2.1rem; }
 }
 
 @media (max-width: 420px) {
-  :root {
-    --t-h1: 2.2rem;
-    --t-h2: 1.38rem;
-    --t-blocco: 1.3rem;
-    --t-h3: 1.12rem;
-    --t-numero: 1.6rem;
-  }
+  .hero h1 { font-size: 2.2rem; }
+  .titolo-sezione { font-size: 1.38rem; }
+  .sotto-titolo, .doppia h3 { font-size: 1.15rem; }
+  .titolo-blocco { font-size: 1.3rem; }
+  .campagna-anni { font-size: 1.6rem; }
   .bottone { width: 100%; justify-content: center; }
   .bottoni { gap: .6rem; }
 }
@@ -1298,7 +1262,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   border: 1px solid var(--border); border-radius: var(--radius-md);
   overflow: hidden; box-shadow: var(--shadow-sm);
 }
-.mappa-larga figcaption { padding: .7rem 1.1rem; font-size: var(--t-mini); color: var(--text-dim); }
+.mappa-larga figcaption { padding: .7rem 1.1rem; font-size: .88rem; color: var(--text-dim); }
 .stazioni-colonne .stazioni-elenco {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: .6rem;
 }
@@ -1329,6 +1293,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   .dash-controlli select { width: 100%; }
   .dash-pie .bottone { width: 100%; justify-content: center; margin-left: 0; }
   .dash-intestazione { padding: 1rem 1rem .3rem; }
+  .dash-intestazione h3 { font-size: 1.3rem; }
 }
 
 /* ======================== schede dei parametri: la parte tecnica a richiesta */
@@ -1338,7 +1303,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   margin-top: 1rem; border-top: 1px solid var(--border); padding-top: .7rem;
 }
 .scheda-tecnica summary {
-  cursor: pointer; font-size: var(--t-mini); font-weight: 800; color: var(--verde-testo);
+  cursor: pointer; font-size: .88rem; font-weight: 800; color: var(--verde-testo);
   list-style: none; display: flex; align-items: center; gap: .45rem; min-height: 32px;
 }
 .scheda-tecnica summary::-webkit-details-marker { display: none; }
@@ -1351,7 +1316,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .scheda-tecnica[open] summary::before { content: '−'; }
 .scheda-tecnica summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .scheda-tecnica p {
-  margin: .7rem 0 0; font-size: var(--t-piccolo); line-height: 1.6; color: var(--text-dim);
+  margin: .7rem 0 0; font-size: .92rem; line-height: 1.6; color: var(--text-dim);
 }
 
 /* ===================== barra delle sezioni, per pagine lunghe a due metà */
@@ -1368,12 +1333,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   min-height: 56px; flex-wrap: wrap;
 }
 .sottomenu-titolo {
-  font-family: var(--font-display); font-size: var(--t-micro); font-weight: 800;
+  font-family: var(--font-display); font-size: .78rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .14em; color: var(--verde-testo);
   margin-right: .4rem;
 }
 .sottomenu a {
-  font-size: var(--t-piccolo); font-weight: 700; color: var(--teal); text-decoration: none;
+  font-size: .97rem; font-weight: 700; color: var(--teal); text-decoration: none;
   padding: .6rem 0; border-bottom: 3px solid transparent; white-space: nowrap;
 }
 .sottomenu a:hover { color: var(--verde-testo); border-bottom-color: var(--lime-dark); }
@@ -1411,7 +1376,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);
 }
 .testo-lato figure img { display: block; width: 100%; height: auto; }
-.testo-lato figcaption { padding: .7rem 1rem; font-size: var(--t-mini); color: var(--text-dim); }
+.testo-lato figcaption { padding: .7rem 1rem; font-size: .86rem; color: var(--text-dim); }
 .sezione-scura .testo-lato figcaption { color: var(--text-inv-dim); }
 
 /* il riquadro di spalla: due o tre numeri che si leggono in un colpo d'occhio */
@@ -1423,15 +1388,15 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding: 1.5rem 1.6rem;
 }
 .spalla-numeri h3 {
-  font-family: var(--font-display); font-size: var(--t-h3); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco);
 }
 .spalla-numeri dl { display: grid; gap: .9rem; margin: 0; }
 .spalla-numeri dt {
-  font-family: var(--font-display); font-size: var(--t-numero); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.75rem; font-weight: 900;
   line-height: 1; color: var(--verde-testo);
 }
-.spalla-numeri dd { margin: .15rem 0 0; font-size: var(--t-piccolo); color: var(--text-dim); line-height: 1.45; }
+.spalla-numeri dd { margin: .15rem 0 0; font-size: .92rem; color: var(--text-dim); line-height: 1.45; }
 .spalla-numeri .bottone { margin-top: 1.2rem; }
 
 /* La variante nuda: numeri che si contano, non si spiegano. Valore ed
@@ -1441,15 +1406,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .numeri-nudi dl > div {
   display: grid; grid-template-columns: 3.4ch minmax(0, 1fr);
   gap: .8rem; align-items: baseline;
-  /* la colonna si misura in caratteri del numero, non del testo accanto:
-     altrimenti un numero di tre cifre esce dalla sua colonna */
-  font-size: var(--t-numero-piccolo);
   padding-bottom: .5rem; border-bottom: 1px solid var(--border);
 }
 .numeri-nudi dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
-.numeri-nudi dt { text-align: right; }
+.numeri-nudi dt { font-size: 1.45rem; text-align: right; }
 .numeri-nudi dd {
-  margin: 0; color: var(--teal); font-size: var(--t-piccolo); font-weight: 800;
+  margin: 0; color: var(--teal); font-size: .9rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .03em; line-height: 1.25;
 }
 
@@ -1464,7 +1426,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   box-shadow: none;
 }
 .riquadro.spalla-riquadro h3 { color: var(--lime); }
-.spalla-riquadro p { font-size: var(--t-piccolo); color: var(--text-inv-dim); }
+.spalla-riquadro p { font-size: .92rem; color: var(--text-inv-dim); }
 .spalla-riquadro .bottone { margin-top: .9rem; }
 
 @media (max-width: 900px) {
@@ -1486,16 +1448,16 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding: 1.5rem 1.7rem; margin-bottom: 1.6rem; box-shadow: var(--shadow-sm);
 }
 
-.guida-dash p { font-size: var(--t-piccolo); margin-bottom: .8rem; }
+.guida-dash p { font-size: .98rem; margin-bottom: .8rem; }
 .guida-dash ol { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .45rem; }
-.guida-dash li { font-size: var(--t-piccolo); }
+.guida-dash li { font-size: .96rem; }
 .guida-dash > details {
   margin-top: .4rem; border: 1.5px solid var(--teal); border-radius: var(--radius-sm);
   background: var(--lime-soft); overflow: hidden;
 }
 .guida-dash > details > summary {
   cursor: pointer; list-style: none; padding: .7rem 1.1rem;
-  font-weight: 800; font-size: var(--t-piccolo); color: var(--teal);
+  font-weight: 800; font-size: .92rem; color: var(--teal);
   display: flex; align-items: center; gap: .5rem;
 }
 .guida-dash > details > summary::-webkit-details-marker { display: none; }
@@ -1507,8 +1469,8 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .guida-dash-esempi article {
   border-left: 3px solid var(--lime-dark); padding-left: .9rem;
 }
-.guida-dash-esempi h3 { font-size: var(--t-h5); font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
-.guida-dash-esempi p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0; }
+.guida-dash-esempi h3 { font-size: 1rem; font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
+.guida-dash-esempi p { font-size: .93rem; color: var(--text-dim); margin: 0; }
 
 /* ================================================== i passaggi per contribuire */
 
@@ -1524,10 +1486,10 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .passo-numero {
   display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
   background: var(--teal); color: var(--lime);
-  font-family: var(--font-display); font-size: var(--t-h4); font-weight: 900; margin-bottom: .6rem;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 900; margin-bottom: .6rem;
 }
-.passo h4 { font-size: var(--t-h5); font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
-.passo p { font-size: var(--t-piccolo); color: var(--text-dim); margin: 0 0 .7rem; }
+.passo h4 { font-size: 1.05rem; font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
+.passo p { font-size: .93rem; color: var(--text-dim); margin: 0 0 .7rem; }
 .passo .bottone { margin-top: .2rem; }
 
 /* i due codici QR, uno accanto all'altro */
@@ -1540,7 +1502,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .mappa-verticale { margin: 0; background: var(--cream-card); border: 1px solid var(--border);
   border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
 .mappa-verticale svg { display: block; width: 100%; height: auto; }
-.mappa-verticale figcaption { padding: .7rem 1rem; font-size: var(--t-mini); color: var(--text-dim); }
+.mappa-verticale figcaption { padding: .7rem 1rem; font-size: .86rem; color: var(--text-dim); }
 
 /* una tabella larga, su schermo stretto, scorre invece di spezzarsi */
 .tabella-scorrevole {
@@ -1559,12 +1521,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .hotspot-elenco { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .55rem; }
 .hotspot-elenco li {
   display: grid; grid-template-columns: 1fr; gap: .2rem 1rem;
-  padding-bottom: .55rem; border-bottom: 1px solid var(--border); font-size: var(--t-piccolo);
+  padding-bottom: .55rem; border-bottom: 1px solid var(--border); font-size: .94rem;
 }
 .hotspot-elenco li:last-child { border-bottom: 0; padding-bottom: 0; }
 .hotspot-elenco b { color: var(--teal); font-weight: 800; }
 .hotspot-elenco span { color: var(--text-dim); }
-.hotspot-rimando { font-size: var(--t-piccolo); color: var(--text-dim); margin-bottom: 1rem; }
+.hotspot-rimando { font-size: .93rem; color: var(--text-dim); margin-bottom: 1rem; }
 @media (max-width: 620px) { .hotspot-elenco li { grid-template-columns: 1fr; } }
 
 /* ============================================ i punti di campionamento in elenco
@@ -1576,7 +1538,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .dash-punti-piega { border: 1px solid var(--border); border-radius: var(--radius-md); background: #FBFAF7; }
 .dash-punti-piega > summary {
   cursor: pointer; list-style: none; padding: .7rem 1rem;
-  font-size: var(--t-mini); font-weight: 800; color: var(--teal);
+  font-size: .88rem; font-weight: 800; color: var(--teal);
   display: flex; align-items: center; gap: .5rem;
 }
 .dash-punti-piega > summary::-webkit-details-marker { display: none; }
@@ -1584,10 +1546,10 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .dash-punti-piega[open] > summary::after { transform: rotate(90deg); }
 .dash-punti-piega > summary:hover { background: var(--lime-soft); }
 .dash-punti-corpo { padding: .2rem 1rem 1rem; }
-.dash-punti-aiuto { font-size: var(--t-micro); color: var(--text-dim); margin: .3rem 0 .6rem; }
+.dash-punti-aiuto { font-size: .82rem; color: var(--text-dim); margin: .3rem 0 .6rem; }
 .dash-punti-azioni { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
 .dash-punti-tratto {
-  margin: .9rem 0 .4rem; font-size: var(--t-micro); text-transform: uppercase;
+  margin: .9rem 0 .4rem; font-size: .8rem; text-transform: uppercase;
   letter-spacing: .05em; color: var(--text-dim);
 }
 .dash-punti-tratto b { color: var(--verde-testo); letter-spacing: .05em; }
@@ -1616,20 +1578,6 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .limeco-testo > div > *:last-child { margin-bottom: 0; }
 .limeco-testo p { max-width: none; }
 
-/* LE SCRITTE DENTRO LE MAPPE.
-   Il disegno di una mappa si allarga o si stringe per riempire il suo posto
-   nella pagina, e con lui le scritte: lo stesso nome di stazione risultava
-   grande il doppio in una mappa rispetto a un'altra della stessa pagina, e
-   sul telefono scendeva a tre pixel. Ogni mappa dichiara la larghezza con
-   cui è stata disegnata; qui la teniamo fra quattro quinti e una volta
-   quella misura. Quando non ci sta, si scorre di lato come le tabelle. */
-.mappa { overflow-x: auto; }
-.mappa > svg[style*="--mappa-resa"] {
-  min-width: calc(var(--mappa-resa) * .8);
-  max-width: var(--mappa-resa);
-  margin-inline: auto;
-}
-
 .schema-limeco {
   margin: 1.2rem 0 0; padding: 1.1rem 1.2rem;
   background: #FBFAF7; border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -1640,7 +1588,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding: 1.6rem 2.2rem 1.8rem;
 }
 .limeco-soglie h3 {
-  font-family: var(--font-display); font-size: var(--t-h3); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco);
 }
 .limeco-soglie .tabella-scorrevole { background: var(--cream-card); margin-bottom: 1rem; }
@@ -1655,7 +1603,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .classe-tacca.lvl-4 { background: var(--l4); }
 .classe-tacca.lvl-5 { background: var(--l5); }
 .limeco-nota {
-  font-size: var(--t-piccolo); line-height: 1.6; color: #4F4310;
+  font-size: .9rem; line-height: 1.6; color: #4F4310;
   background: #FBF6E3; border-left: 4px solid var(--l3);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: .9rem 1.2rem; margin: 0;
@@ -1684,7 +1632,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding: 1.8rem 2.4rem 2.2rem;
 }
 .fww-passi > h3 {
-  font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 900;
   text-transform: uppercase; color: var(--lime); margin-bottom: var(--sotto-blocco);
 }
 .fww-passi > p { color: var(--text-inv-dim); max-width: 70ch; margin-bottom: 0; }
@@ -1701,7 +1649,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding-left: 1.1rem; border-left: 3px solid var(--lime-dark);
 }
 .natura-voci h3 {
-  font-family: var(--font-display); font-size: var(--t-h4); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .01em;
   color: var(--teal); margin-bottom: var(--sotto-scheda);
 }
@@ -1752,12 +1700,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   display: grid; place-items: center; width: 46px; height: 46px;
   border-radius: 50%; background: var(--teal);
   border: 3px solid rgba(240, 237, 230, .3);
-  font-family: var(--font-display); font-size: var(--t-h4); font-weight: 900;
+  font-family: var(--font-display); font-size: 1.2rem; font-weight: 900;
   color: var(--text-inv-dim);
   transition: background .25s ease, border-color .25s ease, color .25s ease;
 }
 .roadmap-nome {
-  font-size: var(--t-micro); font-weight: 700; line-height: 1.25;
+  font-size: .82rem; font-weight: 700; line-height: 1.25;
   text-align: center; max-width: 16ch;
 }
 .roadmap-tappa:hover .roadmap-pallino { border-color: var(--lime); }
@@ -1780,17 +1728,17 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    riga i pannelli nascosti resterebbero tutti visibili. */
 .roadmap-pannello[hidden] { display: none; }
 .roadmap-pannello .passo-numero { margin-bottom: 0; }
-.roadmap-pannello h4 { font-size: var(--t-h4); margin-bottom: var(--sotto-scheda); }
-.roadmap-pannello p { font-size: var(--t-corpo); max-width: none; margin-bottom: 0; }
+.roadmap-pannello h4 { font-size: 1.2rem; margin-bottom: var(--sotto-scheda); }
+.roadmap-pannello p { font-size: 1rem; max-width: none; margin-bottom: 0; }
 .roadmap-pannello .bottone { margin-top: .9rem; }
 
 .roadmap-naviga { display: flex; align-items: center; gap: 1rem; margin-top: 1.1rem; }
-.roadmap-conta { font-size: var(--t-mini); font-weight: 700; color: var(--text-inv-dim); }
+.roadmap-conta { font-size: .85rem; font-weight: 700; color: var(--text-inv-dim); }
 .roadmap-freccia {
   padding: .45rem .95rem; border-radius: var(--radius-sm);
   background: transparent; color: var(--lime);
   border: 1.5px solid var(--lime-border);
-  font: inherit; font-size: var(--t-mini); font-weight: 800; cursor: pointer;
+  font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer;
   transition: background .18s ease, border-color .18s ease;
 }
 .roadmap-freccia:hover:not(:disabled) { background: rgba(184, 212, 50, .14); border-color: var(--lime); }
@@ -1826,10 +1774,10 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   padding: 1.5rem 1.6rem; box-shadow: var(--shadow-sm);
 }
 .richiamo h3 {
-  font-family: var(--font-display); font-size: var(--t-blocco); font-weight: 800;
+  font-family: var(--font-display); font-size: 1.45rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco);
 }
-.richiamo p { font-size: var(--t-piccolo); line-height: 1.6; max-width: none; }
+.richiamo p { font-size: .96rem; line-height: 1.6; max-width: none; }
 .richiamo .bottone { margin-top: .4rem; }
 
 /* ====================================================== le realtà, per logo
@@ -1848,8 +1796,8 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .realta:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--lime-dark); }
 .realta-logo { display: flex; align-items: center; justify-content: center; }
 .realta-logo img { max-height: 62px; max-width: 150px; width: auto; object-fit: contain; }
-.realta strong { font-size: var(--t-piccolo); font-weight: 800; color: var(--teal); line-height: 1.25; }
-.realta-ruolo { font-size: var(--t-mini); line-height: 1.45; color: var(--text-dim); }
+.realta strong { font-size: .98rem; font-weight: 800; color: var(--teal); line-height: 1.25; }
+.realta-ruolo { font-size: .86rem; line-height: 1.45; color: var(--text-dim); }
 
 /* ================================= il bottone dei dati, con la sua tendina
 
@@ -1879,7 +1827,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 .testata-tendina a {
   display: block; padding: .6rem .85rem; border-radius: var(--radius-sm);
-  font-size: var(--t-piccolo); font-weight: 700; color: var(--teal); text-decoration: none;
+  font-size: .95rem; font-weight: 700; color: var(--teal); text-decoration: none;
 }
 .testata-tendina a:hover, .testata-tendina a:focus-visible {
   background: var(--lime); color: var(--teal);

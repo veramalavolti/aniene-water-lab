@@ -36,10 +36,6 @@ ASSETS = REPO / "assets"
 DATI = REPO / "dati"
 DIST = REPO / "dist"
 
-# Le righe su cui si posano i nomi delle stazioni, dalla più vicina al punto
-# alla più lontana, una sopra e una sotto a turno.
-RIGHE_NOMI = (-18, 26, -40, 48, -62, 70, -84, 92)
-
 PAGINE = [
     ("index", "index.html.j2", "home.yml"),
     ("citizen-science", "citizen-science.html.j2", "citizen-science.yml"),
@@ -276,8 +272,7 @@ def corsi_dacqua() -> list:
     return _FIUMI
 
 
-def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
-              resa: int = 0) -> "Markup":
+def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False) -> "Markup":
     """Disegna la mappa dei punti di campionamento sul corso reale del fiume.
 
     L'inquadratura si adatta ai punti della campagna: il fiume entra ed esce
@@ -286,13 +281,6 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
     Con verticale=True la mappa viene ruotata di un quarto di giro, così da
     stare in una colonna stretta accanto alle schede dei luoghi: il monte
     finisce in alto, la valle in basso e il nord punta a sinistra.
-
-    «resa» è la larghezza in pixel con cui la mappa viene mostrata davvero
-    nella pagina. Serve alle scritte: il disegno si allarga o si stringe per
-    riempire il suo spazio, e con lui le scritte, che così finivano per
-    essere grandi il doppio in una mappa rispetto a un'altra della stessa
-    pagina. Sapendo la larghezza vera le misuriamo al contrario, e il nome
-    di una stazione risulta della stessa grandezza in tutte le mappe.
     """
     dati = dati_campagna(nome)
     punti = [s for s in dati["stazioni"]
@@ -303,26 +291,6 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
 
     larghezza = 520 if verticale else 900
     bordo = 46
-    # quanto il disegno verrà rimpicciolito o ingrandito nella pagina
-    fattore = larghezza / resa if resa else 1.0
-
-    def reso(misura: float) -> float:
-        """Una misura che deve risultare uguale in tutte le mappe.
-
-        Scritte, pallini, spessori: tutto ciò che non è geografia va scritto
-        nelle dimensioni con cui verrà visto, e qui convertito nelle unità
-        del disegno. Così lo stesso pallino è largo undici pixel tanto nella
-        mappa piccola quanto in quella a tutta pagina.
-        """
-        return misura * fattore
-
-    def corpo(misura: float) -> str:
-        return f"{reso(misura):.1f}"
-
-    # La larghezza vera, passata al foglio di stile: è lì che la mappa viene
-    # tenuta fra quattro quinti e una volta questa misura, così le scritte
-    # non scendono mai sotto i dieci pixel né salgono sopra i tredici.
-    misura = f"--mappa-resa:{resa}px;" if resa else ""
 
     lat = [p["lat"] for p in punti]
     lon = [p["lon"] for p in punti]
@@ -366,7 +334,7 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
         f'<svg viewBox="0 0 {larghezza} {altezza}" role="img" '
         f'aria-label="Mappa dei punti di campionamento sul fiume Aniene" '
         f'xmlns="http://www.w3.org/2000/svg" '
-        f'style="{misura}width:100%;height:auto;display:block">',
+        f'style="width:100%;height:auto;display:block">',
         f'<defs><clipPath id="{riquadro}">'
         f'<rect x="0" y="0" width="{larghezza}" height="{altezza}" rx="8"/>'
         f'</clipPath></defs>',
@@ -378,7 +346,7 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
     for fiume in corsi_dacqua():
         principale = fiume["nome"].lower().startswith("aniene")
         colore = "#2D7A9A" if principale else "#9CC4D6"
-        spessore = reso(5 if principale else 3.2)
+        spessore = 5 if principale else 3.2
         for linea in fiume["linee"]:
             tratto, visibile = [], False
             for lon_, lat_ in linea:
@@ -396,64 +364,51 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
 
     # i punti di campionamento, da valle a monte
     etichette = len(punti) <= 10
-    scritti = []
     for indice, p in enumerate(punti):
         x, y = proietta(p["lon"], p["lat"])
         sigla = html.escape(str(p["id"]))
         nome_punto = html.escape(p["nome"])
         pezzi.append(
             f'<g><title>{sigla} · {nome_punto}</title>'
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{reso(11):.1f}" '
-            f'fill="#1A3340" stroke="#fff" stroke-width="{reso(2.5):.1f}"/>'
-            f'<text x="{x:.1f}" y="{y + reso(4):.1f}" text-anchor="middle" '
-            f'font-family="Barlow, sans-serif" font-size="{corpo(12)}" '
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="#1A3340" '
+            f'stroke="#fff" stroke-width="2.5"/>'
+            f'<text x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle" '
+            f'font-family="Barlow, sans-serif" font-size="11.5" '
             f'font-weight="800" fill="#B8D432">{sigla}</text></g>'
         )
         if etichette:
+            # i nomi si alternano sopra e sotto il punto: nel tratto urbano le
+            # stazioni sono vicine e le scritte finirebbero una sull'altra
             if verticale:
                 # in colonna i nomi stanno di fianco, alternati destra e sinistra
                 destra = indice % 2 == 0
-                x_testo = x + reso(17) if destra else x - reso(17)
-                y_testo = y + reso(4.5)
+                x_testo = x + 17 if destra else x - 17
+                y_testo = y + 4.5
                 ancora = "start" if destra else "end"
             else:
-                # I nomi stanno sopra o sotto il punto. Alternarli e basta non
-                # bastava: nel tratto urbano le stazioni sono vicine, e due
-                # nomi non consecutivi finivano sulla stessa riga, uno sopra
-                # l'altro. Per ciascuno si prova una riga alla volta,
-                # allontanandosi dal punto, e si prende la prima dove non
-                # tocca nessuno dei nomi già scritti.
-                largo = len(p["nome"]) * reso(13) * 0.52
-                x_testo, ancora = x, "middle"
-                for salto in RIGHE_NOMI:
-                    y_testo = y + reso(salto)
-                    libero = all(abs(y_testo - yy) > reso(17) or
-                                 x + largo / 2 < xx - ll / 2 - reso(5) or
-                                 x - largo / 2 > xx + ll / 2 + reso(5)
-                                 for xx, yy, ll in scritti)
-                    if libero:
-                        break
-                scritti.append((x, y_testo, largo))
+                sopra = indice % 2 == 0
+                x_testo, y_testo = x, (y - 18 if sopra else y + 26)
+                ancora = "middle"
             pezzi.append(
                 f'<text x="{x_testo:.1f}" y="{y_testo:.1f}" text-anchor="{ancora}" '
-                f'font-family="Barlow, sans-serif" font-size="{corpo(13)}" '
+                f'font-family="Barlow, sans-serif" font-size="13" '
                 f'font-weight="700" fill="#1A3340" '
-                f'stroke="#EDF1EE" stroke-width="{reso(4):.1f}" paint-order="stroke" '
+                f'stroke="#EDF1EE" stroke-width="4" paint-order="stroke" '
                 f'>{nome_punto}</text>'
             )
 
     pezzi.append("</g>")
-    stile = (f'font-family="Barlow, sans-serif" font-size="{corpo(12)}" '
-             f'font-weight="800" fill="#4A5568" letter-spacing="1.4"')
+    stile = ('font-family="Barlow, sans-serif" font-size="12" font-weight="800" '
+             'fill="#4A5568" letter-spacing="1.4"')
     if verticale:
         pezzi.append(
             f'<text x="{larghezza / 2:.0f}" y="24" text-anchor="middle" {stile}>MONTE</text>'
             f'<text x="{larghezza / 2:.0f}" y="{altezza - 14}" text-anchor="middle" '
             f'{stile}>VALLE</text>'
             f'<text x="12" y="{altezza - 14}" font-family="Barlow, sans-serif" '
-            f'font-size="{corpo(11)}" fill="#6B7A85">← nord</text>'
+            f'font-size="10.5" fill="#6B7A85">← nord</text>'
             f'<text x="{larghezza - 12}" y="{altezza - 14}" text-anchor="end" '
-            f'font-family="Barlow, sans-serif" font-size="{corpo(11)}" fill="#6B7A85">'
+            f'font-family="Barlow, sans-serif" font-size="10.5" fill="#6B7A85">'
             f'Corso del fiume: OpenStreetMap</text>'
         )
     else:
@@ -462,7 +417,7 @@ def mappa_svg(nome: str, altezza: int = 420, verticale: bool = False,
             f'<text x="{larghezza - bordo + 18}" y="{altezza - 14}" text-anchor="end" '
             f'{stile}>MONTE</text>'
             f'<text x="{larghezza - bordo + 18}" y="18" text-anchor="end" '
-            f'font-family="Barlow, sans-serif" font-size="{corpo(11)}" fill="#6B7A85">'
+            f'font-family="Barlow, sans-serif" font-size="10.5" fill="#6B7A85">'
             f'Corso del fiume: OpenStreetMap</text>'
         )
     pezzi.append("</svg>")

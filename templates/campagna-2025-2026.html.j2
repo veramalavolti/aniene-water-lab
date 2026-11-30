@@ -49,7 +49,7 @@
     <div class="luoghi">
       <div class="capitolo-testo">{{ parti.paragrafi(c.fissi.intro.paragrafi) }}</div>
       <figure class="mappa">
-        {{ mappa_svg(c.fissi.dashboard.dati, 340, resa=545) }}
+        {{ mappa_svg(c.fissi.dashboard.dati, 340) }}
         <figcaption>{{ c.fissi.intro.mappa_didascalia }}</figcaption>
       </figure>
     </div>
@@ -85,7 +85,7 @@
     {{ parti.testa(c.gommone.titolo) }}
     {{ parti.paragrafi(c.gommone.intro.paragrafi) }}
     <figure class="mappa stacco senza-coda">
-      {{ mappa_svg(c.gommone.dashboard.dati, 380, resa=1075) }}
+      {{ mappa_svg(c.gommone.dashboard.dati, 380) }}
       <figcaption>{{ c.gommone.intro.mappa_didascalia }}</figcaption>
     </figure>
     <div class="nota nota-scura">
