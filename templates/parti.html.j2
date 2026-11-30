@@ -2,12 +2,22 @@
    Nei testi di contenuto il grassetto si scrive con **due asterischi**: il
    filtro |t lo trasforma in <strong> e rende innocuo tutto il resto. #}
 
-{% macro hero(c, occhiello='', compatto=false) %}
+{% macro hero(c, occhiello='', compatto=false, banda=none) %}
 <section class="hero{% if compatto %} hero-compatto{% endif %}">
   <div class="contenitore hero-griglia">
     <div>
       {% if occhiello %}<p class="hero-occhiello">{{ occhiello }}</p>{% endif %}
       <h1>{{ c.titolo }}</h1>
+      {# La fascia fotografica dentro l'intestazione, fra il titolo e la riga
+         che lo spiega: separa senza aggiungere un'altra etichetta. La
+         didascalia resta solo come testo alternativo, perché qui una riga in
+         più sotto l'immagine spezzerebbe di nuovo il blocco. #}
+      {% if banda %}
+      <figure class="hero-banda">
+        <img src="assets/img/{{ banda.file }}" alt="{{ banda.descrizione }}"
+             width="1600" height="900">
+      </figure>
+      {% endif %}
       <p>{{ c.sottotitolo|t }}</p>
     </div>
     {% if c.get('foto_copertina') and not compatto %}

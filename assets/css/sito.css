@@ -195,6 +195,35 @@ a:hover { color: var(--verde-testo); }
 .hero-compatto .hero-griglia { grid-template-columns: 1fr; gap: 0; }
 .hero-compatto h1 { max-width: 20ch; }
 .hero-compatto p { max-width: 70ch; }
+
+/* La fascia fotografica dentro l'intestazione. Le proporzioni seguono quelle
+   delle altre fotografie larghe del sito — stessa altezza, stesso raggio —
+   ma senza cornice né ombra, che sul fondo scuro farebbero un alone. Lo
+   spazio sopra e sotto è lo stesso, così l'immagine sta davvero in mezzo fra
+   il titolo e la riga che lo spiega. */
+/* Il doppio selettore serve: più sotto «.hero figure» azzera i margini per
+   la fotografia di copertina, ed è più specifico di una classe sola. */
+.hero .hero-banda {
+  display: block; margin: 1.5rem 0;
+  border-radius: var(--radius-md); overflow: hidden;
+}
+.hero .hero-banda img {
+  /* min-height e max-height vanno azzerati: la regola della fotografia di
+     copertina impone un minimo di 230px, che sul telefono vincerebbe
+     sull'altezza calcolata qui e lascerebbe una fascia sproporzionata. */
+  width: 100%; height: clamp(170px, 19vw, 260px);
+  min-height: 0; max-height: none; flex: none;
+  object-fit: cover; object-position: center 58%;
+}
+/* La riga che spiega il titolo prende la larghezza della fascia che ha
+   sopra: così i due blocchi hanno lo stesso margine e si leggono come una
+   cosa sola, invece che come un testo stretto sotto un'immagine larga. */
+.hero-compatto .hero-banda + p { max-width: none; }
+
+@media (max-width: 760px) {
+  .hero .hero-banda { margin: 1.2rem 0; }
+  .hero .hero-banda img { height: clamp(150px, 34vw, 200px); }
+}
 .hero-occhiello {
   font-family: var(--font-display); font-size: .9rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: .14em; color: var(--lime);

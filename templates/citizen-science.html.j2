@@ -35,14 +35,10 @@
 
 {% block contenuto %}
 
-{{ parti.hero(c, 'Il metodo', compatto=true) }}
+{{ parti.hero(c, 'Il metodo', compatto=true, banda=c.foto_apertura) }}
 
 <section class="sezione">
   <div class="contenitore">
-    {# La fotografia fa da ponte fra l'intestazione e il testo: senza, sopra
-       il primo paragrafo si impilavano quattro righe di etichette e titoli,
-       due delle quali dicevano la stessa cosa. #}
-    {{ parti.foto_larga(c.foto_apertura.file, c.foto_apertura.descrizione) }}
     {# Niente sopratitolo: qui sopra c'è già «Il metodo» nell'intestazione
        della pagina, e tre righe di titolo di fila prima del testo sono una
        di troppo. La fotografia fa il lavoro di stacco. #}
