@@ -201,17 +201,16 @@
 
 <section class="sezione" id="ringraziamenti">
   <div class="contenitore">
-    {{ parti.testa_doppia('La rete', c.ringraziamenti.titolo, c.ringraziamenti.testo) }}
-    <div class="loghi">
-      {% for g in loghi %}
-      {% set d = dimensioni(g.logo) %}
-      <span class="logo-box"><img src="assets/img/{{ g.logo }}" alt="{{ g.nome }}"
-            loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}></span>
-      {% endfor %}
+    {# Un richiamo sommesso: i loghi, i ruoli e l'elenco completo stanno nella
+       pagina Contatti, e qui si ripeterebbero. Spicca solo il bottone. #}
+    <div class="richiamo-rete">
+      <div>
+        <p class="etichetta">{{ c.ringraziamenti.etichetta }}</p>
+        <h2>{{ c.ringraziamenti.titolo }}</h2>
+        <p>{{ c.ringraziamenti.testo|t }}</p>
+      </div>
+      <a class="bottone" href="contatti.html#rete">{{ c.ringraziamenti.link_testo }} →</a>
     </div>
-    <p class="bottoni">
-      <a class="bottone" href="contatti.html">Vedi tutti i partner e scrivici →</a>
-    </p>
   </div>
 </section>
 

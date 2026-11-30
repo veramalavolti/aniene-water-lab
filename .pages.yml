@@ -166,11 +166,13 @@ content:
           - { name: intro, label: Testo introduttivo, type: text }
           - { name: voci, label: Obiettivi, type: text, list: true }
       - name: ringraziamenti
-        label: "Sezione: ringraziamenti"
+        label: "Sezione: rimando alla rete"
         type: object
         fields:
+          - { name: etichetta, label: Sopratitolo, type: string }
           - { name: titolo, label: Titolo, type: string }
           - { name: testo, label: Testo, type: text }
+          - { name: link_testo, label: Testo del bottone, type: string }
 
   # -------------------------------------------------------- CITIZEN SCIENCE
   - name: citizen-science

@@ -413,12 +413,6 @@ def main() -> int:
 
     impostazioni = leggi("impostazioni.yml")
     contatti = leggi("contatti.yml")
-    # l'elenco dei loghi per la chiusura della home: uno solo per realtà
-    loghi, visti = [], set()
-    for realta in contatti["rete"]["realta"]:
-        if realta.get("logo") and realta["logo"] not in visti:
-            visti.add(realta["logo"])
-            loghi.append(realta)
     parametri_file = leggi("parametri.yml")
     parametri = parametri_file["parametri"]
     # il colore di ogni soglia, deciso in un punto solo per pagine e dashboard
@@ -452,7 +446,6 @@ def main() -> int:
             "parametri": parametri,
             "legenda_livelli": parametri_file["legenda_livelli"],
             "c": pagina,
-            "loghi": loghi,
             "versione": {
                 "css": impronta(ASSETS / "css" / "sito.css"),
                 "js": impronta(ASSETS / "js" / "dashboard.js"),

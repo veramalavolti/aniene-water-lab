@@ -340,8 +340,12 @@ obiettivi:
     - Rafforzare il **dialogo** tra enti pubblici, associazioni e cittadini per trovare soluzioni condivise.
     - Diffondere **buone pratiche** di cura del territorio, in linea con il Contratto di Fiume Aniene.
 
+# Qui i loghi non si ripetono: stanno per intero nella pagina Contatti, con
+# il ruolo di ognuno e l'elenco di chi non ha un logo. Resta un rimando.
 ringraziamenti:
+  etichetta: La rete
   titolo: Chi ha reso possibile questo percorso
   testo: >-
-    Le associazioni, gli enti e i sostenitori che hanno preso parte alle
-    campagne di monitoraggio dal 2021 al 2026.
+    Il monitoraggio civico esiste perché esistono le associazioni, gli enti e
+    le centinaia di persone che dal 2021 ci hanno messo tempo e mani.
+  link_testo: Vai alla rete del monitoraggio

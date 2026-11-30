@@ -1120,6 +1120,29 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 .vantaggi p { font-size: .94rem; color: var(--text-dim); margin: 0; line-height: 1.55; }
 
+/* Il richiamo alla rete, in chiusura di home: deve farsi notare quel tanto
+   che basta a essere cliccato, non quanto una sezione vera. Fondo appena
+   staccato, nessuna ombra, titolo più piccolo di un titolo di sezione: a
+   spiccare è solo il bottone. */
+.richiamo-rete {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.2rem 2.5rem; align-items: center;
+  padding: 1.6rem 1.8rem;
+  background: var(--cream-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.richiamo-rete h2 {
+  font-size: 1.45rem; font-weight: 800; text-transform: uppercase;
+  color: var(--teal); margin-bottom: var(--sotto-scheda);
+}
+.richiamo-rete p:last-of-type { color: var(--text-dim); margin: 0; max-width: 62ch; }
+.richiamo-rete .bottone { white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .richiamo-rete { grid-template-columns: 1fr; justify-items: start; padding: 1.3rem 1.3rem; }
+  .richiamo-rete .bottone { white-space: normal; }
+}
+
 /* ===================================== foto dentro una colonna di testo */
 
 .foto-inserita {
