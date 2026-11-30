@@ -25,28 +25,23 @@ introduzione:
       Due modi diversi di fotografare lo stato di salute del fiume, con un
       obiettivo comune: raccogliere dati indipendenti, segnalare le criticità e
       sollecitare le verifiche ufficiali.
+  # Numeri nudi, una riga per ciascuno: il dettaglio sta nelle sezioni.
   spalla:
     titolo: La campagna in numeri
     voci:
-      - valore: "9 + 34"
-        testo: >-
-          i **punti campionati**: nove stazioni fisse, dall'alto corso alla
-          confluenza, più trentaquattro immissioni raggiunte in gommone.
+      - valore: "9"
+        testo: stazioni fisse
+      - valore: "34"
+        testo: immissioni in gommone
       - valore: "13"
-        testo: >-
-          le **campagne mensili** sui punti fissi, da ottobre 2025 a ottobre
-          2026, sempre negli stessi luoghi e con lo stesso protocollo.
+        testo: campagne mensili
       - valore: "10"
-        testo: >-
-          i campioni che superano insieme tutti e quattro gli indicatori di
-          **forte pressione organica e fognaria**.
+        testo: campioni hotspot
   sezioni:
     - ancora: dati-fissi
       nome: I dati dei punti fissi
-      descrizione: 9 stazioni, 13 campagne mensili da ottobre 2025 a ottobre 2026.
     - ancora: dati-gommone
       nome: I dati in gommone
-      descrizione: Le immissioni nel fiume da Ponte Lucano alla confluenza nel Tevere.
 
 # ---------------------------------------------------------------- PUNTI FISSI
 

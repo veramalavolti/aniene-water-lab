@@ -362,7 +362,6 @@
   <a class="bottone-sezione" href="#{{ v.ancora }}">
     <span class="bottone-sezione-numero" aria-hidden="true">{{ loop.index }}</span>
     <strong>{{ v.nome }}</strong>
-    <span>{{ v.descrizione }}</span>
   </a>
   {% endfor %}
 </div>
@@ -398,6 +397,15 @@
       <a class="bottone bottone-piccolo" href="{{ blocco.spalla.link }}">{{ blocco.spalla.link_testo }} →</a>
       {% endif %}
     </div>
+    {# Un secondo riquadro, quando la campagna ne ha uno: per esempio il
+       protocollo, che non merita una sezione sua ma va detto. #}
+    {% if blocco.get('riquadro') %}
+    <div class="riquadro spalla-riquadro">
+      <h3>{{ blocco.riquadro.titolo }}</h3>
+      <p>{{ blocco.riquadro.testo|t }}</p>
+      <a class="bottone bottone-piccolo" href="{{ blocco.riquadro.link }}">{{ blocco.riquadro.link_testo }} →</a>
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endmacro %}

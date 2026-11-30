@@ -34,7 +34,7 @@
 
 <section class="sezione" id="luoghi">
   <div class="contenitore">
-    {{ parti.testa_doppia('Dove', c.luoghi.titolo, c.luoghi.intro) }}
+    {{ parti.testa('Dove', c.luoghi.titolo) }}
     <figure class="mappa mappa-larga">
       {{ mappa_svg(c.dashboard.dati, 400) }}
       <figcaption>{{ c.luoghi.mappa_didascalia }}</figcaption>
@@ -71,20 +71,6 @@
   <div class="contenitore">
     {{ parti.testa('I risultati', c.sintesi.titolo) }}
     {{ parti.sintesi_con_spalla(c.sintesi) }}
-  </div>
-</section>
-
-<section class="sezione" id="schede">
-  <div class="contenitore">
-    {{ parti.testa_doppia('Il protocollo', c.schede.titolo, c.schede.intro) }}
-    {# Le schede dei parametri non si ripetono qui: stanno per intero nella
-       pagina sul metodo, e questa sezione dice solo cosa è stato misurato. #}
-    <div class="testo-stretto">
-      {{ parti.paragrafi(c.schede.paragrafi) }}
-      <p class="bottoni senza-coda">
-        <a class="bottone" href="citizen-science.html#parametri">{{ c.schede.rimando }} →</a>
-      </p>
-    </div>
   </div>
 </section>
 

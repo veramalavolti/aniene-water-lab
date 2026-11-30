@@ -303,7 +303,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: mappa_didascalia, label: Didascalia della mappa, type: text }
           - name: stazioni
             label: Le stazioni
@@ -450,14 +449,6 @@ content:
         fields:
           - { name: file, label: Foto, type: image, options: { media: fotografie, path: foto } }
           - { name: descrizione, label: Didascalia, type: text }
-      - name: schede
-        label: "Sezione: cosa abbiamo misurato e come"
-        type: object
-        fields:
-          - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
-          - { name: paragrafi, label: Paragrafi, type: text, list: true }
-          - { name: rimando, label: Testo del bottone verso le schede, type: string }
       - name: rete
         label: "Sezione: la rete territoriale"
         type: object
@@ -521,7 +512,6 @@ content:
             fields:
               - { name: ancora, label: Collegamento interno, type: string }
               - { name: nome, label: Nome, type: string }
-              - { name: descrizione, label: Descrizione, type: text }
       - name: fissi
         label: "Sezione 1: i punti fissi"
         type: object

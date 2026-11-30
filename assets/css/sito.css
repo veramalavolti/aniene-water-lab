@@ -1352,6 +1352,30 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .spalla-numeri dd { margin: .15rem 0 0; font-size: .92rem; color: var(--text-dim); line-height: 1.45; }
 .spalla-numeri .bottone { margin-top: 1.2rem; }
 
+/* La variante nuda: numeri che si contano, non si spiegano. Valore ed
+   etichetta sulla stessa riga, su fondo scuro come le altre fasce di dati
+   del sito, perché la colonna di sinistra è già tutta testo. */
+.numeri-nudi {
+  background: var(--teal); border: 0; border-top: 4px solid var(--lime);
+  --grassetto: var(--lime);
+}
+.numeri-nudi h3 { color: var(--lime); }
+.numeri-nudi dl { gap: .55rem; }
+.numeri-nudi dl > div {
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: .65rem; align-items: baseline;
+}
+.numeri-nudi dt { font-size: 1.5rem; color: var(--lime); min-width: 2.4ch; }
+.numeri-nudi dd {
+  margin: 0; color: var(--text-inv); font-size: .95rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .02em; line-height: 1.2;
+}
+
+/* Il riquadro che segue i numeri nella stessa colonna. */
+.spalla-riquadro { margin-top: 1rem; }
+.spalla-riquadro p { font-size: .92rem; color: var(--text-dim); }
+.spalla-riquadro .bottone { margin-top: .9rem; }
+
 @media (max-width: 900px) {
   .testo-lato { grid-template-columns: 1fr; gap: 1.6rem; }
   .testo-lato .spalla { position: static; }

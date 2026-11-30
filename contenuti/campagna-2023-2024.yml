@@ -71,9 +71,6 @@ numeri:
 
 luoghi:
   titolo: I punti di monitoraggio
-  intro: >-
-    I nove punti di campionamento scelti per il monitoraggio 2023/2024, da valle
-    verso monte.
   mappa_didascalia: >-
     I nove punti alle loro coordinate reali, uniti nell'ordine in cui scorre il
     fiume: a destra l'alto corso, a sinistra la confluenza nel Tevere.
@@ -175,6 +172,19 @@ sintesi:
           Tivoli: un salto netto, probabilmente legato alle cave.
     link: "#report"
     link_testo: Scarica il report completo
+  # Era una sezione a sé, «Cosa abbiamo misurato e come»: diceva in due
+  # paragrafi quello che qui sta in quattro righe, e le schede complete di
+  # ogni parametro stanno comunque nella pagina sul metodo.
+  riquadro:
+    titolo: Cosa abbiamo misurato
+    testo: >-
+      Nove parametri, gli stessi in ogni stazione e in ogni uscita. Quattro
+      formano l'indice **LIMeco** — ossigeno, ammonio, nitrati, fosfati — gli
+      altri descrivono le condizioni fisiche dell'acqua e la contaminazione
+      fecale. Misure in campo con il kit **Fresh Water Watch**, sotto la
+      supervisione di **Bruna Gumiero**.
+    link: citizen-science.html#parametri
+    link_testo: Che cosa misura ogni parametro
   paragrafi:
     - >-
       Dopo un anno di monitoraggio, il quadro è in parte rassicurante e in parte
@@ -202,26 +212,6 @@ sintesi:
       aprile 2024, e a settembre e ottobre le stazioni a valle arrivano a
       88.000–153.000 UFC. **Solo la stazione più a monte, a Subiaco, è sempre
       risultata adeguata alla balneazione.**
-
-# Questa sezione riassume e non ripete: la scheda di ogni parametro — cosa
-# misura, come si legge, quali sono le soglie — sta una volta sola nella pagina
-# sul metodo, dove il rimando qui sotto porta.
-schede:
-  titolo: Cosa abbiamo misurato e come
-  intro: >-
-    Nove parametri, gli stessi in ogni stazione e in ogni uscita.
-  paragrafi:
-    - >-
-      Quattro formano l'indice LIMeco, il righello di legge per lo stato trofico
-      del fiume: **ossigeno disciolto, azoto ammoniacale, nitrati e fosfati**.
-      **Temperatura, pH, conducibilità e torbidità** descrivono le condizioni
-      fisiche dell'acqua, ed **Escherichia coli** la contaminazione fecale.
-    - >-
-      Tutte le misure sono state fatte in campo con il kit **Fresh Water
-      Watch**, tranne Escherichia coli, coltivato in piastra e incubato. Il
-      protocollo è quello delle altre campagne, sotto la supervisione
-      dell'ecologa fluviale **Bruna Gumiero**.
-  rimando: Che cosa misura ogni parametro, soglia per soglia
 
 rete:
   etichetta: Chi l'ha resa possibile
