@@ -1370,10 +1370,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   border-left: 5px solid var(--lime-dark); border-radius: var(--radius-md);
   padding: 1.5rem 1.7rem; margin-bottom: 1.6rem; box-shadow: var(--shadow-sm);
 }
-.guida-dash h3 {
-  font-family: var(--font-display); font-size: 1.35rem; font-weight: 800;
-  text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-blocco);
-}
+
 .guida-dash p { font-size: .98rem; margin-bottom: .8rem; }
 .guida-dash ol { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .45rem; }
 .guida-dash li { font-size: .96rem; }
@@ -1395,7 +1392,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .guida-dash-esempi article {
   border-left: 3px solid var(--lime-dark); padding-left: .9rem;
 }
-.guida-dash-esempi h4 { font-size: 1rem; font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
+.guida-dash-esempi h3 { font-size: 1rem; font-weight: 800; color: var(--teal); margin-bottom: var(--sotto-scheda); }
 .guida-dash-esempi p { font-size: .93rem; color: var(--text-dim); margin: 0; }
 
 /* ================================================== i passaggi per contribuire */

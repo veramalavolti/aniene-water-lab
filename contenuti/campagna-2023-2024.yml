@@ -154,9 +154,6 @@ gommone:
 
 dashboard:
   titolo: I risultati del monitoraggio
-  intro: >-
-    I dati di tutte le stazioni, parametro per parametro e campagna per
-    campagna. Come si legge il grafico è spiegato qui sotto.
   dati: campagna-2023-2024
 
 sintesi:

@@ -63,7 +63,7 @@ pie_di_pagina:
 # sola e vale per tutte le campagne.
 
 guida_dashboard:
-  titolo: Come si usa questa dashboard
+  # Niente titolo: il riquadro si presenta con la sua prima riga.
   intro: >-
     La dashboard serve a **farle delle domande**: dove peggiora il fiume, quando
     è successo, quali punti superano le soglie di legge. Si muove in quattro

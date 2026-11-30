@@ -326,7 +326,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: dati, label: File dei dati (non modificare), type: string }
       - name: schede
         label: "Sezione: le schede dei parametri"
@@ -424,7 +423,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: dati, label: File dei dati (non modificare), type: string }
       - name: sintesi
         label: "Sezione: in breve"
@@ -539,7 +537,6 @@ content:
             type: object
             fields:
               - { name: titolo, label: Titolo, type: string }
-              - { name: intro, label: Testo introduttivo, type: text }
               - { name: dati, label: File dei dati (non modificare), type: string }
           - name: sintesi
             label: In breve
@@ -604,7 +601,6 @@ content:
             type: object
             fields:
               - { name: titolo, label: Titolo, type: string }
-              - { name: intro, label: Testo introduttivo, type: text }
               - { name: dati, label: File dei dati (non modificare), type: string }
           - name: sintesi
             label: In breve
@@ -859,7 +855,6 @@ content:
         label: "Come si usa la dashboard (vale per tutte le campagne)"
         type: object
         fields:
-          - { name: titolo, label: Titolo, type: string }
           - { name: intro, label: Testo introduttivo, type: text }
           - { name: passi, label: I passaggi, type: text, list: true }
           - { name: esempi_invito, label: Testo del riquadro da aprire, type: string }

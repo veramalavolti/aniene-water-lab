@@ -111,11 +111,10 @@
 {% macro dashboard(blocco, riepilogo, guida=none) %}
 {% set r = riepilogo(blocco.dati) %}
 <h2 class="titolo-sezione">{{ blocco.titolo }}</h2>
-<p class="occhiello-testo">{{ blocco.intro|t }}</p>
 {% if guida %}
-{# Le istruzioni stanno sopra al grafico: si leggono prima di provare. #}
+{# Le istruzioni stanno sopra al grafico: si leggono prima di provare. Senza
+   titoletto: il riquadro si presenta da solo con la sua prima riga. #}
 <div class="guida-dash">
-  <h3>{{ guida.titolo }}</h3>
   <p>{{ guida.intro|t }}</p>
   <ol>
     {% for passo in guida.passi %}<li>{{ passo|t }}</li>{% endfor %}
@@ -125,7 +124,7 @@
     <div class="guida-dash-esempi">
       {% for e in guida.esempi %}
       <article>
-        <h4>{{ e.titolo }}</h4>
+        <h3>{{ e.titolo }}</h3>
         <p>{{ e.testo|t }}</p>
       </article>
       {% endfor %}

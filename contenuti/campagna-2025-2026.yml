@@ -68,9 +68,6 @@ fissi:
         le due annualità e di capire se e dove la situazione sta cambiando.
   dashboard:
     titolo: I risultati nei punti fissi
-    intro: >-
-      I dati dei nove punti fissi, da Subiaco alla confluenza nel Tevere, mese
-      per mese. Come si legge il grafico è spiegato qui sotto.
     dati: campagna-2025-2026
   sintesi:
     titolo: In breve
@@ -274,9 +271,6 @@ gommone:
         «&gt;», il valore supera il limite di rilevamento del kit.
   dashboard:
     titolo: I risultati delle campagne in gommone
-    intro: >-
-      I dati dei punti campionati in gommone, da Ponte Lucano alla confluenza
-      nel Tevere. Come si legge il grafico è spiegato qui sotto.
     dati: campagna-2025-2026-gommone
   sintesi:
     titolo: In breve
