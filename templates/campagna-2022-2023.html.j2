@@ -19,7 +19,7 @@
       <div>
         {{ parti.testa('2022 – 2023', c.romaup.titolo) }}
         {{ parti.paragrafi(c.romaup.paragrafi) }}
-        <figure class="foto-larga" style="margin-bottom:0">
+        <figure class="foto-larga senza-coda">
           <img src="assets/img/{{ c.romaup.foto }}" alt="{{ c.romaup.foto_descrizione }}" loading="lazy" width="1200" height="800">
           <figcaption>{{ c.romaup.foto_descrizione }}</figcaption>
         </figure>
@@ -41,7 +41,7 @@
     <div class="testo-lato">
       <div>
         {{ parti.paragrafi(c.analisi.paragrafi) }}
-        <p class="bottoni" style="margin-bottom:0">
+        <p class="bottoni senza-coda">
           <a class="bottone" href="citizen-science.html#parametri">{{ c.analisi.rimando }} →</a>
         </p>
       </div>

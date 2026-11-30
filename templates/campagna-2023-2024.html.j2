@@ -18,9 +18,9 @@
       </div>
     </div>
   </div>
-  <div class="contenitore" style="margin-top:1.4rem">
+  <div class="contenitore stacco">
     <p class="etichetta">{{ c.numeri.titolo }}</p>
-    <div class="numeri numeri-chiari" style="margin-top:.8rem">
+    <div class="numeri numeri-chiari">
       {% for n in c.numeri.voci %}
       <div>
         <div class="numero-valore">{{ n.valore }}</div>
@@ -81,7 +81,7 @@
        pagina sul metodo, e questa sezione dice solo cosa è stato misurato. #}
     <div class="testo-stretto">
       {{ parti.paragrafi(c.schede.paragrafi) }}
-      <p class="bottoni" style="margin-bottom:0">
+      <p class="bottoni senza-coda">
         <a class="bottone" href="citizen-science.html#parametri">{{ c.schede.rimando }} →</a>
       </p>
     </div>

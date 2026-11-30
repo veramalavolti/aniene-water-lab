@@ -78,7 +78,7 @@
 <section class="sezione">
   <div class="contenitore foto-affiancata">
     <div>
-      <h3 class="sotto-titolo" style="margin-top:0">{{ c.progetto.chi.titolo }}</h3>
+      <h3 class="sotto-titolo">{{ c.progetto.chi.titolo }}</h3>
       <p>{{ c.progetto.chi.testo|t }}</p>
       <h3 class="sotto-titolo">{{ c.progetto.cosa.titolo }}</h3>
       <ul class="elenco-spunte">
@@ -142,7 +142,7 @@
       </div>
     </div>
 
-    <h3 class="sotto-titolo" style="margin-top:2.6rem">{{ c.citizen_science.card_titolo }}</h3>
+    <h3 class="sotto-titolo">{{ c.citizen_science.card_titolo }}</h3>
     <div class="vantaggi">
       {% for s in c.citizen_science.card %}
       <article>
@@ -162,7 +162,7 @@
     <div class="metodo-griglia">
       <div class="capitolo-testo">
         {{ parti.paragrafi(c.metodologia.paragrafi) }}
-        <p class="bottoni" style="margin-bottom:0">
+        <p class="bottoni senza-coda">
           <a class="bottone" href="citizen-science.html#parametri">{{ c.metodologia.approfondisci }} →</a>
         </p>
       </div>
@@ -171,7 +171,7 @@
           <p class="etichetta">{{ c.metodologia.fresh_water_watch.etichetta }}</p>
           <h3>{{ c.metodologia.fresh_water_watch.titolo }}</h3>
           <p>{{ c.metodologia.fresh_water_watch.testo|t }}</p>
-          <p class="bottoni" style="margin-bottom:0">
+          <p class="bottoni senza-coda">
             <a class="bottone" href="{{ c.metodologia.fresh_water_watch.link }}" rel="noopener">{{ c.metodologia.fresh_water_watch.link_testo }} ↗</a>
             <a class="bottone bottone-chiaro" href="{{ c.metodologia.fresh_water_watch.link_passi }}">{{ c.metodologia.fresh_water_watch.link_passi_testo }} →</a>
           </p>

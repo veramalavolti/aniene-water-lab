@@ -13,7 +13,7 @@
     </figure>
     {% endif %}
     <div class="capitolo-testo">
-      <h3 class="sotto-titolo" style="margin-top:0">{{ b.titolo }}</h3>
+      <h3 class="sotto-titolo">{{ b.titolo }}</h3>
       {{ parti.paragrafi(b.paragrafi) }}
     </div>
     {% if b.lato != 'sinistra' %}
@@ -25,7 +25,7 @@
   </div>
   {% else %}
   <div class="capitolo-testo">
-    <h3 class="sotto-titolo" style="margin-top:0">{{ b.titolo }}</h3>
+    <h3 class="sotto-titolo">{{ b.titolo }}</h3>
     {{ parti.paragrafi(b.paragrafi) }}
   </div>
   {% endif %}
@@ -50,10 +50,10 @@
         {{ parti.paragrafi(c.scienza_partecipata.riquadro.paragrafi) }}
       </div>
     </div>
-    <div class="capitolo" style="margin-top:2rem">
+    <div class="capitolo stacco">
       <div class="capitolo-blocco">
         <div class="capitolo-testo">
-          <h3 class="sotto-titolo" style="margin-top:0">{{ c.scienza_partecipata.chiusura_titolo }}</h3>
+          <h3 class="sotto-titolo">{{ c.scienza_partecipata.chiusura_titolo }}</h3>
           {{ parti.paragrafi(c.scienza_partecipata.chiusura) }}
         </div>
         <figure>
@@ -121,7 +121,7 @@
           <p class="etichetta">{{ c.fresh_water_watch.etichetta }}</p>
           <h3>{{ c.fresh_water_watch.titolo }}</h3>
           {{ parti.paragrafi(c.fresh_water_watch.paragrafi) }}
-          <p class="bottoni" style="margin-bottom:0">
+          <p class="bottoni senza-coda">
             <a class="bottone" href="{{ c.fresh_water_watch.link }}" rel="noopener">{{ c.fresh_water_watch.link_testo }} ↗</a>
           </p>
         </div>
@@ -145,7 +145,7 @@
       <li><b>{{ v.titolo }}.</b> {{ v.testo|t }}</li>
       {% endfor %}
     </ul>
-    <div style="margin-top:2rem">
+    <div class="stacco">
       {{ parti.galleria(c.macroinvertebrati.foto) }}
     </div>
   </div>

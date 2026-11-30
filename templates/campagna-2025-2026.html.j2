@@ -72,10 +72,10 @@
 <section class="sezione">
   <div class="contenitore">
     {{ parti.schede_campagna(c.fissi.schede, parametri) }}
-    <div style="margin-top:2rem">
+    <div class="stacco">
       {{ parti.galleria(c.fissi.foto) }}
     </div>
-    <p class="bottoni" style="margin-top:2rem">
+    <p class="bottoni stacco">
       <a class="bottone" href="#dati-gommone">Vai ai dati in gommone ↓</a>
     </p>
   </div>
@@ -87,11 +87,11 @@
   <div class="contenitore">
     {{ parti.testa('Sezione 2', c.gommone.titolo) }}
     {{ parti.paragrafi(c.gommone.intro.paragrafi) }}
-    <figure class="mappa" style="margin:1.6rem 0 0">
+    <figure class="mappa stacco senza-coda">
       {{ mappa_svg(c.gommone.dashboard.dati, 380) }}
       <figcaption>{{ c.gommone.intro.mappa_didascalia }}</figcaption>
     </figure>
-    <div class="nota" style="background:rgba(240,237,230,.08);color:var(--text-inv-dim);border-left-color:var(--lime)">
+    <div class="nota nota-scura">
       <p><b>{{ c.gommone.intro.come_leggere.titolo }}.</b> {{ c.gommone.intro.come_leggere.testo|t }}</p>
     </div>
   </div>
@@ -130,7 +130,7 @@
           <li>{{ criterio }}</li>
           {% endfor %}
         </ul>
-        <div style="margin-top:1.6rem">{{ parti.paragrafi(c.gommone.hotspot.chiusura) }}</div>
+        <div class="stacco">{{ parti.paragrafi(c.gommone.hotspot.chiusura) }}</div>
       </div>
       <div class="spalla">
         <div class="riquadro hotspot-box">
@@ -191,10 +191,10 @@
       <li><b>{{ v.titolo }}.</b> {{ v.testo }}</li>
       {% endfor %}
     </ul>
-    <div style="margin-top:2rem">
+    <div class="stacco">
       {{ parti.galleria(c.gommone.foto) }}
     </div>
-    <p class="bottoni" style="margin-top:2rem">
+    <p class="bottoni stacco">
       <a class="bottone bottone-chiaro" href="#dati-fissi">Torna ai dati dei punti fissi ↑</a>
     </p>
   </div>

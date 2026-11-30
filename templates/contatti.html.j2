@@ -18,7 +18,7 @@
         <p class="articolo-firma">di {{ c.bollettino.in_evidenza.autore }}</p>
         <p class="articolo-sommario">{{ c.bollettino.in_evidenza.sommario|t }}</p>
         {{ parti.paragrafi(c.bollettino.in_evidenza.paragrafi) }}
-        <p class="bottoni" style="margin-bottom:0">
+        <p class="bottoni senza-coda">
           <a class="bottone" href="{{ c.bollettino.in_evidenza.link }}" rel="noopener">
             {{ c.bollettino.in_evidenza.link_testo }} ↗</a>
         </p>

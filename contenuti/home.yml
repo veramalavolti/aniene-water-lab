@@ -266,6 +266,8 @@ citizen_science:
       testo: >-
         **Allargare i soggetti** che definiscono e risolvono il problema
         scientifico: è la citizen science estrema.
+  # Tre sole fotografie: la colonna finisce all'altezza del testo accanto,
+  # invece di proseguire da sola per mezzo schermo.
   foto_griglia:
     - file: strumenti/secchio-tubo.jpg
       didascalia: Il secchio e il tubo di Secchi per la torbidità
@@ -274,10 +276,6 @@ citizen_science:
       didascalia: Le schede colore di Fresh Water Watch
     - file: strumenti/ossigeno.jpg
       didascalia: Il kit per l'ossigeno disciolto
-    - file: strumenti/bottiglia-sterile.jpg
-      didascalia: Il campione sterile per l'E. coli
-    - file: strumenti/reagente.jpg
-      didascalia: Il reagente cambia colore
 metodologia:
   titolo: La nostra metodologia
   paragrafi:
