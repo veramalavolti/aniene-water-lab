@@ -579,13 +579,6 @@ content:
                   - { name: stato, label: Giudizio, type: string }
                   - { name: cosa_trovato, label: Cosa abbiamo trovato, type: text }
                   - { name: cause, label: Possibili cause, type: text }
-          - name: foto
-            label: Fotografie
-            type: object
-            list: true
-            fields:
-              - { name: file, label: Foto, type: image, options: { media: fotografie, path: foto } }
-              - { name: descrizione, label: Didascalia, type: text }
       - name: gommone
         label: "Sezione 2: i dati in gommone"
         type: object

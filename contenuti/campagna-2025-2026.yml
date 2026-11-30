@@ -218,14 +218,6 @@ fissi:
           Attività umane come discariche edilizie, cave e liquami non depurati,
           oppure cause naturali come l'erosione delle rocce e la crescita di
           alghe e fitoplancton.
-  foto:
-    - file: foto/prelievo-secchio.jpg
-      descrizione: Il prelievo con il secchio in una delle stazioni fisse.
-    - file: foto/piastra-ecoli-2.jpg
-      descrizione: Le colonie blu di Escherichia coli su piastra Compact Dry EC.
-    - file: foto/incubatrice.jpg
-      descrizione: Le piastre in incubatrice per 24 ore a 36 °C.
-
 # ------------------------------------------------------------------ GOMMONE
 
 gommone:
