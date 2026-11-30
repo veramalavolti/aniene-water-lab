@@ -46,7 +46,6 @@
   --t-h4: clamp(1.1rem, 1.2vw, 1.2rem);
   --t-corpo: 1.08rem;
   --t-piccolo: .92rem;
-  --t-etichetta: .78rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -189,8 +188,6 @@ a:hover { color: var(--verde-testo); }
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 3rem; align-items: stretch;
 }
-/* Quando la pagina ha già una fotografia larga sotto il titolo, l'occhiello
-   resta solo testo: niente immagine ripetuta e nessun vuoto da riempire. */
 .hero-compatto { padding-block: 2.4rem; }
 .hero-compatto .hero-griglia { grid-template-columns: 1fr; gap: 0; }
 .hero-compatto h1 { max-width: 20ch; }
@@ -223,11 +220,6 @@ a:hover { color: var(--verde-testo); }
 @media (max-width: 760px) {
   .hero .hero-banda { margin: 1.2rem 0; }
   .hero .hero-banda img { height: clamp(150px, 34vw, 200px); }
-}
-.hero-occhiello {
-  font-family: var(--font-display); font-size: .9rem; font-weight: 800;
-  text-transform: uppercase; letter-spacing: .14em; color: var(--lime);
-  margin-bottom: .6rem;
 }
 .hero h1 {
   font-size: var(--t-h1); font-weight: 900; text-transform: uppercase;
@@ -275,12 +267,6 @@ main { padding-bottom: 4rem; }
 .sezione + .sezione-scura { padding-top: var(--stacco-banda); }
 .sezione-chiara { background: var(--cream-alt); padding-block: var(--stacco-banda); }
 
-.etichetta {
-  font-family: var(--font-display); font-size: var(--t-etichetta); font-weight: 800;
-  text-transform: uppercase; letter-spacing: .16em; color: var(--verde-testo);
-  margin-bottom: .55rem;
-}
-.sezione-scura .etichetta { color: var(--lime); }
 .titolo-sezione {
   font-size: var(--t-h2); font-weight: 900; text-transform: uppercase;
   color: var(--teal); margin-bottom: 1.1rem; letter-spacing: .015em;
@@ -292,7 +278,6 @@ main { padding-bottom: 4rem; }
   background: var(--lime-dark); border-radius: 2px; margin-bottom: .8rem;
 }
 .sezione-scura .titolo-sezione::before, .obiettivi .titolo-sezione::before { background: var(--lime); }
-.etichetta + .titolo-sezione::before { display: none; }
 .sezione-scura .titolo-sezione { color: var(--text-inv); }
 /* Titolo a sinistra e testo a destra. Le due colonne erano fisse a 5 e 7
    dodicesimi: un titolo corto lasciava una fascia vuota larga anche duecento
@@ -378,7 +363,7 @@ main { padding-bottom: 4rem; }
   margin: var(--stacco-banda) 0 var(--sotto-blocco); letter-spacing: .04em;
 }
 .sezione-scura .sotto-titolo { color: var(--lime); }
-.doppia > div > h2:first-child, .doppia > div > .etichetta:first-child { margin-top: 0; }
+.doppia > div > h2:first-child { margin-top: 0; }
 @media (max-width: 980px) {
   .doppia { grid-template-columns: 1fr; }
   .doppia > div + div { border-left: 0; border-top: 1px solid var(--border); }
@@ -414,8 +399,8 @@ main { padding-bottom: 4rem; }
 .scheda p + p { margin-top: .6rem; }
 
 /* schede dei parametri, con foto */
-/* Il rimando in cima alle schede: staccato dall'occhiello che lo precede e
-   dalla griglia che lo segue, altrimenti sembra incollato alla prima scheda. */
+/* Il rimando in cima alle schede: staccato dalla riga che lo precede e dalla
+   griglia che lo segue, altrimenti sembra incollato alla prima scheda. */
 .rimando-schede { margin: .2rem 0 1.9rem; }
 /* Quando non c'è la riga di apertura il bottone segue il titolo: serve più
    aria sopra, altrimenti sembra appeso al titolo. */
@@ -874,7 +859,6 @@ td.oltre { font-weight: 800; }
   border: 1.5px solid var(--lime-border);
   border-radius: var(--radius-lg); padding: 2.2rem 2.4rem;
 }
-.fww .etichetta { color: var(--lime); }
 .fww h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 900; text-transform: uppercase; margin-bottom: var(--sotto-blocco); }
 .fww p { color: var(--text-inv-dim); max-width: none; }
 /* La riga che dice che cosa farne, sopra i due codici. */

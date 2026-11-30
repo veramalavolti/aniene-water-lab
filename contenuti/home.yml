@@ -304,7 +304,6 @@ metodologia:
       alimentando un **database aperto e condiviso**.
   approfondisci: Vedi le schede dei parametri
   fresh_water_watch:
-    etichetta: La rete internazionale
     titolo: I dati entrano in una banca dati mondiale
     testo: >-
       Per fosfati, nitrati e torbidità usiamo il kit di **Fresh Water Watch
@@ -343,7 +342,6 @@ obiettivi:
 # Qui i loghi non si ripetono: stanno per intero nella pagina Contatti, con
 # il ruolo di ognuno e l'elenco di chi non ha un logo. Resta un rimando.
 ringraziamenti:
-  etichetta: La rete
   titolo: Chi ha reso possibile questo percorso
   testo: >-
     Il monitoraggio civico esiste perché esistono le associazioni, gli enti e

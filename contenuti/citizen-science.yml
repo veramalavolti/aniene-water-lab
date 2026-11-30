@@ -277,7 +277,6 @@ metodologia:
 
 # La rete internazionale a cui mandiamo i dati raccolti sull'Aniene.
 fresh_water_watch:
-  etichetta: La rete internazionale
   titolo: I dati dell'Aniene entrano in una banca dati mondiale
   paragrafi:
     - >-
@@ -400,7 +399,6 @@ campagne:
 # spiega perché abbiamo aggiunto l'ossigeno disciolto e come si legge l'indice.
 
 limeco:
-  etichetta: L'indice ufficiale
   titolo: Che cos'è il LIMeco
   intro: >-
     È l'indice con cui la legge italiana misura quanto un fiume è carico di

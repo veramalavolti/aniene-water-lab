@@ -441,7 +441,6 @@ gommone:
   # intorno all'acqua. Viene dal capitolo sulle osservazioni naturalistiche
   # della relazione delle campagne in gommone 2025-2026.
   natura:
-    etichetta: Oltre la chimica
     titolo: Il fiume visto da vicino
     intro: >-
       Le analisi dicono che cosa c'è nell'acqua. Percorrere lo stesso tratto in
@@ -597,7 +596,6 @@ report:
 # rende possibile questo percorso».
 
 rete:
-  etichetta: Chi la rende possibile
   titolo: La rete territoriale
   intro: >-
     La campagna 2025-2026 è il lavoro di **A Sud e Insieme per l'Aniene**

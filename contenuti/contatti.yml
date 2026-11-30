@@ -14,7 +14,6 @@ foto_copertina_descrizione: >-
 # ------------------------------------------------------------- il bollettino
 
 bollettino:
-  etichetta: Il bollettino dell'Aniene
   titolo: Come sta il fiume, raccontato mano a mano
   intro: >-
     Ogni volta che una campagna si chiude e i dati vengono validati, li

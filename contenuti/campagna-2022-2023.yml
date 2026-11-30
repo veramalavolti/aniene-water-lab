@@ -130,7 +130,6 @@ analisi:
   # Il riquadro di fianco al testo: che cos'è il LIMeco, con il rimando alla
   # spiegazione per esteso nella pagina Citizen science.
   limeco:
-    etichetta: Il righello
     titolo: Che cos'è il LIMeco
     paragrafi:
       - >-
@@ -286,7 +285,6 @@ report:
 # promosso Walk Up Aniene nel 2021.
 
 rete:
-  etichetta: Chi l'ha resa possibile
   titolo: La rete territoriale
   intro: >-
     Walk Up Aniene nasce dalla collaborazione fra **A Sud e Insieme per

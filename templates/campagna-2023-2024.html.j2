@@ -3,7 +3,7 @@
 
 {% block contenuto %}
 
-{{ parti.hero(c, 'Campagna di monitoraggio') }}
+{{ parti.hero(c) }}
 
 <section class="sezione">
   <div class="contenitore">
@@ -39,7 +39,7 @@
 
 <section class="sezione" id="luoghi">
   <div class="contenitore">
-    {{ parti.testa('Dove', c.luoghi.titolo) }}
+    {{ parti.testa(c.luoghi.titolo) }}
     <figure class="mappa mappa-larga">
       {{ mappa_svg(c.dashboard.dati, 400) }}
       <figcaption>{{ c.luoghi.mappa_didascalia }}</figcaption>
@@ -52,7 +52,7 @@
 <section class="sezione" id="gommone">
   <div class="contenitore foto-affiancata">
     <div>
-      {{ parti.testa('Dal fiume', c.gommone.titolo, c.gommone.testo) }}
+      {{ parti.testa(c.gommone.titolo, c.gommone.testo) }}
       <ul class="elenco-spunte">
         {% for v in c.gommone.vantaggi %}
         <li><b>{{ v.titolo }}.</b> {{ v.testo }}</li>
@@ -74,7 +74,7 @@
 
 <section class="sezione sezione-chiara" id="sintesi">
   <div class="contenitore">
-    {{ parti.testa('I risultati', c.sintesi.titolo) }}
+    {{ parti.testa(c.sintesi.titolo) }}
     {{ parti.sintesi_con_spalla(c.sintesi) }}
   </div>
 </section>

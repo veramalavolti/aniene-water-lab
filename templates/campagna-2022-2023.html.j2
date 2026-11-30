@@ -3,13 +3,13 @@
 
 {% block contenuto %}
 
-{{ parti.hero(c, 'Campagna di monitoraggio') }}
+{{ parti.hero(c) }}
 
 <section class="sezione">
   <div class="contenitore">
     <div class="doppia">
       <div>
-        {{ parti.testa('2021', c.walkup.titolo) }}
+        {{ parti.testa(c.walkup.titolo) }}
         {{ parti.paragrafi(c.walkup.paragrafi) }}
         <div class="nota">
           <p>{{ c.walkup.mappa.testo }}</p>
@@ -17,7 +17,7 @@
         </div>
       </div>
       <div>
-        {{ parti.testa('2022 – 2023', c.romaup.titolo) }}
+        {{ parti.testa(c.romaup.titolo) }}
         {{ parti.paragrafi(c.romaup.paragrafi) }}
         <figure class="foto-larga senza-coda">
           <img src="assets/img/{{ c.romaup.foto }}" alt="{{ c.romaup.foto_descrizione }}" loading="lazy" width="1200" height="800">
@@ -30,14 +30,14 @@
 
 <section class="sezione" id="luoghi">
   <div class="contenitore">
-    {{ parti.testa('Dove', c.luoghi.titolo) }}
+    {{ parti.testa(c.luoghi.titolo) }}
     {{ parti.luoghi(c.luoghi, mappa_svg(c.dashboard.dati, 760, verticale=true)) }}
   </div>
 </section>
 
 <section class="sezione sezione-chiara" id="analisi">
   <div class="contenitore">
-    {{ parti.testa('Il protocollo', c.analisi.titolo) }}
+    {{ parti.testa(c.analisi.titolo) }}
     <div class="testo-lato">
       <div>
         {{ parti.paragrafi(c.analisi.paragrafi) }}
@@ -49,7 +49,6 @@
         {# Il LIMeco torna spesso nel testo: qui si dice che cos'è e si manda
            alla spiegazione per esteso, invece di lasciare la colonna vuota. #}
         <aside class="richiamo">
-          <p class="etichetta">{{ c.analisi.limeco.etichetta }}</p>
           <h3>{{ c.analisi.limeco.titolo }}</h3>
           {{ parti.paragrafi(c.analisi.limeco.paragrafi) }}
           <a class="bottone" href="{{ c.analisi.limeco.link }}">{{ c.analisi.limeco.link_testo }} →</a>

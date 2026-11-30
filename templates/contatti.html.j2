@@ -3,13 +3,13 @@
 
 {% block contenuto %}
 
-{{ parti.hero(c, 'Resta in contatto') }}
+{{ parti.hero(c) }}
 
 {# ------------------------------------------------------------ il bollettino #}
 
 <section class="sezione" id="bollettino">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.bollettino.etichetta, c.bollettino.titolo, c.bollettino.intro) }}
+    {{ parti.testa_doppia(c.bollettino.titolo, c.bollettino.intro) }}
 
     <article class="articolo-evidenza">
       <div class="testo">
@@ -44,7 +44,7 @@
 
 <section class="sezione sezione-chiara" id="segnalazioni">
   <div class="contenitore">
-    {{ parti.testa_doppia('Scrivici', c.segnalazioni.titolo, c.segnalazioni.intro) }}
+    {{ parti.testa_doppia(c.segnalazioni.titolo, c.segnalazioni.intro) }}
     <div class="cs-griglia">
       <form class="modulo" id="modulo-segnalazione" data-destinatario="{{ c.segnalazioni.email }}">
         <label>

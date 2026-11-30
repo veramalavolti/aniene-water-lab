@@ -2,11 +2,10 @@
    Nei testi di contenuto il grassetto si scrive con **due asterischi**: il
    filtro |t lo trasforma in <strong> e rende innocuo tutto il resto. #}
 
-{% macro hero(c, occhiello='', compatto=false, banda=none) %}
+{% macro hero(c, compatto=false, banda=none) %}
 <section class="hero{% if compatto %} hero-compatto{% endif %}">
   <div class="contenitore hero-griglia">
     <div>
-      {% if occhiello %}<p class="hero-occhiello">{{ occhiello }}</p>{% endif %}
       <h1>{{ c.titolo }}</h1>
       {# La fascia fotografica dentro l'intestazione, fra il titolo e la riga
          che lo spiega: separa senza aggiungere un'altra etichetta. La
@@ -31,8 +30,7 @@
 {% endmacro %}
 
 
-{% macro testa(etichetta, titolo, testo='') %}
-{% if etichetta %}<p class="etichetta">{{ etichetta }}</p>{% endif %}
+{% macro testa(titolo, testo='') %}
 <h2 class="titolo-sezione">{{ titolo }}</h2>
 {% if testo %}<p class="occhiello-testo">{{ testo|t }}</p>{% endif %}
 {% endmacro %}
@@ -40,10 +38,9 @@
 
 {# Intestazione di sezione su due colonne: il titolo a sinistra e il testo di
    apertura a destra, così la riga è piena e il testo non resta sospeso. #}
-{% macro testa_doppia(etichetta, titolo, testo) %}
+{% macro testa_doppia(titolo, testo) %}
 <div class="testa-doppia">
   <div>
-    {% if etichetta %}<p class="etichetta">{{ etichetta }}</p>{% endif %}
     <h2 class="titolo-sezione">{{ titolo }}</h2>
   </div>
   <p class="occhiello-testo">{{ testo|t }}</p>
@@ -501,7 +498,7 @@
 {% macro rete(blocco) %}
 <section class="sezione sezione-chiara" id="rete">
   <div class="contenitore">
-    {{ testa_doppia(blocco.etichetta, blocco.titolo, blocco.intro) }}
+    {{ testa_doppia(blocco.titolo, blocco.intro) }}
     <div class="realta-griglia">
       {% for v in blocco.voci %}
       <a class="realta" href="{{ v.sito }}" rel="noopener">
