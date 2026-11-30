@@ -152,9 +152,8 @@ analisi:
 dashboard:
   titolo: Cosa abbiamo analizzato e come
   intro: >-
-    Scegli un parametro per vederne l'andamento in tutte le stazioni. Le linee
-    orizzontali sono le soglie di qualità: passandoci sopra con il mouse
-    compaiono il valore, cosa significa superarle e le possibili cause.
+    I dati di tutte le stazioni, parametro per parametro e campagna per
+    campagna. Come si legge il grafico è spiegato qui sotto.
   dati: campagna-2022-2023
 
 schede:

@@ -69,9 +69,8 @@ fissi:
   dashboard:
     titolo: I risultati nei punti fissi
     intro: >-
-      Scegli un parametro per vederne l'andamento in tutte le stazioni. Le linee
-      orizzontali sono le soglie di qualità: passandoci sopra con il mouse
-      compaiono il valore, cosa significa superarle e le possibili cause.
+      I dati dei nove punti fissi, da Subiaco alla confluenza nel Tevere, mese
+      per mese. Come si legge il grafico è spiegato qui sotto.
     dati: campagna-2025-2026
   sintesi:
     titolo: In breve
@@ -276,10 +275,8 @@ gommone:
   dashboard:
     titolo: I risultati delle campagne in gommone
     intro: >-
-      Scegli un parametro per vedere il profilo del fiume da monte a valle,
-      punto per punto. Le linee orizzontali sono le soglie di qualità:
-      passandoci sopra con il mouse compaiono il valore, cosa significa
-      superarle e le possibili cause.
+      I dati dei punti campionati in gommone, da Ponte Lucano alla confluenza
+      nel Tevere. Come si legge il grafico è spiegato qui sotto.
     dati: campagna-2025-2026-gommone
   sintesi:
     titolo: In breve
@@ -478,10 +475,22 @@ gommone:
         descrivono lo **stato degli habitat**, quali specie trovano ancora da
         mangiare e dove nidificare, e in quali punti il corridoio fluviale si
         interrompe.
-    foto: foto/gommone-garzaia.jpg
-    foto_descrizione: >-
-      La garzaia individuata vicino a Ponte Lucano: i nidi degli aironi si
-      vedono d'inverno, quando gli alberi perdono le foglie.
+    # Le fotografie di spalla: quello che si vede dal gommone, in colonna
+    # accanto al testo. Non si ripetono nella galleria in fondo alla pagina.
+    foto:
+      - file: foto/gommone-garzaia.jpg
+        descrizione: >-
+          La garzaia individuata vicino a Ponte Lucano: i nidi degli aironi si
+          vedono d'inverno, quando gli alberi perdono le foglie.
+        inquadratura: alta
+      - file: foto/riva-rifiuti.jpg
+        descrizione: >-
+          Il canneto che prende il posto degli alberi avvicinandosi a Roma, e
+          gli accumuli di rami e materiali trattenuti dalla riva.
+      - file: foto/gommone-tronchi.jpg
+        descrizione: >-
+          Un tronco caduto di traverso all'alveo: ostacola il deflusso e
+          trattiene quello che arriva con le piene.
     voci:
       - titolo: La fascia di vegetazione
         testo: >-
@@ -569,10 +578,6 @@ gommone:
       descrizione: Il campionamento di un'immissione nel fiume.
     - file: foto/gommone-schiuma.jpg
       descrizione: Schiuma e materiale in sospensione in corrispondenza di un'immissione.
-    - file: foto/gommone-tronchi.jpg
-      descrizione: Tronchi e rifiuti accumulati in alveo, che ostacolano il deflusso.
-    - file: foto/riva-rifiuti.jpg
-      descrizione: Rifiuti ingombranti lungo le sponde.
 
 report:
   titolo: I report di questa campagna

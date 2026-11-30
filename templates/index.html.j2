@@ -146,6 +146,7 @@
     <div class="vantaggi">
       {% for s in c.citizen_science.card %}
       <article>
+        <span class="vantaggi-segno">{{ parti.icona(s.icona) }}</span>
         <b>{{ '%02d'|format(loop.index) }}</b>
         <h4>{{ s.titolo }}</h4>
         <p>{{ s.testo|t }}</p>

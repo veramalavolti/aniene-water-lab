@@ -166,13 +166,15 @@
           {% endfor %}
         </div>
       </div>
-      <div class="spalla">
-        <figure class="natura-foto">
-          {% set d = dimensioni(c.gommone.natura.foto) %}
-          <img src="assets/img/{{ c.gommone.natura.foto }}" alt="{{ c.gommone.natura.foto_descrizione }}"
+      <div class="spalla natura-spalla">
+        {% for f in c.gommone.natura.foto %}
+        <figure class="natura-foto{% if f.get('inquadratura') == 'alta' %} natura-foto-alta{% endif %}">
+          {% set d = dimensioni(f.file) %}
+          <img src="assets/img/{{ f.file }}" alt="{{ f.descrizione }}"
                loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
-          <figcaption>{{ c.gommone.natura.foto_descrizione }}</figcaption>
+          <figcaption>{{ f.descrizione }}</figcaption>
         </figure>
+        {% endfor %}
       </div>
     </div>
     <div class="nota">

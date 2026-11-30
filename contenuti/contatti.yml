@@ -107,14 +107,8 @@ segnalazioni:
 # ------------------------------------------- la rete (ultima sezione: grazie)
 
 rete:
-  etichetta: Grazie a chi c'è stato
+  # In pagina resta il solo titolo: niente sopratitolo né testo di apertura.
   titolo: La rete del monitoraggio
-  intro: >-
-    Associazioni, enti e sostenitori che hanno preso parte alle quattro campagne
-    di monitoraggio, dal 2021 a oggi. Il monitoraggio civico esiste perché
-    esistono loro, e le centinaia di persone che ci hanno messo tempo e mani.
-    Accanto a loro lavorano **Fresh Water Watch**, che fornisce il kit e il
-    protocollo di analisi, e la **Rete Orti in Comune**.
   supervisione:
     titolo: Supervisione scientifica
     testo: >-
@@ -177,6 +171,7 @@ rete:
       - Contratto di Fiume Tevere da Castel Giubileo alla Foce
       - Contratto di Fiume Valle dell'Aniene
       - Ente Regionale RomaNatura
+      - Fresh Water Watch – Earthwatch Europe
       - Il Ranch ASD
       - IIS Pacinotti-Archimede
       - Istituto Comprensivo Angelucci, Subiaco
@@ -185,6 +180,7 @@ rete:
       - Mondo Sommerso
       - Museo dei Gladiatori, Associazione Storia di Roma, Tivoli
       - Regina Ciclarum
+      - Rete Orti in Comune
       - Retake Roma Sacco Pastore
       - Roma Adventure ASD
       - SalvaiCiclisti Roma

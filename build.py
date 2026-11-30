@@ -62,18 +62,29 @@ def numero_it(valore) -> str:
     return t
 
 
-def grassetto(testo) -> "Markup":
-    """Permette il grassetto nei testi di contenuto scrivendo **così**.
+def senza_segni(testo) -> str:
+    """Il testo nudo, per i metadati: niente asterischi, niente a capo.
 
-    Chi scrive dal pannello di redazione non deve conoscere l'HTML: mette due
-    asterischi attorno alle parole da mettere in evidenza. Tutto il resto viene
-    comunque reso innocuo, quindi un testo non può rompere la pagina.
+    Titolo e descrizione di una pagina finiscono nelle anteprime dei
+    collegamenti, dove **così** si leggerebbe con gli asterischi in chiaro.
+    """
+    t = re.sub(r"\*+", "", str(testo))
+    return " ".join(t.split())
+
+
+def grassetto(testo) -> "Markup":
+    """Permette grassetto e corsivo nei testi di contenuto: **così** e *così*.
+
+    Chi scrive dal pannello di redazione non deve conoscere l'HTML: mette gli
+    asterischi attorno alle parole da mettere in evidenza, due per il grassetto
+    e uno per il corsivo. Il testo viene prima reso innocuo, quindi non può
+    rompere la pagina. L'ordine conta: prima i doppi, altrimenti il corsivo si
+    mangerebbe metà di ogni grassetto.
     """
     t = str(escape(str(testo)))
-    fuori = []
-    for i, pezzo in enumerate(t.split("**")):
-        fuori.append(f"<strong>{pezzo}</strong>" if i % 2 else pezzo)
-    return Markup("".join(fuori))
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
+    t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t, flags=re.S)
+    return Markup(t)
 
 
 def impronta(percorso: Path) -> str:
@@ -424,6 +435,7 @@ def main() -> int:
     env.globals["dimensioni"] = dimensioni_img
     env.filters["numero"] = numero_it
     env.filters["t"] = grassetto
+    env.filters["nudo"] = senza_segni
     env.filters["ancora"] = occhiello
 
     DIST.mkdir(exist_ok=True)

@@ -970,6 +970,13 @@ td.oltre { font-weight: 800; }
 .griglia-foto img { display: block; width: 100%; height: 200px; object-fit: cover; }
 .griglia-foto .larga img { height: 250px; }
 .griglia-foto figcaption { padding: .5rem .8rem; font-size: .84rem; font-weight: 700; color: var(--teal); }
+/* Il riquadro dei consigli parte alla stessa altezza del primo campo del
+   modulo, non dell'etichetta che lo sopravanza: allineato all'etichetta
+   sembrava spinto in alto. I 29px sono la riga dell'etichetta più il suo
+   spazio. Vale solo quando le due colonne stanno affiancate. */
+@media (min-width: 981px) {
+  .cs-griglia .riquadro { margin-top: 29px; }
+}
 @media (max-width: 980px) { .cs-griglia { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .griglia-foto img { height: 150px; } .griglia-foto .larga img { height: 190px; } }
 
@@ -1051,17 +1058,33 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* ============================== perché la citizen science fa la differenza */
 
-.vantaggi { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1rem; }
+/* Sette schede tutte della stessa altezza: grid-auto-rows 1fr le pareggia
+   sulla più alta, senza che il testo debba essere lungo uguale. L'icona in
+   alto a sinistra e il numero accanto: l'icona dice il tema a colpo d'occhio,
+   il numero tiene l'ordine. */
+.vantaggi {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  grid-auto-rows: 1fr; gap: 1rem;
+}
 .vantaggi article {
-  display: grid; gap: .3rem; align-content: start;
+  display: grid; grid-template-columns: auto 1fr; gap: .3rem .7rem;
+  align-content: start; justify-items: start;
   padding: 1.3rem 1.4rem; background: var(--cream-card);
   border: 1px solid var(--border); border-top: 3px solid var(--lime-dark);
   border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
 }
+.vantaggi h4, .vantaggi p { grid-column: 1 / -1; }
+.vantaggi-segno {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border-radius: 50%; background: var(--lime); color: var(--teal);
+}
+.vantaggi-segno .icona { width: 1.35rem; height: 1.35rem; }
 .vantaggi b {
+  align-self: center;
   font-family: var(--font-display); font-size: 1.45rem; font-weight: 900;
   color: var(--verde-testo); line-height: 1;
 }
+.vantaggi h4 { margin-top: .55rem; }
 .vantaggi h4 {
   font-family: var(--font-display); font-size: 1.15rem; font-weight: 800;
   text-transform: uppercase; color: var(--teal); line-height: 1.15;
@@ -1506,13 +1529,16 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 .natura-voci p { color: var(--text-dim); margin: 0; }
 
-/* La fotografia di spalla: quadrata e non troppo alta, altrimenti un verticale
-   da 1050x1400 occupa da solo tutta la colonna. L'inquadratura tiene i nidi,
-   che stanno nella metà alta. */
-.natura-foto img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; }
+/* Le fotografie di spalla, una sotto l'altra. Tutte della stessa forma, così
+   la colonna si legge come una colonna; la verticale della garzaia viene
+   ritagliata tenendo la metà alta, dove stanno i nidi. La colonna non è
+   appiccicata in alto: con tre fotografie scorrerebbe male. */
+.natura-spalla { position: static; display: grid; gap: 1rem; }
+.natura-foto img { aspect-ratio: 3 / 2; object-fit: cover; }
+.natura-foto-alta img { object-position: center 35%; }
 
 @media (max-width: 900px) {
-  .natura-foto img { aspect-ratio: 16 / 10; object-position: center 40%; }
+  .natura-foto img { aspect-ratio: 16 / 10; }
 }
 
 /* ------------------------------------------------- il percorso a tappe

@@ -3,8 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titolo %}{{ c.titolo }} · {{ impostazioni.sito.nome }}{% endblock %}</title>
-  <meta name="description" content="{% block descrizione %}{{ c.sottotitolo }}{% endblock %}">
+  {% set titolo_pagina = c.titolo|nudo ~ ' · ' ~ impostazioni.sito.nome %}
+  {# Le anteprime tagliano intorno ai duecento caratteri: meglio tagliare noi
+     a fine parola che lasciare che tronchino a metà. #}
+  {% set descrizione_pagina = (c.sottotitolo if c.get('sottotitolo') else impostazioni.sito.descrizione)|nudo|truncate(200, false, '…') %}
+  {% set indirizzo_pagina = impostazioni.sito.indirizzo ~ '/' ~ pagina ~ '.html' %}
+  <title>{% block titolo %}{{ titolo_pagina }}{% endblock %}</title>
+  <meta name="description" content="{% block descrizione %}{{ descrizione_pagina }}{% endblock %}">
+  <link rel="canonical" href="{{ indirizzo_pagina }}">
+  {# Quello che si vede quando qualcuno incolla il link della pagina in una
+     chat, in una mail o su un social: titolo, riga di spiegazione e una
+     fotografia. Gli indirizzi qui devono essere completi. #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ impostazioni.sito.nome }}">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="{{ titolo_pagina }}">
+  <meta property="og:description" content="{{ descrizione_pagina }}">
+  <meta property="og:url" content="{{ indirizzo_pagina }}">
+  {% if c.get('foto_copertina') %}
+  <meta property="og:image" content="{{ impostazioni.sito.indirizzo }}/assets/img/{{ c.foto_copertina }}">
+  <meta property="og:image:alt" content="{{ c.get('foto_copertina_descrizione', '')|nudo }}">
+  {% set dc = dimensioni(c.foto_copertina) %}
+  {% if dc[0] %}
+  <meta property="og:image:width" content="{{ dc[0] }}">
+  <meta property="og:image:height" content="{{ dc[1] }}">
+  {% endif %}
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

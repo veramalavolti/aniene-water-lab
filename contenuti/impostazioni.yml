@@ -9,6 +9,10 @@ sito:
     dal 2021 a oggi, la metodologia, i dati aperti delle campagne e
     l'interpretazione dei risultati.
   lingua: it
+  # L'indirizzo pubblico, senza barra finale. Serve alle anteprime dei
+  # collegamenti quando una pagina viene condivisa: lì gli indirizzi devono
+  # essere completi, non relativi. Se il sito cambia dominio, si cambia qui.
+  indirizzo: https://veramalavolti.github.io/aniene-water-lab
 
 # Il bottone in fondo alla barra in alto.
 testata:

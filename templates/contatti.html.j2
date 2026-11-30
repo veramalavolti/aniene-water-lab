@@ -88,7 +88,9 @@
 
 <section class="sezione" id="rete">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.rete.etichetta, c.rete.titolo, c.rete.intro) }}
+    {# Qui niente sopratitolo né testo di apertura: i loghi parlano da soli e
+       il titolo basta. #}
+    <h2 class="titolo-sezione">{{ c.rete.titolo }}</h2>
     <div class="rete-griglia">
       {% for r in c.rete.realta %}
       {% if r.get('sito') %}

@@ -228,43 +228,44 @@ citizen_science:
       alcuni casi contestare o arricchire le conoscenze ambientali istituzionali
       grazie alla presenza di dati indipendenti e attendibili.
   card_titolo: Come e perché la citizen science fa la differenza
+  # Sette schede della stessa misura: il testo sta in due righe, il resto lo
+  # dice l'icona. I nomi delle icone sono quelli della macro in parti.html.j2.
   card:
     - titolo: Democratizzazione dei saperi
+      icona: saperi
       testo: >-
-        Offre l'opportunità di partecipare attivamente alla costruzione della
-        conoscenza e a un'attivazione decisionale politica consapevole e
-        informata.
-    - titolo: Raccolta dati tempestiva e capillare
+        Partecipare alla costruzione della conoscenza, e quindi a decisioni
+        politiche consapevoli e informate.
+    - titolo: Dati tempestivi e capillari
+      icona: allarme
       testo: >-
-        L'«early warning»: metodi scientifici semplificati e kit accessibili
-        permettono di raccogliere dati **in tempo reale** sul territorio,
-        segnalando criticità che non sempre sono rintracciabili nei controlli
-        istituzionali.
-    - titolo: Senso di appartenenza al territorio
+        Kit accessibili e metodi semplificati danno un **early warning**: segnali
+        che i controlli istituzionali non sempre intercettano.
+    - titolo: Senso di appartenenza
+      icona: territorio
       testo: >-
-        Dal livello individuale a quello sociale e comunitario, i monitoraggi
-        ambientali promuovono sensibilizzazione e consapevolezza ecologica.
+        Dal singolo alla comunità, monitorare il proprio territorio costruisce
+        consapevolezza ecologica.
     - titolo: Giustizia sociale e ambientale
+      icona: giustizia
       testo: >-
-        La citizen science può costituire la base per **istanze rivendicative e
-        legali** finalizzate a individuare le responsabilità di chi compromette
-        la qualità dell'ambiente e viola il diritto alla salute.
+        I dati reggono **istanze rivendicative e legali** verso chi compromette
+        l'ambiente e il diritto alla salute.
     - titolo: Sostenibilità nel lungo periodo
+      icona: lungo-periodo
       testo: >-
-        Il coinvolgimento della comunità permette di porsi obiettivi più
-        ambiziosi, soprattutto nel **monitoraggio di lungo periodo**, che è
-        spesso difficile da sostenere per singoli enti o ricercatori.
+        La comunità regge il **monitoraggio di lungo periodo**, difficile da
+        sostenere per un singolo ente.
     - titolo: Educazione
+      icona: educazione
       testo: >-
-        Un percorso di apprendimento continuo, in cui le persone acquisiscono
-        conoscenza e consapevolezza dell'ambiente in cui vivono ed esercitano
-        forme attive di cittadinanza.
-    - titolo: Governance democratica e partecipativa
+        Un apprendimento continuo che diventa cittadinanza attiva, dentro
+        l'ambiente in cui si vive.
+    - titolo: Governance partecipativa
+      icona: governance
       testo: >-
-        È necessario un **allargamento dei soggetti** autorizzati a partecipare
-        alla definizione e alla soluzione del problema scientifico, partendo da
-        ricercatori e comunità locali, verso quella che viene definita citizen
-        science estrema.
+        **Allargare i soggetti** che definiscono e risolvono il problema
+        scientifico: è la citizen science estrema.
   foto_griglia:
     - file: strumenti/secchio-tubo.jpg
       didascalia: Il secchio e il tubo di Secchi per la torbidità

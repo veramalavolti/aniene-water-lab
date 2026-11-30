@@ -656,8 +656,14 @@ content:
               - { name: titolo, label: Titolo, type: string }
               - { name: intro, label: Testo introduttivo, type: text }
               - { name: paragrafi, label: Paragrafi, type: text, list: true }
-              - { name: foto, label: Fotografia, type: image, options: { media: fotografie, path: foto } }
-              - { name: foto_descrizione, label: Didascalia della fotografia, type: text }
+              - name: foto
+                label: Le fotografie di spalla
+                type: object
+                list: true
+                fields:
+                  - { name: file, label: Foto, type: image, options: { media: fotografie, path: foto } }
+                  - { name: descrizione, label: Didascalia, type: text }
+                  - { name: inquadratura, label: "Ritaglio (alta = tiene la parte alta)", type: string }
               - name: voci
                 label: Che cosa si osserva
                 type: object
@@ -716,28 +722,23 @@ content:
       - { name: sottotitolo, label: Testo di apertura, type: text }
       - { name: foto_copertina, label: Foto di copertina, type: image, options: { media: fotografie, path: foto } }
       - { name: foto_copertina_descrizione, label: Descrizione della foto, type: text }
-      - name: partner
-        label: "Sezione: la rete dei progetti"
+      # Si chiamava «partner» e descriveva dei gruppi di progetto che in
+      # contenuti/contatti.yml non esistono: dal pannello questa sezione non
+      # era modificabile. Ora i campi sono quelli veri.
+      - name: rete
+        label: "Sezione: la rete del monitoraggio"
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
-          - name: gruppi
-            label: I progetti
+          - name: realta
+            label: Le realtà con il logo
             type: object
             list: true
             fields:
-              - { name: progetto, label: Nome del progetto, type: string }
-              - { name: anni, label: Anni, type: string }
-              - { name: descrizione, label: Descrizione, type: text }
-              - name: realta
-                label: Le realtà coinvolte
-                type: object
-                list: true
-                fields:
-                  - { name: nome, label: Nome, type: string }
-                  - { name: logo, label: Logo, type: image, options: { media: fotografie, path: partner } }
-                  - { name: sito, label: Sito internet, type: string }
+              - { name: nome, label: Nome, type: string }
+              - { name: logo, label: Logo, type: image, options: { media: fotografie, path: partner } }
+              - { name: ruolo, label: Che cosa fa, type: text }
+              - { name: sito, label: Sito internet, type: string }
           - name: supervisione
             label: Supervisione scientifica
             type: object
