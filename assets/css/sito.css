@@ -1409,7 +1409,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    del sito, perché la colonna di sinistra è già tutta testo. */
 .numeri-nudi dl { gap: .5rem; }
 .numeri-nudi dl > div {
-  display: grid; grid-template-columns: 3.4ch minmax(0, 1fr);
+  display: grid; grid-template-columns: 2.7rem minmax(0, 1fr);
   gap: .8rem; align-items: baseline;
   padding-bottom: .5rem; border-bottom: 1px solid var(--border);
 }

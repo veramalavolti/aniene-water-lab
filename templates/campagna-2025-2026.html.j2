@@ -151,9 +151,13 @@
    una sola fotografia di spalla per alleggerire. #}
 <section class="sezione sezione-chiara" id="natura">
   <div class="contenitore">
-    {{ parti.testa(c.gommone.natura.titolo, c.gommone.natura.intro) }}
+    {{ parti.testa(c.gommone.natura.titolo) }}
+    {# L'apertura sta dentro la colonna del testo, non sopra le due colonne:
+       così la prima fotografia comincia all'altezza della prima riga invece
+       che tre paragrafi più in basso. #}
     <div class="testo-lato">
       <div>
+        <p class="occhiello-testo">{{ c.gommone.natura.intro|t }}</p>
         {{ parti.paragrafi(c.gommone.natura.paragrafi) }}
         <div class="natura-voci">
           {% for v in c.gommone.natura.voci %}
