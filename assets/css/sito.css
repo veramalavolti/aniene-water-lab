@@ -1407,7 +1407,19 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 /* La variante nuda: numeri che si contano, non si spiegano. Valore ed
    etichetta sulla stessa riga, su fondo scuro come le altre fasce di dati
    del sito, perché la colonna di sinistra è già tutta testo. */
+/* I NUMERI, A UNA O A DUE COLONNE.
+   Il riquadro sta di fianco al testo, dove è stretto e i numeri si leggono
+   bene incolonnati. Ma sotto una certa larghezza di finestra passa a tutta
+   pagina, e allora otto righe da una parola ciascuna lasciano mezzo riquadro
+   vuoto. Qui a decidere è la larghezza del riquadro stesso, non quella della
+   finestra: quando ha spazio per due colonne, ne fa due. */
+.spalla-numeri.numeri-nudi { container-type: inline-size; }
 .numeri-nudi dl { gap: .5rem; }
+@container (min-width: 560px) {
+  .numeri-nudi dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.4rem; }
+  /* l'ultima riga è di due: il filetto va tolto a tutt'e due */
+  .numeri-nudi dl > div:nth-last-child(-n+2) { padding-bottom: 0; border-bottom: 0; }
+}
 .numeri-nudi dl > div {
   display: grid; grid-template-columns: 2.7rem minmax(0, 1fr);
   gap: .8rem; align-items: baseline;
