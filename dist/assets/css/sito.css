@@ -1344,8 +1344,10 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .sezione-scura .testo-lato figcaption { color: var(--text-inv-dim); }
 
 /* il riquadro di spalla: due o tre numeri che si leggono in un colpo d'occhio */
+/* Solo il filetto in cima: niente bordi ai lati né ombra, il riquadro si
+   stacca già dal fondo per il colore. */
 .spalla-numeri {
-  background: var(--cream-card); border: 1px solid var(--border);
+  background: var(--cream-card); border: 0;
   border-top: 4px solid var(--lime-dark); border-radius: var(--radius-md);
   padding: 1.5rem 1.6rem;
 }
@@ -1383,9 +1385,9 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .riquadro.spalla-riquadro {
   --grassetto: var(--lime);
   margin-top: 1rem;
-  background: var(--teal); border: 0; border-left: 5px solid var(--lime);
-  color: var(--text-inv-dim);
-  /* niente ombra: sotto il filetto verde faceva una riga scura */
+  /* stesso filetto in cima dell'altro riquadro, nessun bordo laterale */
+  background: var(--teal); border: 0; border-top: 4px solid var(--lime);
+  border-radius: var(--radius-md); color: var(--text-inv-dim);
   box-shadow: none;
 }
 .riquadro.spalla-riquadro h3 { color: var(--lime); }
