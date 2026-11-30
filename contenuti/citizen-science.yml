@@ -196,11 +196,6 @@ scienza_partecipata:
 
 parametri:
   titolo: I parametri chimico-fisici del fiume Aniene
-  intro: >-
-    Ogni parametro racconta un aspetto diverso della salute del fiume. Qui
-    trovi cosa significa e quali possono essere le cause quando i valori
-    superano le soglie. Sono gli **stessi parametri e le stesse soglie** che
-    vedi nelle dashboard delle tre campagne di monitoraggio.
   # L'ordine in cui compaiono le schede. I nomi corrispondono a contenuti/parametri.yml
   ordine:
     - ossigeno

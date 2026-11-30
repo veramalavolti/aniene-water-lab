@@ -198,7 +198,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: ordine, label: Ordine delle schede, type: string, list: true }
       - name: limeco
         label: "Sezione: l'indice LIMeco"
