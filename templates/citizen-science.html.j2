@@ -79,7 +79,7 @@
    perché sono tre modi di dire la stessa cosa. #}
 <section class="sezione sezione-chiara" id="limeco">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.limeco.titolo, c.limeco.intro) }}
+    {{ parti.testa(c.limeco.titolo, c.limeco.intro) }}
     <div class="limeco">
       <div class="limeco-testo">
         <div>{{ parti.paragrafi(c.limeco.paragrafi[:2]) }}</div>
@@ -140,7 +140,7 @@
 
 <section class="sezione-scura" id="macroinvertebrati">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.macroinvertebrati.titolo, c.macroinvertebrati.intro) }}
+    {{ parti.testa(c.macroinvertebrati.titolo, c.macroinvertebrati.intro) }}
     <ul class="elenco-spunte">
       {% for v in c.macroinvertebrati.voci %}
       <li><b>{{ v.titolo }}.</b> {{ v.testo|t }}</li>
@@ -154,7 +154,7 @@
 
 <section class="sezione">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.campagne.titolo, c.campagne.intro) }}
+    {{ parti.testa(c.campagne.titolo, c.campagne.intro) }}
     <div class="campagne-griglia">
       {% for b in impostazioni.menu if b.pagina.startswith('campagna') %}
       <a class="campagna-box" href="{{ b.pagina }}.html">

@@ -38,14 +38,6 @@
 
 {# Intestazione di sezione su due colonne: il titolo a sinistra e il testo di
    apertura a destra, così la riga è piena e il testo non resta sospeso. #}
-{% macro testa_doppia(titolo, testo) %}
-<div class="testa-doppia">
-  <div>
-    <h2 class="titolo-sezione">{{ titolo }}</h2>
-  </div>
-  <p class="occhiello-testo">{{ testo|t }}</p>
-</div>
-{% endmacro %}
 
 
 {% macro paragrafi(elenco) %}
@@ -498,7 +490,7 @@
 {% macro rete(blocco) %}
 <section class="sezione sezione-chiara" id="rete">
   <div class="contenitore">
-    {{ testa_doppia(blocco.titolo, blocco.intro) }}
+    {{ testa(blocco.titolo, blocco.intro) }}
     <div class="realta-griglia">
       {% for v in blocco.voci %}
       <a class="realta" href="{{ v.sito }}" rel="noopener">

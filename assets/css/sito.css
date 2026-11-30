@@ -279,22 +279,6 @@ main { padding-bottom: 4rem; }
 }
 .sezione-scura .titolo-sezione::before, .obiettivi .titolo-sezione::before { background: var(--lime); }
 .sezione-scura .titolo-sezione { color: var(--text-inv); }
-/* Titolo a sinistra e testo a destra. Le due colonne erano fisse a 5 e 7
-   dodicesimi: un titolo corto lasciava una fascia vuota larga anche duecento
-   pixel fra sé e il testo. Ora la colonna del titolo si stringe su quanto il
-   titolo è lungo davvero, fino a un tetto di 24rem oltre il quale va a capo,
-   e il testo si prende tutto il resto. */
-.testa-doppia {
-  display: grid; grid-template-columns: fit-content(24rem) minmax(0, 1fr);
-  gap: 1rem 2.2rem; align-items: start; margin-bottom: 2.2rem;
-}
-.testa-doppia .titolo-sezione { margin-bottom: 0; }
-/* Un tetto alla riga serve lo stesso: su uno schermo molto largo una riga da
-   cento caratteri non si segue più. */
-.testa-doppia .occhiello-testo { margin-bottom: 0; max-width: 78ch; font-size: 1.06rem; }
-@media (max-width: 860px) {
-  .testa-doppia { grid-template-columns: 1fr; gap: .8rem; margin-bottom: 1.6rem; }
-}
 
 .occhiello-testo { font-size: 1.12rem; color: var(--text-dim); max-width: var(--larghezza-testo); margin-bottom: 2rem; }
 .sezione-scura .occhiello-testo { color: var(--text-inv-dim); }
@@ -801,11 +785,24 @@ td.oltre { font-weight: 800; }
 
 /* Mappa dei punti di campionamento accanto all'elenco delle stazioni */
 .luoghi { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
-.luoghi .mappa { position: sticky; top: calc(var(--altezza-testata) + 24px); margin: 0; background: var(--cream-card);
-  border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;
-  box-shadow: var(--shadow-sm); }
-.luoghi .mappa img { width: 100%; }
-.luoghi .mappa figcaption { padding: .7rem 1rem; font-size: .86rem; color: var(--text-dim); }
+
+/* LA SCHEDA DELLA MAPPA.
+   Una sola, per tutte le mappe del sito: fondo chiaro, bordo, angoli
+   arrotondati e la didascalia dentro la scheda, sotto il disegno. Erano tre
+   regole quasi uguali — una per la mappa di fianco al testo, una per quella
+   a tutta larghezza, una mai usata — più una quarta mappa che non aveva
+   scheda affatto, con la didascalia appoggiata sul fondo scuro. */
+.mappa, .mappa-larga {
+  margin: 0; background: var(--cream-card); border: 1px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.mappa svg, .mappa-larga svg { display: block; width: 100%; height: auto; }
+.mappa img, .mappa-larga img { width: 100%; }
+.mappa figcaption, .mappa-larga figcaption {
+  padding: .7rem 1.1rem; font-size: .86rem; color: var(--text-dim); max-width: none;
+}
+/* di fianco al testo la mappa segue la lettura invece di scorrere via */
+.luoghi .mappa { position: sticky; top: calc(var(--altezza-testata) + 24px); }
 @media (max-width: 980px) {
   .luoghi { grid-template-columns: 1fr; }
   .luoghi .mappa { position: static; order: -1; }
@@ -1257,12 +1254,20 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* ============================== mappa a tutta larghezza sopra le stazioni */
 
-.mappa-larga {
-  margin: 0 0 1.8rem; background: var(--cream-card);
-  border: 1px solid var(--border); border-radius: var(--radius-md);
-  overflow: hidden; box-shadow: var(--shadow-sm);
+.mappa-larga { margin-bottom: 1.8rem; }
+/* Due colonne di testo sopra una figura a tutta larghezza. Due blocchi
+   brevi affiancati si leggono meglio di una colonna stretta schiacciata di
+   fianco alla mappa, e lasciano alla mappa tutta la pagina. */
+.paragrafi-colonne {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem;
 }
-.mappa-larga figcaption { padding: .7rem 1.1rem; font-size: .88rem; color: var(--text-dim); }
+.paragrafi-colonne p { max-width: none; }
+.paragrafi-colonne p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .paragrafi-colonne { grid-template-columns: 1fr; }
+  .paragrafi-colonne p:last-child { margin-bottom: 1.1rem; }
+}
+
 .stazioni-colonne .stazioni-elenco {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: .6rem;
 }
@@ -1499,10 +1504,6 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* ============================================================ mappa verticale */
 
-.mappa-verticale { margin: 0; background: var(--cream-card); border: 1px solid var(--border);
-  border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-.mappa-verticale svg { display: block; width: 100%; height: auto; }
-.mappa-verticale figcaption { padding: .7rem 1rem; font-size: .86rem; color: var(--text-dim); }
 
 /* una tabella larga, su schermo stretto, scorre invece di spezzarsi */
 .tabella-scorrevole {
@@ -1514,7 +1515,6 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .tabella-scorrevole table.dati tbody tr:last-child td { border-bottom: 0; }
 
 /* la mappa disegnata dai dati sta accanto alle schede dei luoghi */
-.luoghi .mappa svg { display: block; width: 100%; height: auto; }
 
 /* gli hotspot: un elenco compatto, il dettaglio sta nel report */
 .hotspot-box { margin-top: 1.6rem; }

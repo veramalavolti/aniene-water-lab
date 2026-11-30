@@ -46,13 +46,14 @@
 <section class="sezione-scura" id="dati-fissi">
   <div class="contenitore">
     {{ parti.testa(c.fissi.titolo) }}
-    <div class="luoghi">
-      <div class="capitolo-testo">{{ parti.paragrafi(c.fissi.intro.paragrafi) }}</div>
-      <figure class="mappa">
-        {{ mappa_svg(c.fissi.dashboard.dati, 340) }}
-        <figcaption>{{ c.fissi.intro.mappa_didascalia }}</figcaption>
-      </figure>
-    </div>
+    {# Il testo in due colonne brevi, la mappa sotto a tutta pagina: come la
+       sezione del gommone, così le due mappe della pagina si vedono alla
+       stessa misura invece che una grande il doppio dell'altra. #}
+    <div class="paragrafi-colonne">{{ parti.paragrafi(c.fissi.intro.paragrafi) }}</div>
+    <figure class="mappa stacco senza-coda">
+      {{ mappa_svg(c.fissi.dashboard.dati, 380) }}
+      <figcaption>{{ c.fissi.intro.mappa_didascalia }}</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -150,7 +151,7 @@
    una sola fotografia di spalla per alleggerire. #}
 <section class="sezione sezione-chiara" id="natura">
   <div class="contenitore">
-    {{ parti.testa_doppia(c.gommone.natura.titolo, c.gommone.natura.intro) }}
+    {{ parti.testa(c.gommone.natura.titolo, c.gommone.natura.intro) }}
     <div class="testo-lato">
       <div>
         {{ parti.paragrafi(c.gommone.natura.paragrafi) }}
