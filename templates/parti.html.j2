@@ -157,7 +157,9 @@
    generale) più cosa abbiamo trovato e le cause (dal testo della campagna). #}
 {% macro schede_campagna(blocco, parametri) %}
 <h2 class="titolo-sezione">{{ blocco.titolo }}</h2>
+{% if blocco.get('intro') %}
 <p class="occhiello-testo">{{ blocco.intro|t }}</p>
+{% endif %}
 {# Il rimando sta in cima, prima delle schede: chi non sa che cos'è un
    parametro deve trovare la strada prima di leggere i risultati. #}
 {% if blocco.get('rimando') %}

@@ -160,8 +160,6 @@ dashboard:
 # «Risultati monitoraggio della qualità dell'acqua 22/23».
 schede:
   titolo: I parametri scelti
-  intro: >-
-    Che cosa dicono i dati di questa campagna, parametro per parametro.
   solo_risultati: true
   rimando: Che cosa misura ogni parametro, soglia per soglia
   rimando_link: citizen-science.html#parametri

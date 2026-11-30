@@ -331,7 +331,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: rimando, label: Testo del bottone verso le schede generali, type: string }
           - { name: rimando_link, label: Indirizzo del bottone, type: string }
           - name: voci

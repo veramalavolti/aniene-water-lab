@@ -375,6 +375,9 @@ main { padding-bottom: 4rem; }
 /* Il rimando in cima alle schede: staccato dall'occhiello che lo precede e
    dalla griglia che lo segue, altrimenti sembra incollato alla prima scheda. */
 .rimando-schede { margin: .2rem 0 1.9rem; }
+/* Quando non c'è la riga di apertura il bottone segue il titolo: serve più
+   aria sopra, altrimenti sembra appeso al titolo. */
+.titolo-sezione + .rimando-schede { margin-top: 1.2rem; }
 
 .schede-parametri { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.2rem; }
 .parametro {
