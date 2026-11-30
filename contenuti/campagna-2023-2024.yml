@@ -50,6 +50,8 @@ introduzione_foto:
   descrizione: >-
     La compilazione delle schede di rilievo durante un'uscita con le scuole.
 
+# Una riga per numero, accanto al testo: i dettagli fra parentesi sono
+# diventati righe loro, così ogni voce sta su una riga sola.
 numeri:
   titolo: I numeri dell'annualità
   voci:
@@ -57,17 +59,18 @@ numeri:
       etichetta: mesi di campionamento
     - valore: "9"
       etichetta: stazioni di analisi
-      dettaglio: 7 ufficiali e 2 integrative
     - valore: "910"
       etichetta: analisi da terra
-      dettaglio: più 110 da gommone
+    - valore: "110"
+      etichetta: analisi in gommone
     - valore: "400"
-      etichetta: ore di lavoro volontario
-    - valore: "7"
-      etichetta: associazioni partner
+      etichetta: ore di volontariato
     - valore: "250"
       etichetta: volontarie e volontari
-      dettaglio: più 800 alunne e alunni coinvolti
+    - valore: "800"
+      etichetta: alunne e alunni
+    - valore: "7"
+      etichetta: associazioni partner
 
 luoghi:
   titolo: I punti di monitoraggio

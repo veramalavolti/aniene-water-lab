@@ -10,24 +10,26 @@
     <div class="testo-lato">
       <div>{{ parti.paragrafi(c.introduzione.paragrafi) }}</div>
       <div class="spalla">
-        <figure>
+        {# I numeri stanno di fianco al testo, non in una fascia loro: la
+           pagina è già lunga e qui riempiono la colonna che la fotografia da
+           sola lascerebbe mezza vuota. #}
+        <div class="spalla-numeri numeri-nudi">
+          <h3>{{ c.numeri.titolo }}</h3>
+          <dl>
+            {% for n in c.numeri.voci %}
+            <div>
+              <dt>{{ n.valore }}</dt>
+              <dd>{{ n.etichetta }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+        </div>
+        <figure class="stacco">
           <img src="assets/img/{{ c.introduzione_foto.file }}"
                alt="{{ c.introduzione_foto.descrizione }}" loading="lazy" width="1200" height="800">
           <figcaption>{{ c.introduzione_foto.descrizione }}</figcaption>
         </figure>
       </div>
-    </div>
-  </div>
-  <div class="contenitore stacco">
-    <p class="etichetta">{{ c.numeri.titolo }}</p>
-    <div class="numeri numeri-chiari">
-      {% for n in c.numeri.voci %}
-      <div>
-        <div class="numero-valore">{{ n.valore }}</div>
-        <div class="numero-etichetta">{{ n.etichetta }}</div>
-        {% if n.get('dettaglio') %}<div class="numero-dettaglio">{{ n.dettaglio }}</div>{% endif %}
-      </div>
-      {% endfor %}
     </div>
   </div>
 </section>
