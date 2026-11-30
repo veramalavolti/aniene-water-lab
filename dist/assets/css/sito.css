@@ -1344,7 +1344,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 .spalla-numeri {
   background: var(--cream-card); border: 1px solid var(--border);
   border-top: 4px solid var(--lime-dark); border-radius: var(--radius-md);
-  padding: 1.5rem 1.6rem; box-shadow: var(--shadow-sm);
+  padding: 1.5rem 1.6rem;
 }
 .spalla-numeri h3 {
   font-family: var(--font-display); font-size: 1.3rem; font-weight: 800;
@@ -1382,6 +1382,8 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   margin-top: 1rem;
   background: var(--teal); border: 0; border-left: 5px solid var(--lime);
   color: var(--text-inv-dim);
+  /* niente ombra: sotto il filetto verde faceva una riga scura */
+  box-shadow: none;
 }
 .riquadro.spalla-riquadro h3 { color: var(--lime); }
 .spalla-riquadro p { font-size: .92rem; color: var(--text-inv-dim); }
