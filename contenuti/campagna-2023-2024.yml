@@ -255,9 +255,9 @@ schede:
     - parametro: ossigeno
       stato: Critico a valle
       cosa_trovato: >-
-        Scende con regolarità scendendo il fiume: la mediana passa da **9,0
-        mg/L a Subiaco** a 7,7 a Tivoli, fino a **5,5 a Casa del Parco** e 6,0
-        a Ponte Mammolo. Il minimo assoluto è **3,5 mg/L**: sotto i 6 i pesci
+        Scende con regolarità scendendo il fiume: la mediana passa da 9,0
+        mg/L a Subiaco a 7,7 a Tivoli, fino a 5,5 a Casa del Parco e 6,0
+        a Ponte Mammolo. Il minimo assoluto è 3,5 mg/L: sotto i 6 i pesci
         iniziano a soffrire, sotto i 4 l'ecosistema è a rischio. Le due
         stazioni urbane restano sotto la soglia di sicurezza per quasi tutta
         la campagna.
@@ -268,10 +268,10 @@ schede:
     - parametro: ammonio
       stato: Critico a valle
       cosa_trovato: >-
-        A Subiaco e Vicovaro è quasi sempre **sotto la soglia di rilevamento**.
-        Da Ponte Mammolo in giù la mediana sale a 0,20 mg/L e a **Ponte Salario
-        a 0,29**, cioè oltre lo 0,24 che segna la classe peggiore del LIMeco.
-        I picchi isolati arrivano a **2,1 mg/L a Tivoli** e 1,7 a Ponte
+        A Subiaco e Vicovaro è quasi sempre sotto la soglia di rilevamento.
+        Da Ponte Mammolo in giù la mediana sale a 0,20 mg/L e a Ponte Salario
+        a 0,29, cioè oltre lo 0,24 che segna la classe peggiore del LIMeco.
+        I picchi isolati arrivano a 2,1 mg/L a Tivoli e 1,7 a Ponte
         Mammolo: episodi, non condizioni continue.
       cause: >-
         Scarichi fognari o reflui trattati in modo inadeguato, attività
@@ -280,9 +280,9 @@ schede:
     - parametro: nitrati
       stato: Da tenere d'occhio a valle
       cosa_trovato: >-
-        Crescono da monte a valle in modo netto: **0,0 mg/L di azoto nitrico a
-        Subiaco**, 0,2 a Vicovaro, 1,0 a Tivoli e Ponte Lucano, **1,5 nelle
-        quattro stazioni urbane**. Le mediane restano sotto la soglia di 2,4 che
+        Crescono da monte a valle in modo netto: 0,0 mg/L di azoto nitrico a
+        Subiaco, 0,2 a Vicovaro, 1,0 a Tivoli e Ponte Lucano, 1,5 nelle
+        quattro stazioni urbane. Le mediane restano sotto la soglia di 2,4 che
         separa la classe sufficiente dalla scarsa — il massimo della campagna è
         5,0 mg/L a Ponte Lucano — ma l'alto corso e il tratto urbano
         appartengono a due mondi diversi.
@@ -293,19 +293,19 @@ schede:
       stato: Critico a valle
       cosa_trovato: >-
         Nell'alto corso stanno al minimo della scala. Da Ponte Mammolo in giù
-        la mediana sale a 0,20 mg/L e a **Ponte Salario a 0,35**, a ridosso
-        dello 0,40 che separa la classe scarsa dalla cattiva. Il massimo, **0,8
-        mg/L**, è stato toccato in quattro stazioni diverse.
+        la mediana sale a 0,20 mg/L e a Ponte Salario a 0,35, a ridosso
+        dello 0,40 che separa la classe scarsa dalla cattiva. Il massimo, 0,8
+        mg/L, è stato toccato in quattro stazioni diverse.
       cause: >-
         Scarichi urbani — detergenti e saponi ne contengono molti —
         insediamenti industriali e attività agricole del bacino.
     - parametro: ecoli
       stato: Critico a valle
       cosa_trovato: >-
-        È il dato più allarmante della campagna. La mediana passa da **300
-        UFC/100 mL a Subiaco** a 1.000 a Tivoli, 3.100 a Casa del Parco e
-        **17.200 a Ponte Salario**, l'ultima stazione prima del Tevere. Il
-        picco assoluto è **154.000 UFC a Ponte delle Valli**. Solo Subiaco
+        È il dato più allarmante della campagna. La mediana passa da 300
+        UFC/100 mL a Subiaco a 1.000 a Tivoli, 3.100 a Casa del Parco e
+        17.200 a Ponte Salario, l'ultima stazione prima del Tevere. Il
+        picco assoluto è 154.000 UFC a Ponte delle Valli. Solo Subiaco
         resta sotto le 1.000 UFC, il limite di balneabilità.
       cause: >-
         Inquinamento organico di origine fecale: scarichi fognari, impianti di
@@ -313,8 +313,8 @@ schede:
     - parametro: conducibilita
       stato: Critico a valle
       cosa_trovato: >-
-        Il salto più netto di tutta la campagna, e non è graduale: **403 µS/cm
-        a Subiaco**, 615 a Vicovaro, 580 a Tivoli, poi **1.244 a Ponte Lucano**
+        Il salto più netto di tutta la campagna, e non è graduale: 403 µS/cm
+        a Subiaco, 615 a Vicovaro, 580 a Tivoli, poi 1.244 a Ponte Lucano
         e da lì in giù tutte le stazioni restano fra 1.400 e 1.570 di mediana,
         con un massimo di 1.939. Nel bacino calcareo dell'Aniene i valori
         attesi stanno fra 250 e 800.
@@ -325,20 +325,20 @@ schede:
     - parametro: ph
       stato: Nella norma
       cosa_trovato: >-
-        Resta fra **7,2 e 8,7** in ogni stazione e in ogni mese, dentro
+        Resta fra 7,2 e 8,7 in ogni stazione e in ogni mese, dentro
         l'intervallo compatibile con la vita del fiume. Le mediane si muovono
         poco, fra 7,7 e 8,4, senza differenze fra alto corso e tratto urbano.
     - parametro: temperatura
       stato: Nella norma
       cosa_trovato: >-
-        Segue le stagioni, da **9,2 °C a Tivoli in gennaio a 23 °C a Ponte
-        Salario in luglio**, e cresce gradualmente da monte a valle, come ci si
+        Segue le stagioni, da 9,2 °C a Tivoli in gennaio a 23 °C a Ponte
+        Salario in luglio, e cresce gradualmente da monte a valle, come ci si
         aspetta. Nessun salto che faccia pensare a inquinamento termico.
     - parametro: torbidita
       stato: Nella norma
       cosa_trovato: >-
         Resta quasi sempre al valore minimo della scala del tubo di Secchi. Le
-        sole eccezioni sono a **Ponte Lucano**, dove la mediana è più alta e si
+        sole eccezioni sono a Ponte Lucano, dove la mediana è più alta e si
         tocca il massimo della campagna, e un picco isolato a Casa del Parco.
       cause: >-
         A Ponte Lucano gli apporti dalle cave e le piogge intense sollevano
