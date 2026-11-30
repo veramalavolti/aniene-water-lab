@@ -7,6 +7,9 @@
 
 <section class="sezione">
   <div class="contenitore">
+    {# Il titolo della sezione esiste per chi legge con lo screen reader: senza,
+       la pagina partirebbe con l'h3 dei numeri e salterebbe un livello. #}
+    <h2 class="sr-only">La campagna in breve</h2>
     <div class="testo-lato">
       <div>{{ parti.paragrafi(c.introduzione.paragrafi) }}</div>
       <div class="spalla">

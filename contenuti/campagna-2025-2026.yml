@@ -101,10 +101,14 @@ fissi:
         **Temperatura e pH non mostrano anomalie**: le temperature seguono le
         stagioni, tra 8,5 e 21,7 °C, e il pH resta quasi sempre
         nell'intervallo 7–9, con due soli picchi isolati.
+  # Le schede non spiegano che cos'è un parametro: lo dice la pagina sul
+  # metodo, a cui porta il bottone in cima. Qui solo che cosa hanno misurato
+  # i nove punti fissi fra ottobre 2025 e ottobre 2026.
   schede:
-    titolo: I parametri, uno per uno
-    intro: >-
-      Che cosa hanno detto i punti fissi, parametro per parametro.
+    titolo: I parametri dei punti fissi
+    solo_risultati: true
+    rimando: Che cosa misura ogni parametro, soglia per soglia
+    rimando_link: citizen-science.html#parametri
     voci:
       - parametro: ossigeno
         stato: Critico a valle
@@ -178,12 +182,10 @@ fissi:
       - parametro: ecoli
         stato: Critico a valle
         cosa_trovato: >-
-          La contaminazione fecale cresce di due ordini di grandezza lungo il
-          fiume: la mediana passa da 200 UFC/100 mL a Subiaco a 650 a Vicovaro,
-          900 a Tivoli, 2.200–2.800 tra Ponte Lucano e la Tenuta del Cavaliere,
-          fino a 31.900 a Ponte delle Valli e 38.000 a Ponte Salario. I picchi
-          più alti sono 980.000 UFC a Ponte Mammolo, 280.000 a Ponte Salario e
-          252.000 a Ponte delle Valli.
+          Cresce di **due ordini di grandezza** scendendo il fiume: la mediana
+          passa da 200 UFC/100 mL a Subiaco a 900 a Tivoli, fino a 31.900 a
+          Ponte delle Valli e 38.000 a Ponte Salario. Il picco assoluto è
+          **980.000 UFC a Ponte Mammolo**.
         cause: >-
           Scarichi fognari, impianti di sollevamento e fossi urbani. Le discese
           in gommone della stessa annualità, qui sotto, hanno permesso di
@@ -306,12 +308,12 @@ gommone:
         testo: >-
           Succede per ammonio, ossigeno e carica batterica nella maggior parte
           delle coppie. Per i nitrati il risultato è misto.
+  # Come per i punti fissi: niente spiegazione del parametro, c'è il bottone.
   schede:
-    titolo: Le schede dei parametri
-    intro: >-
-      Che cosa hanno detto le quattro uscite in gommone, parametro per
-      parametro. I primi quattro formano l'indice LIMeco, gli altri completano
-      il quadro.
+    titolo: I parametri delle uscite in gommone
+    solo_risultati: true
+    rimando: Che cosa misura ogni parametro, soglia per soglia
+    rimando_link: citizen-science.html#parametri
     voci:
       - parametro: ossigeno
         stato: Critico
