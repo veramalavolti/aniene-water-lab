@@ -332,6 +332,8 @@ content:
         fields:
           - { name: titolo, label: Titolo, type: string }
           - { name: intro, label: Testo introduttivo, type: text }
+          - { name: rimando, label: Testo del bottone verso le schede generali, type: string }
+          - { name: rimando_link, label: Indirizzo del bottone, type: string }
           - name: voci
             label: Le schede
             type: object
@@ -339,8 +341,6 @@ content:
             fields:
               - { name: parametro, label: Parametro, type: string }
               - { name: stato, label: Giudizio, type: string }
-              - { name: cosa_misura, label: Cosa misura, type: text }
-              - { name: come_leggerlo, label: Come leggerlo, type: text }
               - { name: cosa_trovato, label: Cosa abbiamo trovato, type: text }
               - { name: cause, label: Possibili cause, type: text }
       - name: report

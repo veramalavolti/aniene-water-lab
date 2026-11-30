@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=20f0ae70">
+  <link rel="stylesheet" href="assets/css/sito.css?v=b79e3176">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -230,24 +230,21 @@
   <div class="contenitore">
     <h2 class="titolo-sezione">I parametri scelti</h2>
 <p class="occhiello-testo">Che cosa dicono i dati di questa campagna, parametro per parametro.</p>
+<p class="bottoni senza-coda" style="margin-top:0">
+  <a class="bottone" href="citizen-science.html#parametri">Che cosa misura ogni parametro, soglia per soglia →</a>
+</p>
 <div class="schede-parametri">
   <article class="parametro">
-    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>Conducibilità elettrica</h3>
-      <p class="parametro-unita">µS/cm</p>
-<span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>La quantità di sali disciolti nell&#39;acqua, espressa in microsiemens per centimetro (µS/cm). Aiuta a individuare apporti esterni di sali o contaminanti.</dd>
+      <h3>Azoto ammoniacale</h3>
+      <p class="parametro-unita">mg/L di azoto</p>
+<span class="stato stato-critico">Critico</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>Da aprile a novembre 2022 i valori si sono mantenuti tra 1.450 e 1.800 µS/cm in tutte le stazioni.</dd>
+        <dd>È il parametro più compromesso della campagna: <strong>22 valori su 45 superano 0,24 mg/L</strong>, la soglia fra la classe 4 e la classe 5 del LIMeco. Quasi la metà dei campioni. Il picco è a <strong>giugno 2022</strong>, quando tutte le stazioni salgono insieme e Casale Caletto tocca <strong>2,73 mg/L</strong>, più di dieci volte il valore naturale di un&#39;acqua superficiale. È proprio la stazione più a monte, quella che per nitrati e fosfati registra i valori più bassi. I prelievi di aprile e maggio non sono stati considerati, perché fatti con uno strumento meno affidabile.</dd>
         <dt>Possibili cause</dt>
-        <dd>Un apporto di sali dovuto ad attività umane, come scarichi urbani, industriali o agricoli, fertilizzanti e scarichi di depuratori.</dd>
+        <dd>Molto probabilmente uno <strong>scarico importante a monte di Casale Caletto</strong>. Che l&#39;ammonio non si diluisca né si ossidi nelle stazioni successive indica altri scarichi anche nel tratto a valle, o una carenza di ossigeno che impedisce la trasformazione dell&#39;ammonio in nitrati: in un fiume a scorrimento rapido sarebbe il segno di un&#39;alterazione grave.</dd>
       </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>Il D.Lgs. 31/2001 indica che la conducibilità delle acque dolci non dovrebbe superare i 2.500 µS/cm. In un bacino calcareo come quello dell&#39;Aniene i valori normali sono tra 250 e 800 µS/cm. Oltre i 1.000 possono indicare intensa attività umana o forte evaporazione, oltre i 1.500 un possibile inquinamento da scarichi urbani, industriali o agricoli.</p>
-      </details>
     </div>
   </article>
   <article class="parametro">
@@ -255,37 +252,12 @@
     <div class="parametro-corpo">
       <h3>Nitrati</h3>
       <p class="parametro-unita">mg/L di azoto nitrico</p>
-<span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>L&#39;azoto nitrico, un nutriente che in eccesso favorisce la crescita di alghe e altera l&#39;equilibrio del fiume.</dd>
+<span class="stato stato-attenzione">Da tenere d&#39;occhio a valle</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>Nelle cinque stazioni lungo l&#39;Aniene i valori sono generalmente elevati, in particolare a Ponte Salario (A), Ponte delle Valli (B) e Casale Caletto (E). A Ponte Salario, a dicembre 2022, l&#39;azoto nitrico è stato misurato tra 5 e 10 mg/L, con un valore medio di 7,5. Confrontando i valori medi con i livelli LIMeco, le stazioni ricadono in tre classi di qualità: Casa del Parco (C) e Casale Caletto (E) in classe 2 (buona), Ponte delle Valli (B) e Ponte Mammolo (D) in classe 3 (sufficiente), Ponte Salario (A), subito prima della confluenza, in classe 4 (scarsa). I valori maggiori sono stati registrati in primavera e in autunno.</dd>
+        <dd>La mediana è <strong>1,5 mg/L di azoto nitrico</strong> e i valori crescono verso valle: la media passa da 0,85 mg/L a Casale Caletto a <strong>2,06 a Ponte Salario</strong>, l&#39;ultima stazione prima della confluenza nel Tevere. Lì, a <strong>dicembre 2022</strong>, si misura il valore più alto dell&#39;intera campagna, fra 5 e 10 mg/L. Le medie per stazione ricadono in <strong>tre classi LIMeco</strong>, dalla buona alla scarsa, e la peggiore è Ponte Salario. I valori maggiori arrivano in primavera e in autunno.</dd>
         <dt>Possibili cause</dt>
-        <dd>Uso intensivo del suolo per orticoltura, spesso abusiva, e dilavamento dei fertilizzanti da parte delle piogge. I valori più elevati possono essere attribuiti a un uso più intenso del suolo agricolo, interessato da processi di dilavamento.</dd>
+        <dd>Uso intensivo del suolo agricolo e <strong>dilavamento dei terreni concimati</strong> da parte delle piogge. Il confronto con il Tevere, monitorato negli stessi mesi, mostra che l&#39;Aniene porta un carico di nutrienti più alto, che il Tevere poi diluisce.</dd>
       </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>Il kit misura l&#39;azoto nitrico, non i nitrati: per ottenere i nitrati si moltiplica per 4,427. L&#39;indice LIMeco classifica la qualità in cinque livelli, in mg/L di azoto nitrico: livello 1 (elevato) sotto 0,6; livello 2 (buono) sotto 1,2; livello 3 (sufficiente) sotto 2,4; livello 4 (scarso) sotto 4,8; livello 5 (cattivo) sopra 4,8.</p>
-      </details>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>pH</h3>
-      <p class="parametro-unita">unità di pH</p>
-<span class="stato stato-ok">Nella norma</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>L&#39;acidità o la basicità dell&#39;acqua. Se si altera, può limitare le specie che vivono nel fiume.</dd>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>Si vede un andamento stagionale, con valori più bassi (più acidi) nei mesi primaverili ed estivi.</dd>
-        <dt>Possibili cause</dt>
-        <dd>I mesi con pH più basso coincidono con i periodi in cui la portata del fiume è ridotta.</dd>
-      </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>Le acque dolci hanno in genere un pH tra 6 e 8, a seconda delle caratteristiche del terreno circostante e del substrato. I fiumi che attraversano terreni con rocce vulcaniche, per esempio, hanno valori molto più acidi.</p>
-      </details>
     </div>
   </article>
   <article class="parametro">
@@ -294,36 +266,11 @@
       <h3>Fosfati</h3>
       <p class="parametro-unita">mg/L</p>
 <span class="stato stato-critico">Critico</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>Il fosforo, un altro nutriente che, come l&#39;azoto, alimenta la crescita delle alghe. Il kit misura i fosfati.</dd>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>I valori medi di 0,35 mg/L sono comuni a tutte le stazioni tranne l&#39;ultima, e ben 8 campioni riportano il valore di 0,75 mg/L. Questo valore è stato misurato a giugno in tutte le stazioni e, nella maggior parte, anche a maggio, a eccezione di Casale Caletto (E), la stazione più a monte. Le medie delle stazioni confermano valori molto più elevati di fosfati, con la sola eccezione di Casale Caletto.</dd>
+        <dd>Valori intorno a <strong>0,35 mg/L comuni a tutte le stazioni</strong>, e otto campioni a <strong>0,75 mg/L</strong>, il massimo che la scala del kit riesce a leggere. Sono stati misurati a maggio e giugno 2022 in tutte le stazioni tranne <strong>Casale Caletto</strong>, la più a monte, che resta sotto 0,10 mg/L per tutta la campagna. Le medie delle altre quattro stanno intorno a 0,30 mg/L, cioè a ridosso della soglia di 0,40 che separa la classe scarsa dalla cattiva.</dd>
         <dt>Possibili cause</dt>
-        <dd>Scarichi urbani — detergenti, saponi e prodotti per la casa ne contengono molti — insediamenti industriali e attività agricole del bacino. L&#39;impatto di ciascuna fonte va ancora approfondito. Andrebbe individuata a valle di Casale Caletto una sorgente contaminata.</dd>
+        <dd><strong>Scarichi urbani</strong> — detergenti, saponi e prodotti per la casa ne contengono molti — insediamenti industriali e attività agricole del bacino. Il salto fra Casale Caletto e le stazioni successive dice dove cercare: la sorgente è a valle di Casale Caletto.</dd>
       </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>L&#39;indice LIMeco si riferisce al fosforo totale e non ai fosfati, quindi il confronto è solo indicativo. Poiché i fosfati sono la componente principale del fosforo nelle acque superficiali, permettono comunque delle valutazioni. I livelli, in mg/L di fosforo totale, sono: livello 1 (elevato) sotto 0,05; livello 2 (buono) 0,10; livello 3 (sufficiente) 0,20; livello 4 (scarso) 0,40; livello 5 (cattivo) sopra 0,40.</p>
-      </details>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>Azoto ammoniacale</h3>
-      <p class="parametro-unita">mg/L di azoto</p>
-<span class="stato stato-critico">Critico</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>Un «campanello d&#39;allarme» della presenza di scarichi organici e della quantità di ossigeno nell&#39;acqua. Si trova soprattutto nelle deiezioni umane e animali, dove è contenuto insieme all&#39;urea.</dd>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>I campionamenti di aprile e maggio non sono stati considerati, perché effettuati con uno strumento diverso, quindi non comparabile e meno affidabile. A giugno sono stati registrati valori elevati in tutte le stazioni, con differenze significative a Casale Caletto (E), che presenta i valori maggiori. La concentrazione di ammonio è molto elevata: il 64% dei valori supera la soglia di 0,24 mg/L, il limite tra la classe 4 e la 5. Tutte le stazioni risultano in classe 5, una situazione piuttosto critica che necessita di ulteriori indagini.</dd>
-        <dt>Possibili cause</dt>
-        <dd>Scarichi fognari o reflui trattati in modo inadeguato, attività agricole e zootecniche, scarichi industriali. Molto probabilmente c&#39;è uno scarico importante a monte di Casale Caletto. La mancata diluizione e ossigenazione dell&#39;ammonio nelle stazioni successive indica la probabile presenza di altri scarichi anche nel tratto a valle e/o una grave carenza di ossigeno nelle acque. Trattandosi di un fiume a scorrimento abbastanza rapido, le carenze di ossigeno sono però poco probabili, se non a causa di una forte alterazione del sistema.</dd>
-      </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>In natura, nelle acque superficiali, sta sotto 0,2 mg/L. I livelli LIMeco, in mg/L di ammonio, sono: livello 1 (elevato) sotto 0,03; livello 2 (buono) 0,06; livello 3 (sufficiente) 0,12; livello 4 (scarso) 0,24; livello 5 (cattivo) sopra 0,24.</p>
-      </details>
     </div>
   </article>
   <article class="parametro">
@@ -332,17 +279,37 @@
       <h3>Escherichia coli</h3>
       <p class="parametro-unita">UFC/100 mL</p>
 <span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
-        <dt>Cosa misura</dt>
-        <dd>Un batterio presente nelle feci umane e animali, usato come indicatore di contaminazione fecale e di possibile presenza di microrganismi patogeni.</dd>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>Le misure di E. coli sono state effettuate solo in cinque campagne: ad aprile 2022 e da ottobre 2022 a marzo 2023. Una delle criticità principali è il vuoto di dati tra maggio e ottobre, che non permette una visione completa dell&#39;anno. Il problema nasceva dal metodo di incubazione delle colonie ed è stato risolto a ottobre con l&#39;impiego di un&#39;incubatrice dedicata. I valori medi delle cinque stazioni ricadono tra la classe 3 e la 4, con il valore medio più elevato a Casa del Parco (C).</dd>
+        <dd>Misurato solo in <strong>cinque campagne</strong> — aprile 2022 e da ottobre 2022 a marzo 2023 — per un problema di incubazione delle colonie, risolto a ottobre con un&#39;incubatrice dedicata: il vuoto fra maggio e settembre resta la lacuna principale di questa campagna. I valori <strong>non superano mai le 20.000 UFC</strong>, la soglia critica, e sono più bassi di quelli misurati nel Tevere negli stessi mesi. Le medie delle cinque stazioni stanno fra la classe 3 e la 4, con il valore più alto a <strong>Casa del Parco</strong>, 16.300 UFC.</dd>
         <dt>Possibili cause</dt>
-        <dd>Inquinamento organico di origine fecale. Casa del Parco è da ritenersi dimostrativa della presenza di una sorgente di inquinamento a valle di Ponte Mammolo (D).</dd>
+        <dd>Inquinamento organico di <strong>origine fecale</strong>. Casa del Parco è il segnale di una sorgente a valle di Ponte Mammolo: è l&#39;unica stazione che si discosta nettamente dalle vicine.</dd>
       </dl>
-      <details class="scheda-tecnica">
-        <summary>Come si legge, soglia per soglia</summary>
-        <p>I livelli in UFC sono: livello 1 (elevato) fino a 100; livello 2 (buono) fino a 1.000; livello 3 (sufficiente) fino a 5.000; livello 4 (scarso) fino a 20.000; livello 5 (cattivo) oltre 20.000. L&#39;Aniene non è classificato come balneabile.</p>
-      </details>
+    </div>
+  </article>
+  <article class="parametro">
+    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>Conducibilità elettrica</h3>
+      <p class="parametro-unita">µS/cm</p>
+<span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Da aprile a novembre 2022 i valori restano fra <strong>1.450 e 1.800 µS/cm</strong> in tutte le stazioni, con il massimo di 1.970 a ottobre. Scendono solo d&#39;inverno, fino a 1.117 a marzo 2023, quando le piogge diluiscono. Sono valori <strong>sempre molto sopra i 250-800 µS/cm</strong> attesi in un bacino calcareo come quello dell&#39;Aniene, ma sotto il limite di 2.500 del D.Lgs. 31/2001, che nell&#39;Aniene non è mai stato superato.</dd>
+        <dt>Possibili cause</dt>
+        <dd>Un apporto di sali legato ad <strong>attività umane</strong>: scarichi urbani, industriali o agricoli, fertilizzanti e scarichi di depuratori.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
+    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>pH</h3>
+      <p class="parametro-unita">unità di pH</p>
+<span class="stato stato-ok">Nella norma</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Sempre fra <strong>7,34 e 8,28</strong>, dentro l&#39;intervallo compatibile con la vita del fiume in ogni stazione e in ogni mese. Si vede però un <strong>andamento stagionale netto</strong>: mediane intorno a 7,5-7,7 fra aprile e settembre, intorno a 8,1 fra novembre e marzo.</dd>
+        <dt>Possibili cause</dt>
+        <dd>I mesi più acidi coincidono con i periodi di <strong>portata ridotta</strong>, quando la respirazione e la decomposizione prevalgono sulla fotosintesi.</dd>
+      </dl>
     </div>
   </article>
 </div>

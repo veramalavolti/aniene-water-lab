@@ -176,15 +176,12 @@ sintesi:
   # paragrafi quello che qui sta in quattro righe, e le schede complete di
   # ogni parametro stanno comunque nella pagina sul metodo.
   riquadro:
-    titolo: Cosa abbiamo misurato
+    titolo: I parametri misurati
     testo: >-
-      Nove parametri, gli stessi in ogni stazione e in ogni uscita. Quattro
-      formano l'indice **LIMeco** — ossigeno, ammonio, nitrati, fosfati — gli
-      altri descrivono le condizioni fisiche dell'acqua e la contaminazione
-      fecale. Misure in campo con il kit **Fresh Water Watch**, sotto la
-      supervisione di **Bruna Gumiero**.
+      Che cosa misura ciascuno dei nove parametri, come si legge e quali soglie
+      ha: è spiegato per esteso nella pagina sul metodo.
     link: citizen-science.html#parametri
-    link_testo: Che cosa misura ogni parametro
+    link_testo: Vai alle schede dei parametri
   paragrafi:
     - >-
       Dopo un anno di monitoraggio, il quadro è in parte rassicurante e in parte

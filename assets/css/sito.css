@@ -888,13 +888,15 @@ td.oltre { font-weight: 800; }
 /* ===================================================== bottoni di navigazione */
 
 .bottoni-sezione { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem; }
+/* Senza la riga di descrizione il titolo restava appeso in alto, perché la
+   griglia teneva due righe: ora numero e titolo stanno sulla stessa riga. */
 .bottone-sezione {
-  display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem 1rem; align-items: center;
+  display: flex; align-items: center; gap: 1rem;
   padding: 1.3rem 1.5rem; border-radius: var(--radius-md);
 }
 .bottone-sezione:hover { transform: translateY(-3px); }
 .bottone-sezione-numero {
-  grid-row: 1 / span 2; display: grid; place-items: center;
+  flex: none; display: grid; place-items: center;
   width: 2.6rem; height: 2.6rem; border-radius: 50%;
   background: var(--teal); color: var(--lime);
   font-family: var(--font-display); font-size: 1.3rem; font-weight: 900;
@@ -1355,25 +1357,30 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 /* La variante nuda: numeri che si contano, non si spiegano. Valore ed
    etichetta sulla stessa riga, su fondo scuro come le altre fasce di dati
    del sito, perché la colonna di sinistra è già tutta testo. */
-.numeri-nudi {
-  background: var(--teal); border: 0; border-top: 4px solid var(--lime);
-  --grassetto: var(--lime);
-}
-.numeri-nudi h3 { color: var(--lime); }
-.numeri-nudi dl { gap: .55rem; }
+.numeri-nudi dl { gap: .5rem; }
 .numeri-nudi dl > div {
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  gap: .65rem; align-items: baseline;
+  display: grid; grid-template-columns: 3.4ch minmax(0, 1fr);
+  gap: .8rem; align-items: baseline;
+  padding-bottom: .5rem; border-bottom: 1px solid var(--border);
 }
-.numeri-nudi dt { font-size: 1.5rem; color: var(--lime); min-width: 2.4ch; }
+.numeri-nudi dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.numeri-nudi dt { font-size: 1.45rem; text-align: right; }
 .numeri-nudi dd {
-  margin: 0; color: var(--text-inv); font-size: .95rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .02em; line-height: 1.2;
+  margin: 0; color: var(--teal); font-size: .9rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .03em; line-height: 1.25;
 }
 
-/* Il riquadro che segue i numeri nella stessa colonna. */
-.spalla-riquadro { margin-top: 1rem; }
-.spalla-riquadro p { font-size: .92rem; color: var(--text-dim); }
+/* Il riquadro che segue i numeri nella stessa colonna. Scuro, perché sopra
+   di lui c'è già una scheda chiara con il filetto verde: due riquadri uguali
+   uno sull'altro si leggerebbero come un blocco solo. */
+.riquadro.spalla-riquadro {
+  --grassetto: var(--lime);
+  margin-top: 1rem;
+  background: var(--teal); border: 0; border-left: 5px solid var(--lime);
+  color: var(--text-inv-dim);
+}
+.riquadro.spalla-riquadro h3 { color: var(--lime); }
+.spalla-riquadro p { font-size: .92rem; color: var(--text-inv-dim); }
 .spalla-riquadro .bottone { margin-top: .9rem; }
 
 @media (max-width: 900px) {

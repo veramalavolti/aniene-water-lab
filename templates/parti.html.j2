@@ -158,6 +158,13 @@
 {% macro schede_campagna(blocco, parametri) %}
 <h2 class="titolo-sezione">{{ blocco.titolo }}</h2>
 <p class="occhiello-testo">{{ blocco.intro|t }}</p>
+{# Il rimando sta in cima, prima delle schede: chi non sa che cos'è un
+   parametro deve trovare la strada prima di leggere i risultati. #}
+{% if blocco.get('rimando') %}
+<p class="bottoni senza-coda" style="margin-top:0">
+  <a class="bottone" href="{{ blocco.rimando_link }}">{{ blocco.rimando }} →</a>
+</p>
+{% endif %}
 <div class="schede-parametri">
   {% for v in blocco.voci %}
   {% set p = parametri[v.parametro] %}
@@ -170,8 +177,12 @@
       <p class="parametro-unita">{{ p.unita }}</p>
       {% if v.stato %}<span class="stato {{ classe_stato(v.stato) }}">{{ v.stato }}</span>{% endif %}
       <dl>
+        {# Con solo_risultati la scheda non ripete che cos'è il parametro: lo
+           dice la pagina sul metodo, a cui porta il bottone in cima. #}
+        {% if not blocco.get('solo_risultati') %}
         <dt>Cosa misura</dt>
         <dd>{{ (v.cosa_misura if v.cosa_misura is defined and v.cosa_misura else p.cosa_misura)|t }}</dd>
+        {% endif %}
         {% if v.cosa_trovato %}
         <dt>Cosa abbiamo trovato</dt>
         <dd>{{ v.cosa_trovato|t }}</dd>
@@ -183,10 +194,12 @@
       </dl>
       {# La parte tecnica resta a disposizione ma non occupa la scheda:
          nove schede aperte tutte insieme diventano un muro. #}
+      {% if not blocco.get('solo_risultati') %}
       <details class="scheda-tecnica">
         <summary>Come si legge, soglia per soglia</summary>
         <p>{{ (v.come_leggerlo if v.come_leggerlo is defined and v.come_leggerlo else p.come_leggerlo)|t }}</p>
       </details>
+      {% endif %}
     </div>
   </article>
   {% endfor %}
