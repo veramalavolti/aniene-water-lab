@@ -78,11 +78,9 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); line-height: 1.08;
 
 /* Due sole distanze fra blocchi, al posto dei margini scritti a mano nei
    template (erano .8, 1.4, 1.6, 2 e 2,6rem per la stessa identica cosa). */
-.stacco { margin-top: 2rem; }
 /* Un sottotitolo che apre il suo contenitore non ha niente sopra da cui
    staccarsi: lo diceva un margine scritto a mano su ogni occorrenza. */
 .sotto-titolo:first-child, .doppia h3:first-child { margin-top: 0; }
-.senza-coda { margin-bottom: 0; }
 p { margin: 0 0 1.05rem; }
 /* Il colore del grassetto segue il fondo su cui sta: ogni contenitore scuro
    dichiara il proprio, così il testo in evidenza non sparisce mai. */
@@ -221,17 +219,32 @@ a:hover { color: var(--verde-testo); }
 
 /* ------------------------------------------------------------------ sezioni */
 
+/* Lo stacco verticale fra i blocchi. Erano quattro misure diverse per la
+   stessa cosa — il padding sopra una sezione valeva 9,6, 38,4, 57,6 o 67,2
+   pixel a seconda di che cosa veniva prima — e si vedeva: due titoli di
+   pari grado respiravano in modo diverso. Ora i passi sono due.
+
+     --stacco-blocco  un blocco che segue un altro dentro la stessa parte
+     --stacco-banda   una parte nuova: una fascia, o un titolo che ne apre una
+
+   Fra due sezioni dello stesso colore lo stacco è uno solo (--stacco-banda,
+   il padding di sotto della prima). Al cambio di fondo si sommano i due
+   padding, e il colore giustifica il doppio spazio. */
+:root {
+  --stacco-blocco: 2rem;
+  --stacco-banda: 3.6rem;
+}
+
 main { padding-bottom: 4rem; }
-.sezione { padding-block: 3.6rem; scroll-margin-top: calc(var(--altezza-testata) + 24px); }
-.hero-compatto + .sezione { padding-top: 2.4rem; padding-bottom: 2.6rem; }
-.sezione + .sezione { padding-top: .6rem; }
-.sezione-scura { background: var(--teal); color: var(--text-inv); padding-block: 3.6rem; }
-/* dopo una fascia colorata il titolo ha bisogno di respiro */
+.sezione { padding-block: var(--stacco-banda); scroll-margin-top: calc(var(--altezza-testata) + 24px); }
+/* due fasce dello stesso colore sono una fascia sola: non si sommano */
+.sezione + .sezione { padding-top: 0; }
+.sezione-scura { background: var(--teal); color: var(--text-inv); padding-block: var(--stacco-banda); }
 .sezione-scura + .sezione,
 .sezione-chiara + .sezione,
 .sezione + .sezione-chiara,
-.sezione + .sezione-scura { padding-top: 4.2rem; }
-.sezione-chiara { background: var(--cream-alt); padding-block: 3.6rem; }
+.sezione + .sezione-scura { padding-top: var(--stacco-banda); }
+.sezione-chiara { background: var(--cream-alt); padding-block: var(--stacco-banda); }
 
 .etichetta {
   font-family: var(--font-display); font-size: var(--t-etichetta); font-weight: 800;
@@ -333,7 +346,7 @@ main { padding-bottom: 4rem; }
 .doppia h3, .sotto-titolo {
   font-family: var(--font-display); font-size: var(--t-h3);
   font-weight: 800; text-transform: uppercase; color: var(--teal);
-  margin: 2rem 0 var(--sotto-blocco); letter-spacing: .04em;
+  margin: var(--stacco-banda) 0 var(--sotto-blocco); letter-spacing: .04em;
 }
 .sezione-scura .sotto-titolo { color: var(--lime); }
 .doppia > div > h2:first-child, .doppia > div > .etichetta:first-child { margin-top: 0; }
@@ -1191,13 +1204,18 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
     --t-h1: 2.35rem;
     --t-h2: 1.5rem;
     --t-h3: 1.18rem;
+    /* su schermo stretto si stringe tutto insieme: le fasce e gli stacchi
+       che devono valere quanto una fascia. Prima la fascia scendeva a 2,6rem
+       e il sottotitolo restava a 3,6: due stacchi di pari grado diversi. */
+    --stacco-banda: 2.6rem;
+    --stacco-blocco: 1.5rem;
   }
   .contenitore, .stretto { width: min(100% - 2rem, var(--larghezza)); }
-  .sezione, .sezione-scura, .sezione-chiara { padding-block: 2.6rem; }
+
   .sezione-scura + .sezione,
   .sezione-chiara + .sezione,
   .sezione + .sezione-chiara,
-  .sezione + .sezione-scura { padding-top: 2.8rem; }
+  .sezione + .sezione-scura { padding-top: var(--stacco-banda); }
   .hero { padding-block: 1.8rem 1.6rem; }
   .hero p { font-size: 1.02rem; }
   .hero-compatto { padding-block: 1.8rem; }
@@ -1334,7 +1352,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 .testo-lato > div > *:first-child { margin-top: 0; }
 .testo-lato > div > *:last-child { margin-bottom: 0; }
-.testo-lato .spalla { position: sticky; top: calc(var(--altezza-testata) + 32px); }
+/* La colonna di spalla è una pila: il passo fra i suoi blocchi lo dà il gap,
+   una volta sola, invece di un margine scritto su ognuno. */
+.testo-lato .spalla {
+  display: grid; gap: var(--stacco-blocco); align-content: start;
+  position: sticky; top: calc(var(--altezza-testata) + 32px);
+}
 .testo-lato figure {
   margin: 0; background: var(--cream-card); border: 1px solid var(--border);
   border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm);
@@ -1384,7 +1407,6 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    uno sull'altro si leggerebbero come un blocco solo. */
 .riquadro.spalla-riquadro {
   --grassetto: var(--lime);
-  margin-top: 1rem;
   /* stesso filetto in cima dell'altro riquadro, nessun bordo laterale */
   background: var(--teal); border: 0; border-top: 4px solid var(--lime);
   border-radius: var(--radius-md); color: var(--text-inv-dim);
@@ -1624,7 +1646,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    la colonna si legge come una colonna; la verticale della garzaia viene
    ritagliata tenendo la metà alta, dove stanno i nidi. La colonna non è
    appiccicata in alto: con tre fotografie scorrerebbe male. */
-.natura-spalla { position: static; display: grid; gap: 1rem; }
+.natura-spalla { position: static; }
 .natura-foto img { aspect-ratio: 3 / 2; object-fit: cover; }
 .natura-foto-alta img { object-position: center 35%; }
 
@@ -1802,3 +1824,9 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   /* il bottone sparisce: le campagne sono già nel menu qui sopra */
   .testata-interna > .testata-dati { display: none; }
 }
+
+/* ============================================================ utilità
+   In fondo di proposito: una classe di servizio deve battere la regola del
+   componente su cui viene messa, e in CSS a parità di peso vince l'ultima. */
+.stacco { margin-top: var(--stacco-blocco); }
+.senza-coda { margin-bottom: 0; }
