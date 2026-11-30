@@ -17,10 +17,10 @@ foto_copertina_descrizione: >-
 # La didascalia è anche il testo alternativo dell'immagine: deve dire quello
 # che nella fotografia si vede davvero.
 foto_apertura:
-  file: foto/volontari-secchio.jpg
+  file: foto/postazione-fiume.jpg
   descrizione: >-
-    Le misure annotate sulla scheda cartacea, in riva al fiume, subito dopo il
-    prelievo: è il gesto che trasforma un'uscita in un dato.
+    La postazione di analisi allestita in riva al fiume: il kit, le schede di
+    rilievo e i gommoni pronti per la discesa.
 
 scienza_partecipata:
   titolo: La scienza partecipata

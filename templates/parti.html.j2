@@ -108,7 +108,7 @@
   La dashboard interattiva. Il contenuto viene costruito dal browser a partire
   dal file dati/<nome>.json e dalle soglie in dati/parametri.json.
 #}
-{% macro dashboard(blocco, riepilogo, guida=none) %}
+{% macro dashboard(blocco, riepilogo, guida=none, versione_dati='') %}
 {% set r = riepilogo(blocco.dati) %}
 <h2 class="titolo-sezione">{{ blocco.titolo }}</h2>
 {% if guida %}
@@ -132,7 +132,7 @@
   </details>
 </div>
 {% endif %}
-<div class="dashboard" data-dati="{{ blocco.dati }}">
+<div class="dashboard" data-dati="{{ blocco.dati }}" data-versione="{{ versione_dati }}">
   <div class="dash-guida">
     <p><strong>Caricamento dei dati…</strong>
       {{ r.stazioni }} punti di campionamento, {{ r.campagne }} campagne da {{ r.da }}

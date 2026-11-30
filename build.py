@@ -10,6 +10,7 @@ modifica (vedi .github/workflows/pubblica.yml).
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -87,6 +88,16 @@ def grassetto(testo) -> "Markup":
     return Markup(t)
 
 
+def impronta_cartella(cartella: Path) -> str:
+    """Un codice che cambia quando cambia uno qualunque dei file dentro."""
+    h = hashlib.sha1()
+    for f in sorted(cartella.rglob("*")):
+        if f.is_file():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()[:8]
+
+
 def impronta(percorso: Path) -> str:
     """Un codice breve che cambia quando cambia il file.
 
@@ -96,7 +107,6 @@ def impronta(percorso: Path) -> str:
     """
     if not percorso.exists():
         return "1"
-    import hashlib
     return hashlib.sha1(percorso.read_bytes()).hexdigest()[:8]
 
 
@@ -449,6 +459,10 @@ def main() -> int:
             "versione": {
                 "css": impronta(ASSETS / "css" / "sito.css"),
                 "js": impronta(ASSETS / "js" / "dashboard.js"),
+                # I file dei dati li chiede il browser, non la pagina: senza
+                # un'impronta chi ha già visitato il sito continuerebbe a
+                # vedere i numeri vecchi anche dopo una correzione.
+                "dati": impronta_cartella(DATI),
             },
             "dati_campagna": dati_campagna,
             "peso": peso_file,

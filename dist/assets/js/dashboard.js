@@ -1059,10 +1059,13 @@
   function avvia() {
     var nodi = document.querySelectorAll('.dashboard[data-dati]');
     if (!nodi.length) return;
-    fetch('dati/parametri.json').then(function (r) { return r.json(); }).then(function (schede) {
+    /* la versione dei dati viaggia con la pagina: senza, il browser
+       riuserebbe la copia vecchia anche dopo una correzione */
+    var v = nodi[0].dataset.versione ? '?v=' + nodi[0].dataset.versione : '';
+    fetch('dati/parametri.json' + v).then(function (r) { return r.json(); }).then(function (schede) {
       Array.prototype.forEach.call(nodi, function (nodo) {
         var nome = nodo.getAttribute('data-dati');
-        fetch('dati/' + nome + '.json')
+        fetch('dati/' + nome + '.json' + v)
           .then(function (r) {
             if (!r.ok) throw new Error('dati non trovati');
             return r.json();

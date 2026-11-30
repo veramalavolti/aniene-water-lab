@@ -321,6 +321,37 @@ def romaup(sorgente: Path) -> dict:
 # -------------------------------------------------------- dataset ordinati ---
 
 
+# Valori che nel foglio di partenza sono impossibili e che correggiamo qui,
+# in chiaro, invece di lasciarli passare o di ritoccare il JSON a mano: così
+# la correzione sopravvive al prossimo reimport e si sa che cosa è stato
+# cambiato e perché. Chiave: (punto, mese, parametro) -> (sbagliato, giusto).
+CORREZIONI = {
+    # Un pH di 81 non esiste, la scala arriva a 14. La relazione di Bruna
+    # Gumiero sui due periodi dice che in questa campagna il pH sta fra 7,2 e
+    # 8,7: è 8,1 scritto senza virgola. Lasciato com'era portava l'asse del
+    # grafico a 81 e schiacciava tutti i valori veri sul fondo.
+    (6, "2024-02", "ph"): (81.0, 8.1),
+    # Il kit arriva a 10 mg/L di azoto nitrico e in tutta la campagna nessun
+    # altro valore supera 5: 35 è 3,5 senza virgola.
+    (3, "2023-12", "nitrati"): (35.0, 3.5),
+}
+
+
+def correggi(punto: int, data: str, chiave: str, valore):
+    """Applica le correzioni dichiarate sopra, se ce n'è una per questo dato.
+
+    Se il foglio un giorno venisse corretto alla fonte, il valore non
+    corrisponderebbe più a quello sbagliato e la correzione si disattiva da
+    sola, senza falsare niente.
+    """
+    atteso = CORREZIONI.get((punto, data[:7], chiave))
+    if atteso and valore == atteso[0]:
+        print(f"    corretto {chiave}, punto {punto}, {data}: "
+              f"{atteso[0]} -> {atteso[1]}")
+        return atteso[1]
+    return valore
+
+
 def dataset_tidy(percorso: Path, foglio: str, meta: dict,
                  solo_punti: range | None = None,
                  nomi_stazioni: dict | None = None) -> dict:
@@ -358,7 +389,7 @@ def dataset_tidy(percorso: Path, foglio: str, meta: dict,
             if chiave and i < len(r):
                 v = numero(r[i])
                 if v is not None:
-                    p[chiave] = v
+                    p[chiave] = correggi(punto, d, chiave, v)
         if not p:
             continue
         campagne.add(d)

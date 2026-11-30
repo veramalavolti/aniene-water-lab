@@ -197,7 +197,7 @@
      "lim": "<"
     },
     "fosfati": 0.4,
-    "nitrati": 35.0,
+    "nitrati": 3.5,
     "ph": 7.8,
     "ammonio": 0.1,
     "ecoli": 3800.0
@@ -508,7 +508,7 @@
     },
     "fosfati": 0.0,
     "nitrati": 0.4,
-    "ph": 81.0,
+    "ph": 8.1,
     "ammonio": 0.0,
     "ecoli": 1600.0
    },
