@@ -120,9 +120,12 @@
 
 <section class="sezione" id="hotspot">
   <div class="contenitore">
-    {{ parti.testa(c.gommone.hotspot.titolo, c.gommone.hotspot.intro) }}
+    {{ parti.testa(c.gommone.hotspot.titolo) }}
+    {# Come nella sezione qui sotto: l'apertura sta dentro la colonna del
+       testo, così il riquadro di fianco comincia alla prima riga. #}
     <div class="testo-lato">
       <div>
+        <p class="occhiello-testo">{{ c.gommone.hotspot.intro|t }}</p>
         <ul class="elenco-spunte">
           {% for criterio in c.gommone.hotspot.criteri %}
           <li>{{ criterio }}</li>
