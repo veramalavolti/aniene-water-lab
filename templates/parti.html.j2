@@ -185,11 +185,11 @@
         <dt>Cosa misura</dt>
         <dd>{{ (v.cosa_misura if v.cosa_misura is defined and v.cosa_misura else p.cosa_misura)|t }}</dd>
         {% endif %}
-        {% if v.cosa_trovato %}
+        {% if v.get('cosa_trovato') %}
         <dt>Cosa abbiamo trovato</dt>
         <dd>{{ v.cosa_trovato|t }}</dd>
         {% endif %}
-        {% if v.cause %}
+        {% if v.get('cause') %}
         <dt>Possibili cause</dt>
         <dd>{{ v.cause|t }}</dd>
         {% endif %}

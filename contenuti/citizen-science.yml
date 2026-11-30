@@ -14,11 +14,13 @@ foto_copertina_descrizione: >-
   Rilievi sul campo lungo l'Aniene, novembre 2025.
 
 # La foto grande che apre la pagina, subito sotto il titolo della prima sezione.
+# La didascalia è anche il testo alternativo dell'immagine: deve dire quello
+# che nella fotografia si vede davvero.
 foto_apertura:
   file: foto/volontari-secchio.jpg
   descrizione: >-
-    Il campionamento con il secchio legato a una fune: lo strumento più semplice
-    del monitoraggio, e quello che permette a chiunque di partecipare.
+    Le misure annotate sulla scheda cartacea, in riva al fiume, subito dopo il
+    prelievo: è il gesto che trasforma un'uscita in un dato.
 
 scienza_partecipata:
   titolo: La scienza partecipata

@@ -185,6 +185,12 @@ content:
       - { name: sottotitolo, label: Testo di apertura, type: text }
       - { name: foto_copertina, label: Foto di copertina, type: image, options: { media: fotografie, path: foto } }
       - { name: foto_copertina_descrizione, label: Descrizione della foto, type: text }
+      - name: foto_apertura
+        label: Fotografia di apertura
+        type: object
+        fields:
+          - { name: file, label: Foto, type: image, options: { media: fotografie, path: foto } }
+          - { name: descrizione, label: Didascalia, type: text }
       - name: scienza_partecipata
         label: "Sezione: la scienza partecipata"
         type: object
@@ -447,6 +453,22 @@ content:
         fields:
           - { name: file, label: Foto, type: image, options: { media: fotografie, path: foto } }
           - { name: descrizione, label: Didascalia, type: text }
+      - name: schede
+        label: "Sezione: i parametri della campagna"
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: rimando, label: Testo del bottone verso le schede generali, type: string }
+          - { name: rimando_link, label: Indirizzo del bottone, type: string }
+          - name: voci
+            label: Le schede
+            type: object
+            list: true
+            fields:
+              - { name: parametro, label: Parametro, type: string }
+              - { name: stato, label: Giudizio, type: string }
+              - { name: cosa_trovato, label: Cosa abbiamo trovato, type: text }
+              - { name: cause, label: Possibili cause, type: text }
       - name: rete
         label: "Sezione: la rete territoriale"
         type: object
