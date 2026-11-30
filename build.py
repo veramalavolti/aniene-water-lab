@@ -10,6 +10,7 @@ modifica (vedi .github/workflows/pubblica.yml).
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import html
 import json
@@ -17,6 +18,7 @@ import math
 import re
 import shutil
 import sys
+import pathlib
 from pathlib import Path
 from functools import lru_cache
 
@@ -134,6 +136,62 @@ def dimensioni_img(percorso: str) -> tuple:
         # senza Pillow si rinuncia all'attributo: meglio nessuna misura che
         # una misura sbagliata, che schiaccerebbe l'immagine a zero
         return (None, None)
+
+
+# Le anteprime dei link (WhatsApp, Telegram, Facebook, LinkedIn) ritagliano la
+# fotografia in una striscia orizzontale di circa 1200×630. Tre delle nostre
+# foto di copertina sono verticali: lasciate così, verrebbero tagliate a caso o
+# ridotte a una miniatura. Qui ne ricaviamo una cartolina della misura giusta,
+# una volta per foto, e nella pagina indichiamo quella.
+ANTEPRIMA = (1200, 630)
+
+
+def cartolina(percorso: str, taglio: float = 0.5) -> tuple:
+    """Ritaglia la foto di copertina nella misura delle anteprime dei link.
+
+    «taglio» dice dove sta il soggetto nelle foto verticali: 0 in cima, 1 in
+    fondo, 0.5 al centro. Si cambia nella scheda della pagina, con la voce
+    «foto_copertina_taglio», quando il ritaglio al centro taglia male.
+
+    Restituisce il percorso della cartolina dentro dist/, oppure None: in quel
+    caso la pagina ripiega sulla foto originale.
+    """
+    try:
+        from PIL import Image
+    except Exception:
+        return None
+    origine = ASSETS / "img" / percorso
+    if not origine.exists():
+        return None
+    nome = pathlib.PurePath(percorso).stem
+    if taglio != 0.5:
+        nome += f"-{int(round(taglio * 100))}"
+    relativo = f"assets/img/social/{nome}.jpg"
+    fuori = DIST / relativo
+    if fuori.exists() and fuori.stat().st_mtime >= origine.stat().st_mtime:
+        return (relativo, *ANTEPRIMA)
+    try:
+        with Image.open(origine) as im:
+            im = im.convert("RGB")
+            largo, alto = im.size
+            voluto = ANTEPRIMA[0] / ANTEPRIMA[1]
+            if largo / alto > voluto:
+                # foto orizzontale: si taglia ai lati, tenendo il centro
+                nuovo = int(round(alto * voluto))
+                sinistra = (largo - nuovo) // 2
+                riquadro = (sinistra, 0, sinistra + nuovo, alto)
+            else:
+                # foto verticale: si taglia sopra e sotto, all'altezza che
+                # la scheda della pagina indica
+                nuovo = int(round(largo / voluto))
+                cima = int(round((alto - nuovo) * min(max(taglio, 0.0), 1.0)))
+                riquadro = (0, cima, largo, cima + nuovo)
+            im = im.crop(riquadro).resize(ANTEPRIMA, Image.LANCZOS)
+            fuori.parent.mkdir(parents=True, exist_ok=True)
+            im.save(fuori, "JPEG", quality=84, optimize=True, progressive=True)
+    except Exception:
+        return None
+    return (relativo, *ANTEPRIMA)
 
 
 def pagine_pdf(percorso: str) -> str:
@@ -450,12 +508,15 @@ def main() -> int:
     print("Pagine")
     for nome, template, contenuto in PAGINE:
         pagina = leggi(contenuto)
+        copertina = pagina.get("foto_copertina")
+        anteprima = cartolina(copertina, pagina.get("foto_copertina_taglio", 0.5)) if copertina else None
         contesto = {
             "pagina": nome,
             "impostazioni": impostazioni,
             "parametri": parametri,
             "legenda_livelli": parametri_file["legenda_livelli"],
             "c": pagina,
+            "anteprima": anteprima,
             "versione": {
                 "css": impronta(ASSETS / "css" / "sito.css"),
                 "js": impronta(ASSETS / "js" / "dashboard.js"),
@@ -489,6 +550,25 @@ def main() -> int:
         n = copia_cartella(ASSETS / sotto, DIST / "assets" / sotto)
         if n:
             print(f"  {n} file in dist/assets/{sotto}/")
+
+    # La mappa del sito e le istruzioni per i motori di ricerca: senza, una
+    # pagina interna si trova solo se qualcuno ne ha passato il link.
+    indirizzo = impostazioni["sito"]["indirizzo"].rstrip("/")
+    righe = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for nome, _, contenuto in PAGINE:
+        # la data è quella dell'ultima modifica al testo, non della
+        # ricostruzione: ogni build direbbe «aggiornata oggi»
+        file = CONTENUTI / contenuto
+        giorno = datetime.date.fromtimestamp(file.stat().st_mtime).isoformat()
+        righe.append(f"  <url><loc>{indirizzo}/{nome}.html</loc>"
+                     f"<lastmod>{giorno}</lastmod></url>")
+    righe.append("</urlset>")
+    (DIST / "sitemap.xml").write_text("\n".join(righe) + "\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n"
+        f"Sitemap: {indirizzo}/sitemap.xml\n", encoding="utf-8")
+    print("  sitemap.xml e robots.txt")
 
     for file in ("favicon.svg",):
         origine = ASSETS / "img" / file

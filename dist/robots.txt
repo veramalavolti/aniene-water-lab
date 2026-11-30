@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://veramalavolti.github.io/aniene-water-lab/sitemap.xml
