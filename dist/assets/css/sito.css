@@ -372,6 +372,10 @@ main { padding-bottom: 4rem; }
 .scheda p + p { margin-top: .6rem; }
 
 /* schede dei parametri, con foto */
+/* Il rimando in cima alle schede: staccato dall'occhiello che lo precede e
+   dalla griglia che lo segue, altrimenti sembra incollato alla prima scheda. */
+.rimando-schede { margin: .2rem 0 1.9rem; }
+
 .schede-parametri { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.2rem; }
 .parametro {
   background: var(--cream-card); border: 1px solid var(--border);
