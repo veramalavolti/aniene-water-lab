@@ -178,6 +178,33 @@ scienza_partecipata:
         informazioni sicuramente importanti, ma datate, soprattutto in tempi di
         estrema accelerazione delle crisi ambientali.
 
+  # Il riquadro sulla formazione, in coda al capitolo: stessa veste del
+  # riquadro sul diritto a sapere, perché dice una cosa dello stesso rango.
+  formazione:
+    titolo: La formazione, dentro e fuori la scuola
+    paragrafi:
+      - >-
+        Uno degli obiettivi della citizen science è **generare consapevolezza**
+        e sensibilizzare giovani e adulti sulle problematiche ambientali,
+        collegandole a quelle sociali e introducendo il tema dell'attivismo,
+        che ha come fine la tutela dell'ambiente e dei territori. Attraverso lo
+        studio scientifico è possibile comprendere meglio queste problematiche:
+        in tal senso la formazione di gruppi di persone è essenziale nei
+        progetti di scienza partecipata, sia per diffondere il lavoro che
+        portiamo avanti da diversi anni sia per ampliare il numero di
+        partecipanti coinvolti.
+      - >-
+        Il lavoro con le scuole prevede una **formazione didattica all'aperto**
+        che include una partecipazione attiva alle attività laboratoriali e lo
+        studio di diverse discipline, come chimica, biologia ed ecologia. In
+        alcuni casi le uscite didattiche vengono inserite all'interno di
+        percorsi formativi che affrontano tematiche come i conflitti
+        ambientali, la crisi climatica e il monitoraggio partecipato come
+        risposta dal basso.
+    link: https://asud.net/category/educazione-ecologista/
+    link_testo: L'educazione ecologista di A Sud
+    link_due: https://trainprd.wpengine.com/corsi/
+    link_due_testo: I corsi
   chiusura_titolo: Un allargamento dei soggetti
   chiusura_foto:
     file: foto/gommone-squadra.jpg

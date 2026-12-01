@@ -65,6 +65,19 @@
         </figure>
       </div>
     </div>
+    {# Stessa veste del riquadro sul diritto a sapere: due riquadri di pari
+       rango nello stesso capitolo si riconoscono perché sono fatti uguali. #}
+    {% set f = c.scienza_partecipata.formazione %}
+    <div class="riquadro riquadro-largo">
+      <h3>{{ f.titolo }}</h3>
+      <div class="riquadro-colonne">
+        {{ parti.paragrafi(f.paragrafi) }}
+      </div>
+      <p class="bottoni senza-coda">
+        <a class="bottone" href="{{ f.link }}" rel="noopener">{{ f.link_testo }} ↗</a>
+        <a class="bottone bottone-chiaro" href="{{ f.link_due }}" rel="noopener">{{ f.link_due_testo }} ↗</a>
+      </p>
+    </div>
   </div>
 </section>
 

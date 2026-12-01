@@ -197,6 +197,16 @@ content:
           - { name: paragrafi, label: Paragrafi (prima parte), type: text, list: true }
           - { name: citazione, label: Frase in evidenza, type: text }
           - { name: paragrafi_due, label: Paragrafi (seconda parte), type: text, list: true }
+          - name: formazione
+            label: Riquadro sulla formazione
+            type: object
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: paragrafi, label: Paragrafi, type: text, list: true }
+              - { name: link, label: Primo bottone — indirizzo, type: string }
+              - { name: link_testo, label: Primo bottone — testo, type: string }
+              - { name: link_due, label: Secondo bottone — indirizzo, type: string }
+              - { name: link_due_testo, label: Secondo bottone — testo, type: string }
       - name: parametri
         label: "Sezione: i parametri"
         type: object
