@@ -280,28 +280,27 @@ metodologia:
   titolo: La nostra metodologia
   paragrafi:
     - >-
-      Per la misurazione dei parametri abbiamo scelto strumenti **molto semplici
-      ed economici**, intuitivi nel loro utilizzo e alla portata di tutti. I
-      campioni di acqua sono prelevati direttamente dal fiume tramite un secchio
-      legato a una fune, molto utile anche per raggiungere i punti più
-      difficili, oppure usando contenitori e pipette sterili nel caso di analisi
-      microbiologiche.
+      Per la misurazione dei parametri fisico-chimici abbiamo scelto strumenti
+      di **citizen science**, pensati per essere semplici e affidabili. I
+      campioni d'acqua vengono prelevati direttamente dal fiume con un secchio
+      legato a una corda, così da raggiungere punti più profondi ed evitare
+      sedimenti e impurità vicino alla riva. Per le analisi microbiologiche si
+      usa invece un contenitore sterile, con il campione analizzato
+      successivamente in laboratorio.
     - >-
-      Sul campo misuriamo direttamente i parametri chimico-fisici principali,
-      con dispositivi tascabili **HANNA Instruments** per temperatura,
-      conducibilità elettrica e pH. Usiamo poi un fotocolorimetro per
-      l'ammoniaca, il **tubo di Secchi** per la torbidità e le fialette reagenti
-      per nitrati e fosfati. A questi si aggiunge la **titolazione di Winkler**
-      per l'ossigeno disciolto, fondamentale per la vita acquatica e
-      l'autodepurazione del fiume: è grazie alla sua introduzione che oggi
-      possiamo calcolare l'indice ufficiale LIMeco e confrontare i nostri dati
-      con quelli istituzionali di ARPA Lazio.
+      Sul campo misuriamo i parametri principali utilizzando strumenti **Hanna
+      Instruments**: un conduttimetro tascabile per conducibilità elettrica e
+      temperatura, un pHmetro, un kit specifico per lo ione ammonio e un kit a
+      **titolazione di Winkler** per l'ossigeno disciolto. Con i materiali di
+      **Fresh Water Watch** misuriamo poi la torbidità con il tubo di Secchi e
+      le concentrazioni di nitrati e fosfati tramite fialette reagenti. Per
+      monitorare la contaminazione fecale dell'Aniene effettuiamo infine la
+      conta delle colonie di **Escherichia coli e Coliformi** su piastre
+      cromogene, incubate per 24 ore a 36 °C.
     - >-
-      Per monitorare la contaminazione fecale e la non balneabilità dell'Aniene
-      effettuiamo inoltre la conta delle colonie di **Escherichia coli** tramite
-      piastre cromogene Compact Dry EC, incubate per 24 ore a 36 °C. Tutti i
-      rilievi vengono annotati su schede cartacee e caricati sull'app Survey123,
-      alimentando un **database aperto e condiviso**.
+      Tutti i rilievi vengono registrati in un **database condiviso** e
+      caricati sull'app Survey123 di Fresh Water Watch, alimentando una
+      mappatura aperta e accessibile a tutti.
   approfondisci: Vedi le schede dei parametri
   fresh_water_watch:
     titolo: I dati entrano in una banca dati mondiale
