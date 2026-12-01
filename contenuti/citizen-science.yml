@@ -225,7 +225,7 @@ metodologia:
   strumenti:
     - nome: Torbidità, nitrati e fosfati
       testo: >-
-        Usiamo il **kit di Fresh Water Watch Europe**, un altro progetto
+        Usiamo il **kit di FreshWater Watch Europe**, un altro progetto
         internazionale di citizen science. La torbidità si valuta con un
         semplice **tubo di Secchi**. Per i nutrienti si versa una quantità
         d'acqua in fialette già preparate con il reagente e, dopo qualche
@@ -262,7 +262,7 @@ metodologia:
     testo: >-
       Ogni misura viene annotata su una **scheda cartacea** e inserita in
       digitale nell'app **Survey123**. Da lì i dati entrano nell'archivio
-      internazionale di Fresh Water Watch, insieme a quelli di tutte le
+      internazionale di FreshWater Watch, insieme a quelli di tutte le
       annualità precedenti.
   ossigeno:
     titolo: Perché abbiamo aggiunto l'ossigeno disciolto
@@ -280,7 +280,7 @@ fresh_water_watch:
   titolo: I dati dell'Aniene entrano in una banca dati mondiale
   paragrafi:
     - >-
-      **Fresh Water Watch** è il programma internazionale di citizen science
+      **FreshWater Watch** è il programma internazionale di citizen science
       sulla qualità delle acque dolci promosso da **Earthwatch**. Ci fornisce i
       kit per torbidità, nitrati e fosfati e, soprattutto, un protocollo comune:
       misure prese allo stesso modo in tutto il mondo si possono confrontare
@@ -291,33 +291,33 @@ fresh_water_watch:
       cittadine e cittadini, dall'Europa all'Asia, e contribuisce a una
       fotografia globale dello stato delle acque dolci.
   link: https://freshwaterwatch.org
-  link_testo: Vai a Fresh Water Watch
+  link_testo: Vai a FreshWater Watch
   qr:
     - immagine: qr-survey123.svg
       etichetta: App Survey123
       descrizione: L'archivio dei rilievi, da compilare sul campo.
     - immagine: qr-gruppo-asud.svg
       etichetta: Il gruppo Aniene
-      descrizione: La pagina del gruppo A Sud su Fresh Water Watch.
+      descrizione: La pagina del gruppo A Sud su FreshWater Watch.
   # I passaggi per entrare nel gruppo e caricare i propri rilievi.
   # I passaggi vanno letti nell'ordine in cui si fanno davvero: prima
-  # l'account sul sito di Fresh Water Watch, poi il gruppo dell'Aniene, e
+  # l'account sul sito di FreshWater Watch, poi il gruppo dell'Aniene, e
   # soltanto alla fine l'app sul telefono. Chi parte dall'app si blocca.
   partecipare:
     titolo: Come caricare i tuoi rilievi
     intro: >-
       I dati raccolti sul campo finiscono tutti nello stesso archivio
       internazionale. Per arrivare a caricarli servono **cinque passaggi**, in
-      quest'ordine: prima l'account su Fresh Water Watch, poi il gruppo
+      quest'ordine: prima l'account su FreshWater Watch, poi il gruppo
       dell'Aniene, poi l'app.
     passi:
-      - titolo: Apri il sito di Fresh Water Watch
+      - titolo: Apri il sito di FreshWater Watch
         testo: >-
           Vai su **freshwaterwatch.org** e cerca **Sign in**, nel menu in alto
           o nella pagina **My Groups**. Tutto passa da qui: finché non hai
           fatto l'accesso, la pagina del gruppo resta chiusa.
         link: https://www.freshwaterwatch.org/pages/my-groups
-        link_testo: Vai a Fresh Water Watch
+        link_testo: Vai a FreshWater Watch
       - titolo: Crea un account, o accedi se ce l'hai già
         testo: >-
           Se è la prima volta, **registrati e crea il tuo account**. Se sei già
@@ -342,7 +342,7 @@ fresh_water_watch:
         testo: >-
           Dopo la formazione puoi compilare la scheda direttamente in riva al
           fiume. Quando la invii, il rilievo entra nell'archivio internazionale
-          di **Fresh Water Watch** insieme a quelli di tutte le annualità
+          di **FreshWater Watch** insieme a quelli di tutte le annualità
           precedenti.
 
 macroinvertebrati:

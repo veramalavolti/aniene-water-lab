@@ -849,7 +849,7 @@ td.oltre { font-weight: 800; }
 .riquadro h3 { font-size: 1.2rem; font-weight: 800; text-transform: uppercase; color: var(--teal); margin-bottom: var(--sotto-scheda); }
 .riquadro p:last-child { margin-bottom: 0; }
 
-/* Fresh Water Watch: la rete internazionale a cui mandiamo i dati */
+/* FreshWater Watch: la rete internazionale a cui mandiamo i dati */
 .fww {
   display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 3rem; align-items: start;
   background: var(--teal); color: var(--text-inv);
@@ -1626,7 +1626,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   .limeco-soglie { padding: 1.4rem 1.4rem 1.5rem; }
 }
 
-/* ========================= Fresh Water Watch: il riquadro e i suoi passaggi
+/* ========================= FreshWater Watch: il riquadro e i suoi passaggi
 
    Che cos'è il programma e come ci si entra sono due facce della stessa cosa:
    stanno in un blocco unico, separati da una riga, invece di sembrare due

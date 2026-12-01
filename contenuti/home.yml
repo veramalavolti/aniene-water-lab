@@ -273,7 +273,7 @@ citizen_science:
       didascalia: Il secchio e il tubo di Secchi per la torbidità
       larga: true
     - file: strumenti/schede-fww.jpg
-      didascalia: Le schede colore di Fresh Water Watch
+      didascalia: Le schede colore di FreshWater Watch
     - file: strumenti/ossigeno.jpg
       didascalia: Il kit per l'ossigeno disciolto
 metodologia:
@@ -292,39 +292,39 @@ metodologia:
       Instruments**: un conduttimetro tascabile per conducibilità elettrica e
       temperatura, un pHmetro, un kit specifico per lo ione ammonio e un kit a
       **titolazione di Winkler** per l'ossigeno disciolto. Con i materiali di
-      **Fresh Water Watch** misuriamo poi la torbidità con il tubo di Secchi e
+      **FreshWater Watch** misuriamo poi la torbidità con il tubo di Secchi e
       le concentrazioni di nitrati e fosfati tramite fialette reagenti. Per
       monitorare la contaminazione fecale dell'Aniene effettuiamo infine la
       conta delle colonie di **Escherichia coli e Coliformi** su piastre
       cromogene, incubate per 24 ore a 36 °C.
     - >-
       Tutti i rilievi vengono registrati in un **database condiviso** e
-      caricati sull'app Survey123 di Fresh Water Watch, alimentando una
+      caricati sull'app Survey123 di FreshWater Watch, alimentando una
       mappatura aperta e accessibile a tutti.
   approfondisci: Vedi le schede dei parametri
   fresh_water_watch:
     titolo: I dati entrano in una banca dati mondiale
     testo: >-
-      Per fosfati, nitrati e torbidità usiamo il kit di **Fresh Water Watch
+      Per fosfati, nitrati e torbidità usiamo il kit di **FreshWater Watch
       Europe**, il progetto di citizen science promosso da Earthwatch. Misure
       prese con lo stesso protocollo in tutto il mondo si possono confrontare:
       così i dati dell'Aniene si affiancano a quelli di **migliaia di altri
       gruppi**, dall'Europa all'Asia.
     link: https://www.freshwaterwatch.org
-    link_testo: Vai a Fresh Water Watch
+    link_testo: Vai a FreshWater Watch
     # Dalla home si arriva ai cinque passaggi per caricare i rilievi, che
     # stanno per esteso nella pagina sul metodo.
     link_passi: citizen-science.html#fresh-water-watch
     link_passi_testo: Come caricare i tuoi rilievi
     # I due codici da inquadrare: l'app per registrare i rilievi e la pagina
-    # del gruppo Aniene dentro Fresh Water Watch.
+    # del gruppo Aniene dentro FreshWater Watch.
     qr:
       - immagine: qr-survey123.svg
         etichetta: App Survey123
         descrizione: L'archivio dei rilievi, da compilare sul campo.
       - immagine: qr-gruppo-asud.svg
         etichetta: Il gruppo Aniene
-        descrizione: La pagina del gruppo A Sud su Fresh Water Watch.
+        descrizione: La pagina del gruppo A Sud su FreshWater Watch.
 
 obiettivi:
   titolo: In breve, gli obiettivi del progetto
