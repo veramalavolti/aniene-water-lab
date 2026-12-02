@@ -16,9 +16,19 @@ foto_copertina_descrizione: >-
 bollettino:
   titolo: Il bollettino dell'Aniene
   intro: >-
-    Ogni volta che una campagna si chiude e i dati vengono validati, li
-    raccontiamo: che cosa abbiamo trovato, dove, e che cosa chiediamo alle
-    istituzioni. Qui trovi gli articoli pubblicati finora.
+    Ogni due mesi raccontiamo che cosa emerge dal progetto Aniene Water Lab.
+    Il bollettino nasce come strumento di **storytelling e giornalismo
+    ambientale**, per trasformare i dati in testi divulgativi accessibili a un
+    pubblico ampio, capaci di restituire il legame tra il fiume e le comunità
+    che lo vivono. La narrazione è organizzata in sezioni fisse: *il Contratto
+    di fiume e i progetti attivi*, per raccontare le iniziative in corso;
+    *voci e storie*, per dare spazio alle persone e alle esperienze nel
+    territorio; *il fiume da vicino*, per approfondire aspetti naturalistici e
+    scientifici; e *l'agenda fluviale*, con gli appuntamenti e le scadenze da
+    non perdere. La pubblicazione, a cadenza bimensile, viene inviata via
+    newsletter agli iscritti e contribuisce a costruire una **memoria
+    condivisa del fiume**, a diffondere i risultati del monitoraggio e a
+    mantenere vivo il dialogo tra cittadini, ricercatori e istituzioni.
   in_evidenza:
     occhiello: In evidenza · A Sud
     titolo: In gommone per capire come sta l'Aniene
@@ -57,11 +67,10 @@ bollettino:
   newsletter:
     titolo: Iscriviti alla newsletter
     testo: >-
-      Il bollettino dell'Aniene viaggia dentro la newsletter di A Sud: nuove
-      campagne, dati appena validati, restituzioni pubbliche e appuntamenti sul
-      fiume. Un'email ogni tanto, niente di più.
+      Ci stiamo lavorando! Torna a breve a trovarci e potrai iscriverti alla
+      newsletter dedicata agli aggiornamenti sul fiume Aniene, a presto!
     link: https://dona.asud.net/?act=sndg&rec=OTdbLl03NDljODljMGRjZjQzZDZkYzFhNTJmNTdkMzhjZGUxNlsuXTg5
-    link_testo: Iscriviti alla newsletter di A Sud
+    link_testo: Iscriviti alla newsletter dell'Aniene Water Lab
 
 # ------------------------------------------------------------- segnalazioni
 
@@ -77,8 +86,7 @@ segnalazioni:
   email: segreteria@asud.net
   nota: >-
     Il modulo apre il tuo programma di posta con il messaggio già pronto: il
-    sito non invia nulla da solo e non conserva i tuoi dati. Se preferisci,
-    puoi scrivere direttamente all'indirizzo qui sopra.
+    sito non invia nulla da solo e non conserva i tuoi dati.
   campi:
     nome: Il tuo nome
     email: La tua email

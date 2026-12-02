@@ -140,7 +140,7 @@ a:hover { color: var(--verde-testo); }
   width: 100%; max-width: none;
 }
 .marchio { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: inherit; }
-.marchio-segno { width: 44px; height: 44px; color: var(--lime); flex: none; }
+.marchio-segno { width: 44px; height: 44px; flex: none; }
 .marchio-testo { display: flex; flex-direction: column; gap: .15rem; }
 .marchio-nome {
   font-family: var(--font-display); font-size: 1.65rem; font-weight: 900;
@@ -282,6 +282,9 @@ main { padding-bottom: 4rem; }
 
 .occhiello-testo { font-size: 1.12rem; color: var(--text-dim); max-width: var(--larghezza-testo); margin-bottom: 2rem; }
 .sezione-scura .occhiello-testo { color: var(--text-inv-dim); }
+/* un'apertura lunga, che prende tutta la larghezza invece della sola
+   colonna di lettura: la usa il bollettino, che si spiega per esteso */
+.occhiello-largo { max-width: none; }
 
 /* ------------------------------------------------------ riquadri e campagne */
 

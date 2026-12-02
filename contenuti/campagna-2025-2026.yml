@@ -110,6 +110,23 @@ fissi:
     rimando: Che cosa misura ogni parametro, soglia per soglia
     rimando_link: citizen-science.html#parametri
     voci:
+      - parametro: temperatura
+        stato: Nella norma
+        cosa_trovato: >-
+          Le temperature seguono le stagioni, da 8,5 °C in inverno a Subiaco a
+          21,7 °C in estate nelle stazioni urbane, senza salti che facciano
+          pensare a inquinamento termico.
+        cause: ""
+      - parametro: ph
+        stato: Nella norma
+        cosa_trovato: >-
+          Il pH resta quasi sempre tra 7,0 e 9,0, dentro l'intervallo
+          compatibile con la vita del fiume. Fanno eccezione due picchi isolati,
+          a Ponte Lucano (10,4) e alla Tenuta del Cavaliere (9,9), da verificare
+          con nuovi rilievi.
+        cause: >-
+          I valori più alti coincidono con i tratti a maggiore attività algale e
+          con gli apporti delle acque di cava.
       - parametro: ossigeno
         stato: Critico a valle
         cosa_trovato: >-
@@ -123,19 +140,18 @@ fissi:
           durante la decomposizione e l'ossidazione. I minimi coincidono con le
           stazioni in cui anche ammonio ed Escherichia coli raggiungono i valori
           più alti.
-      - parametro: ammonio
+      - parametro: conducibilita
         stato: Critico a valle
         cosa_trovato: >-
-          Fino a Ponte Lucano l'ammonio resta nelle classi migliori, con mediane
-          tra 0,03 e 0,06 mg/L. Nel tratto urbano la situazione cambia: la
-          mediana è 0,43 mg/L a Ponte Mammolo e 0,45 a Ponte Salario, cioè sopra
-          la soglia della classe peggiore del LIMeco, con massimi di 2,1 e 1,9
-          mg/L.
+          È il parametro che mostra il salto più netto. A Subiaco i valori
+          stanno tra 351 e 418 µS/cm, a Vicovaro e Tivoli intorno a 600. A Ponte
+          Lucano la mediana sale a 1.277 µS/cm, con punte di 2.000, il limite
+          dello strumento, e da lì in poi tutte le stazioni restano sopra i
+          1.300 µS/cm di mediana.
         cause: >-
-          Scarichi fognari o reflui trattati in modo inadeguato, attività
-          agricole e zootecniche, scarichi industriali. Valori così alti di
-          ammonio, che in presenza di ossigeno si trasforma rapidamente in
-          nitrato, indicano un apporto continuo e non trattato.
+          Nel tratto di Ponte Lucano pesano le cave di travertino e le sorgenti
+          solfuree, che alzano naturalmente il valore. Più a valle si aggiunge
+          l'apporto di sali legato a scarichi urbani, industriali e agricoli.
       - parametro: nitrati
         stato: Da tenere d'occhio a valle
         cosa_trovato: >-
@@ -157,28 +173,19 @@ fissi:
           Scarichi urbani — detergenti, saponi e prodotti per la casa ne
           contengono molti — insediamenti industriali e attività agricole del
           bacino.
-      - parametro: conducibilita
+      - parametro: ammonio
         stato: Critico a valle
         cosa_trovato: >-
-          È il parametro che mostra il salto più netto. A Subiaco i valori
-          stanno tra 351 e 418 µS/cm, a Vicovaro e Tivoli intorno a 600. A Ponte
-          Lucano la mediana sale a 1.277 µS/cm, con punte di 2.000, il limite
-          dello strumento, e da lì in poi tutte le stazioni restano sopra i
-          1.300 µS/cm di mediana.
+          Fino a Ponte Lucano l'ammonio resta nelle classi migliori, con mediane
+          tra 0,03 e 0,06 mg/L. Nel tratto urbano la situazione cambia: la
+          mediana è 0,43 mg/L a Ponte Mammolo e 0,45 a Ponte Salario, cioè sopra
+          la soglia della classe peggiore del LIMeco, con massimi di 2,1 e 1,9
+          mg/L.
         cause: >-
-          Nel tratto di Ponte Lucano pesano le cave di travertino e le sorgenti
-          solfuree, che alzano naturalmente il valore. Più a valle si aggiunge
-          l'apporto di sali legato a scarichi urbani, industriali e agricoli.
-      - parametro: ph
-        stato: Nella norma
-        cosa_trovato: >-
-          Il pH resta quasi sempre tra 7,0 e 9,0, dentro l'intervallo
-          compatibile con la vita del fiume. Fanno eccezione due picchi isolati,
-          a Ponte Lucano (10,4) e alla Tenuta del Cavaliere (9,9), da verificare
-          con nuovi rilievi.
-        cause: >-
-          I valori più alti coincidono con i tratti a maggiore attività algale e
-          con gli apporti delle acque di cava.
+          Scarichi fognari o reflui trattati in modo inadeguato, attività
+          agricole e zootecniche, scarichi industriali. Valori così alti di
+          ammonio, che in presenza di ossigeno si trasforma rapidamente in
+          nitrato, indicano un apporto continuo e non trattato.
       - parametro: ecoli
         stato: Critico a valle
         cosa_trovato: >-
@@ -200,13 +207,6 @@ fissi:
         cause: >-
           Contaminazione di origine fecale: scarichi fognari, reflui non
           depurati, fossi urbani.
-      - parametro: temperatura
-        stato: Nella norma
-        cosa_trovato: >-
-          Le temperature seguono le stagioni, da 8,5 °C in inverno a Subiaco a
-          21,7 °C in estate nelle stazioni urbane, senza salti che facciano
-          pensare a inquinamento termico.
-        cause: ""
       - parametro: torbidita
         stato: Nella norma
         cosa_trovato: >-
@@ -307,6 +307,16 @@ gommone:
     rimando: Che cosa misura ogni parametro, soglia per soglia
     rimando_link: citizen-science.html#parametri
     voci:
+      - parametro: ph
+        stato: Da tenere d'occhio a valle
+        cosa_trovato: >-
+          Nel tratto alto i valori stanno tra 7,6 e 8,9. Nel tratto medio, a
+          novembre 2025, alcuni punti superano il limite di 9. Nel tratto
+          urbano, a febbraio 2026, tutti i punti campionati hanno un pH di
+          almeno 9,8, ben oltre il limite. A giugno 2026 tornano tra 7,5 e 8,2.
+        cause: >-
+          Un'intensa attività algale legata all'eccesso di nutrienti e, nel
+          tratto urbano, apporti di scarichi con reazione basica.
       - parametro: ossigeno
         stato: Critico
         cosa_trovato: >-
@@ -318,16 +328,17 @@ gommone:
           medio-basso dell'Aniene, che attraversa l'area urbana di Roma. Uno
           scostamento per eccesso indicherebbe invece fioriture algali anomale
           legate a fosfati e nitrati.
-      - parametro: ammonio
-        stato: Critico
+      - parametro: conducibilita
+        stato: Da tenere d'occhio a monte
         cosa_trovato: >-
-          In molti punti l'ammonio supera la soglia più critica del LIMeco, 0,24
-          mg/L di azoto.
+          I valori vanno da 690 µS/cm fino a oltre 2.000, il limite dello
+          strumento. I più alti si registrano nei punti vicini alle sorgenti
+          solfuree e travertinose di Tivoli.
         cause: >-
-          Un ammonio elevato indica azoto ridotto, compatibile con apporti
-          organici recenti e con condizioni riducenti. Tra le fonti possibili ci
-          sono scarichi fognari o reflui trattati in modo inadeguato, attività
-          agricole e zootecniche, scarichi industriali.
+          In questo contesto la conducibilità non ha soglie ufficiali di
+          qualità, perché dipende molto dalla geologia locale: le sorgenti
+          solfuree e travertinose danno valori naturalmente alti, che non
+          indicano per forza inquinamento.
       - parametro: nitrati
         stato: Critico
         cosa_trovato: >-
@@ -348,27 +359,16 @@ gommone:
           Le fonti più comuni sono gli scarichi urbani, gli insediamenti
           industriali e le attività agricole. La causa specifica va verificata
           caso per caso.
-      - parametro: ph
-        stato: Da tenere d'occhio a valle
+      - parametro: ammonio
+        stato: Critico
         cosa_trovato: >-
-          Nel tratto alto i valori stanno tra 7,6 e 8,9. Nel tratto medio, a
-          novembre 2025, alcuni punti superano il limite di 9. Nel tratto
-          urbano, a febbraio 2026, tutti i punti campionati hanno un pH di
-          almeno 9,8, ben oltre il limite. A giugno 2026 tornano tra 7,5 e 8,2.
+          In molti punti l'ammonio supera la soglia più critica del LIMeco, 0,24
+          mg/L di azoto.
         cause: >-
-          Un'intensa attività algale legata all'eccesso di nutrienti e, nel
-          tratto urbano, apporti di scarichi con reazione basica.
-      - parametro: conducibilita
-        stato: Da tenere d'occhio a monte
-        cosa_trovato: >-
-          I valori vanno da 690 µS/cm fino a oltre 2.000, il limite dello
-          strumento. I più alti si registrano nei punti vicini alle sorgenti
-          solfuree e travertinose di Tivoli.
-        cause: >-
-          In questo contesto la conducibilità non ha soglie ufficiali di
-          qualità, perché dipende molto dalla geologia locale: le sorgenti
-          solfuree e travertinose danno valori naturalmente alti, che non
-          indicano per forza inquinamento.
+          Un ammonio elevato indica azoto ridotto, compatibile con apporti
+          organici recenti e con condizioni riducenti. Tra le fonti possibili ci
+          sono scarichi fognari o reflui trattati in modo inadeguato, attività
+          agricole e zootecniche, scarichi industriali.
       - parametro: ecoli
         stato: Critico
         cosa_trovato: >-

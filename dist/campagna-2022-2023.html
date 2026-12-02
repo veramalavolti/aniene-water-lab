@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=f54cc2f9">
+  <link rel="stylesheet" href="assets/css/sito.css?v=213abb88">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -31,11 +31,9 @@
   <div class="contenitore testata-interna">
     <a class="marchio" href="index.html">
       <svg class="marchio-segno" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round">
-          <path d="M9 22 Q15 15 21 22 T33 22 T45 22 T55 22"/>
-          <path d="M9 32 Q15 25 21 32 T33 32 T45 32 T55 32"/>
-          <path d="M9 42 Q15 35 21 42 T33 42 T45 42 T55 42"/>
-        </g>
+        <path fill="#D4EC5E" d="M4 42 C12 27 24 19 35 21 C43 23 45 30 51 27 C55 25 57 19 58 12 C60 23 56 33 49 36 C41 39 35 31 27 31 C18 31 10 36 4 42 Z"/>
+        <path fill="#B8D432" d="M7 51 C15 43 25 38 33 40 C39 42 42 44 48 41 C44 48 36 51 28 49 C21 47 13 48 7 51 Z"/>
+        <path fill="#8CA918" d="M9 58 C15 53 22 51 29 53 C23 56 16 56 9 58 Z"/>
       </svg>
       <span class="marchio-testo">
         <span class="marchio-nome">Aniene Water Lab</span>
@@ -234,15 +232,28 @@
 </p>
 <div class="schede-parametri">
   <article class="parametro">
-    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>Azoto ammoniacale</h3>
-      <p class="parametro-unita">mg/L di azoto</p>
-<span class="stato stato-critico">Critico</span>      <dl>
+      <h3>pH</h3>
+      <p class="parametro-unita">unità di pH</p>
+<span class="stato stato-ok">Nella norma</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>È il parametro più compromesso della campagna: 22 valori su 45 superano 0,24 mg/L, la soglia fra la classe 4 e la classe 5 del LIMeco. Quasi la metà dei campioni. Il picco è a giugno 2022, quando tutte le stazioni salgono insieme e Casale Caletto tocca 2,73 mg/L, più di dieci volte il valore naturale di un&#39;acqua superficiale. È proprio la stazione più a monte, quella che per nitrati e fosfati registra i valori più bassi. I prelievi di aprile e maggio non sono stati considerati, perché fatti con uno strumento meno affidabile.</dd>
+        <dd>Sempre fra 7,34 e 8,28, dentro l&#39;intervallo compatibile con la vita del fiume in ogni stazione e in ogni mese. Si vede però un andamento stagionale netto: mediane intorno a 7,5-7,7 fra aprile e settembre, intorno a 8,1 fra novembre e marzo.</dd>
         <dt>Possibili cause</dt>
-        <dd>Molto probabilmente uno scarico importante a monte di Casale Caletto. Che l&#39;ammonio non si diluisca né si ossidi nelle stazioni successive indica altri scarichi anche nel tratto a valle, o una carenza di ossigeno che impedisce la trasformazione dell&#39;ammonio in nitrati: in un fiume a scorrimento rapido sarebbe il segno di un&#39;alterazione grave.</dd>
+        <dd>I mesi più acidi coincidono con i periodi di portata ridotta, quando la respirazione e la decomposizione prevalgono sulla fotosintesi.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
+    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>Conducibilità elettrica</h3>
+      <p class="parametro-unita">µS/cm</p>
+<span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Da aprile a novembre 2022 i valori restano fra 1.450 e 1.800 µS/cm in tutte le stazioni, con il massimo di 1.970 a ottobre. Scendono solo d&#39;inverno, fino a 1.117 a marzo 2023, quando le piogge diluiscono. Sono valori sempre molto sopra i 250-800 µS/cm attesi in un bacino calcareo come quello dell&#39;Aniene, ma sotto il limite di 2.500 del D.Lgs. 31/2001, che nell&#39;Aniene non è mai stato superato.</dd>
+        <dt>Possibili cause</dt>
+        <dd>Un apporto di sali legato ad attività umane: scarichi urbani, industriali o agricoli, fertilizzanti e scarichi di depuratori.</dd>
       </dl>
     </div>
   </article>
@@ -273,6 +284,19 @@
     </div>
   </article>
   <article class="parametro">
+    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>Azoto ammoniacale</h3>
+      <p class="parametro-unita">mg/L di azoto</p>
+<span class="stato stato-critico">Critico</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>È il parametro più compromesso della campagna: 22 valori su 45 superano 0,24 mg/L, la soglia fra la classe 4 e la classe 5 del LIMeco. Quasi la metà dei campioni. Il picco è a giugno 2022, quando tutte le stazioni salgono insieme e Casale Caletto tocca 2,73 mg/L, più di dieci volte il valore naturale di un&#39;acqua superficiale. È proprio la stazione più a monte, quella che per nitrati e fosfati registra i valori più bassi. I prelievi di aprile e maggio non sono stati considerati, perché fatti con uno strumento meno affidabile.</dd>
+        <dt>Possibili cause</dt>
+        <dd>Molto probabilmente uno scarico importante a monte di Casale Caletto. Che l&#39;ammonio non si diluisca né si ossidi nelle stazioni successive indica altri scarichi anche nel tratto a valle, o una carenza di ossigeno che impedisce la trasformazione dell&#39;ammonio in nitrati: in un fiume a scorrimento rapido sarebbe il segno di un&#39;alterazione grave.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
     <img src="assets/img/foto/piastra-ecoli.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
       <h3>Escherichia coli</h3>
@@ -282,32 +306,6 @@
         <dd>Misurato solo in cinque campagne — aprile 2022 e da ottobre 2022 a marzo 2023 — per un problema di incubazione delle colonie, risolto a ottobre con un&#39;incubatrice dedicata: il vuoto fra maggio e settembre resta la lacuna principale di questa campagna. I valori non superano mai le 20.000 UFC, la soglia critica, e sono più bassi di quelli misurati nel Tevere negli stessi mesi. Le medie delle cinque stazioni stanno fra la classe 3 e la 4, con il valore più alto a Casa del Parco, 16.300 UFC.</dd>
         <dt>Possibili cause</dt>
         <dd>Inquinamento organico di origine fecale. Casa del Parco è il segnale di una sorgente a valle di Ponte Mammolo: è l&#39;unica stazione che si discosta nettamente dalle vicine.</dd>
-      </dl>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>Conducibilità elettrica</h3>
-      <p class="parametro-unita">µS/cm</p>
-<span class="stato stato-attenzione">Da tenere d&#39;occhio</span>      <dl>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>Da aprile a novembre 2022 i valori restano fra 1.450 e 1.800 µS/cm in tutte le stazioni, con il massimo di 1.970 a ottobre. Scendono solo d&#39;inverno, fino a 1.117 a marzo 2023, quando le piogge diluiscono. Sono valori sempre molto sopra i 250-800 µS/cm attesi in un bacino calcareo come quello dell&#39;Aniene, ma sotto il limite di 2.500 del D.Lgs. 31/2001, che nell&#39;Aniene non è mai stato superato.</dd>
-        <dt>Possibili cause</dt>
-        <dd>Un apporto di sali legato ad attività umane: scarichi urbani, industriali o agricoli, fertilizzanti e scarichi di depuratori.</dd>
-      </dl>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>pH</h3>
-      <p class="parametro-unita">unità di pH</p>
-<span class="stato stato-ok">Nella norma</span>      <dl>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>Sempre fra 7,34 e 8,28, dentro l&#39;intervallo compatibile con la vita del fiume in ogni stazione e in ogni mese. Si vede però un andamento stagionale netto: mediane intorno a 7,5-7,7 fra aprile e settembre, intorno a 8,1 fra novembre e marzo.</dd>
-        <dt>Possibili cause</dt>
-        <dd>I mesi più acidi coincidono con i periodi di portata ridotta, quando la respirazione e la decomposizione prevalgono sulla fotosintesi.</dd>
       </dl>
     </div>
   </article>

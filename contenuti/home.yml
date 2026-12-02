@@ -280,23 +280,32 @@ metodologia:
   titolo: La nostra metodologia
   paragrafi:
     - >-
-      Per la misurazione dei parametri fisico-chimici abbiamo scelto strumenti
-      di **citizen science**, pensati per essere semplici e affidabili. I
-      campioni d'acqua vengono prelevati direttamente dal fiume con un secchio
-      legato a una corda, così da raggiungere punti più profondi ed evitare
-      sedimenti e impurità vicino alla riva. Per le analisi microbiologiche si
-      usa invece un contenitore sterile, con il campione analizzato
-      successivamente in laboratorio.
+      I campioni d'acqua vengono prelevati direttamente dal fiume con un
+      secchio legato a una corda, così da raggiungere punti più profondi ed
+      evitare sedimenti e impurità vicino alla riva. Una volta preso il
+      campione si procede alla misurazione dei parametri fisico-chimici
+      utilizzando strumenti di **citizen science**, pensati per essere
+      semplici, utilizzabili anche all'aperto, con metodologie
+      scientificamente validate e risultati affidabili. Per le analisi
+      microbiologiche si usa invece un contenitore sterile, attraverso il
+      quale il campione viene portato in laboratorio e analizzato
+      successivamente.
     - >-
-      Sul campo misuriamo i parametri principali utilizzando strumenti **Hanna
+      Sul campo misuriamo i parametri utilizzando gli strumenti **Hanna
       Instruments**: un conduttimetro tascabile per conducibilità elettrica e
       temperatura, un pHmetro, un kit specifico per lo ione ammonio e un kit a
       **titolazione di Winkler** per l'ossigeno disciolto. Con i materiali di
-      **FreshWater Watch** misuriamo poi la torbidità con il tubo di Secchi e
-      le concentrazioni di nitrati e fosfati tramite fialette reagenti. Per
+      **FreshWater Watch** misuriamo la torbidità con il tubo di Secchi e le
+      concentrazioni di nitrati e fosfati tramite fialette reagenti. Per
       monitorare la contaminazione fecale dell'Aniene effettuiamo infine la
       conta delle colonie di **Escherichia coli e Coliformi** su piastre
       cromogene, incubate per 24 ore a 36 °C.
+    - >-
+      Gli strumenti utilizzati vengono **calibrati in continuazione**, ai fini
+      di garantire l'affidabilità dei dati. Inoltre a ogni stazione di
+      monitoraggio corrisponde un referente con esperienza pluriennale, che si
+      incarica di garantire la corretta esecuzione del monitoraggio come anche
+      della formazione di volontari e volontarie, studenti e studentesse.
     - >-
       Tutti i rilievi vengono registrati in un **database condiviso** e
       caricati sull'app Survey123 di FreshWater Watch, alimentando una

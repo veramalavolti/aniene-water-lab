@@ -163,24 +163,28 @@ schede:
   rimando: Che cosa misura ogni parametro, soglia per soglia
   rimando_link: citizen-science.html#parametri
   voci:
-    - parametro: ammonio
-      stato: Critico
+    - parametro: ph
+      stato: Nella norma
       cosa_trovato: >-
-        È il parametro più compromesso della campagna: 22 valori su 45
-        superano 0,24 mg/L, la soglia fra la classe 4 e la classe 5 del
-        LIMeco. Quasi la metà dei campioni. Il picco è a giugno 2022,
-        quando tutte le stazioni salgono insieme e Casale Caletto tocca 2,73
-        mg/L, più di dieci volte il valore naturale di un'acqua superficiale.
-        È proprio la stazione più a monte, quella che per nitrati e fosfati
-        registra i valori più bassi. I prelievi di aprile e maggio non sono
-        stati considerati, perché fatti con uno strumento meno affidabile.
+        Sempre fra 7,34 e 8,28, dentro l'intervallo compatibile con la vita
+        del fiume in ogni stazione e in ogni mese. Si vede però un andamento
+        stagionale netto: mediane intorno a 7,5-7,7 fra aprile e settembre,
+        intorno a 8,1 fra novembre e marzo.
       cause: >-
-        Molto probabilmente uno scarico importante a monte di Casale
-        Caletto. Che l'ammonio non si diluisca né si ossidi nelle stazioni
-        successive indica altri scarichi anche nel tratto a valle, o una
-        carenza di ossigeno che impedisce la trasformazione dell'ammonio in
-        nitrati: in un fiume a scorrimento rapido sarebbe il segno di
-        un'alterazione grave.
+        I mesi più acidi coincidono con i periodi di portata ridotta,
+        quando la respirazione e la decomposizione prevalgono sulla fotosintesi.
+    - parametro: conducibilita
+      stato: Da tenere d'occhio
+      cosa_trovato: >-
+        Da aprile a novembre 2022 i valori restano fra 1.450 e 1.800 µS/cm
+        in tutte le stazioni, con il massimo di 1.970 a ottobre. Scendono solo
+        d'inverno, fino a 1.117 a marzo 2023, quando le piogge diluiscono. Sono
+        valori sempre molto sopra i 250-800 µS/cm attesi in un bacino
+        calcareo come quello dell'Aniene, ma sotto il limite di 2.500 del
+        D.Lgs. 31/2001, che nell'Aniene non è mai stato superato.
+      cause: >-
+        Un apporto di sali legato ad attività umane: scarichi urbani,
+        industriali o agricoli, fertilizzanti e scarichi di depuratori.
     - parametro: nitrati
       stato: Da tenere d'occhio a valle
       cosa_trovato: >-
@@ -211,6 +215,24 @@ schede:
         contengono molti — insediamenti industriali e attività agricole del
         bacino. Il salto fra Casale Caletto e le stazioni successive dice dove
         cercare: la sorgente è a valle di Casale Caletto.
+    - parametro: ammonio
+      stato: Critico
+      cosa_trovato: >-
+        È il parametro più compromesso della campagna: 22 valori su 45
+        superano 0,24 mg/L, la soglia fra la classe 4 e la classe 5 del
+        LIMeco. Quasi la metà dei campioni. Il picco è a giugno 2022,
+        quando tutte le stazioni salgono insieme e Casale Caletto tocca 2,73
+        mg/L, più di dieci volte il valore naturale di un'acqua superficiale.
+        È proprio la stazione più a monte, quella che per nitrati e fosfati
+        registra i valori più bassi. I prelievi di aprile e maggio non sono
+        stati considerati, perché fatti con uno strumento meno affidabile.
+      cause: >-
+        Molto probabilmente uno scarico importante a monte di Casale
+        Caletto. Che l'ammonio non si diluisca né si ossidi nelle stazioni
+        successive indica altri scarichi anche nel tratto a valle, o una
+        carenza di ossigeno che impedisce la trasformazione dell'ammonio in
+        nitrati: in un fiume a scorrimento rapido sarebbe il segno di
+        un'alterazione grave.
     - parametro: ecoli
       stato: Da tenere d'occhio
       cosa_trovato: >-
@@ -226,28 +248,6 @@ schede:
         Inquinamento organico di origine fecale. Casa del Parco è il
         segnale di una sorgente a valle di Ponte Mammolo: è l'unica stazione
         che si discosta nettamente dalle vicine.
-    - parametro: conducibilita
-      stato: Da tenere d'occhio
-      cosa_trovato: >-
-        Da aprile a novembre 2022 i valori restano fra 1.450 e 1.800 µS/cm
-        in tutte le stazioni, con il massimo di 1.970 a ottobre. Scendono solo
-        d'inverno, fino a 1.117 a marzo 2023, quando le piogge diluiscono. Sono
-        valori sempre molto sopra i 250-800 µS/cm attesi in un bacino
-        calcareo come quello dell'Aniene, ma sotto il limite di 2.500 del
-        D.Lgs. 31/2001, che nell'Aniene non è mai stato superato.
-      cause: >-
-        Un apporto di sali legato ad attività umane: scarichi urbani,
-        industriali o agricoli, fertilizzanti e scarichi di depuratori.
-    - parametro: ph
-      stato: Nella norma
-      cosa_trovato: >-
-        Sempre fra 7,34 e 8,28, dentro l'intervallo compatibile con la vita
-        del fiume in ogni stazione e in ogni mese. Si vede però un andamento
-        stagionale netto: mediane intorno a 7,5-7,7 fra aprile e settembre,
-        intorno a 8,1 fra novembre e marzo.
-      cause: >-
-        I mesi più acidi coincidono con i periodi di portata ridotta,
-        quando la respirazione e la decomposizione prevalgono sulla fotosintesi.
 
 report:
   titolo: I report di questa campagna

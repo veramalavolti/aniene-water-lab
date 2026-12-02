@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=f54cc2f9">
+  <link rel="stylesheet" href="assets/css/sito.css?v=213abb88">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -31,11 +31,9 @@
   <div class="contenitore testata-interna">
     <a class="marchio" href="index.html">
       <svg class="marchio-segno" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round">
-          <path d="M9 22 Q15 15 21 22 T33 22 T45 22 T55 22"/>
-          <path d="M9 32 Q15 25 21 32 T33 32 T45 32 T55 32"/>
-          <path d="M9 42 Q15 35 21 42 T33 42 T45 42 T55 42"/>
-        </g>
+        <path fill="#D4EC5E" d="M4 42 C12 27 24 19 35 21 C43 23 45 30 51 27 C55 25 57 19 58 12 C60 23 56 33 49 36 C41 39 35 31 27 31 C18 31 10 36 4 42 Z"/>
+        <path fill="#B8D432" d="M7 51 C15 43 25 38 33 40 C39 42 42 44 48 41 C44 48 36 51 28 49 C21 47 13 48 7 51 Z"/>
+        <path fill="#8CA918" d="M9 58 C15 53 22 51 29 53 C23 56 16 56 9 58 Z"/>
       </svg>
       <span class="marchio-testo">
         <span class="marchio-nome">Aniene Water Lab</span>
@@ -231,6 +229,30 @@
 </p>
 <div class="schede-parametri">
   <article class="parametro">
+    <img src="assets/img/strumenti/subiaco.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>Temperatura</h3>
+      <p class="parametro-unita">°C</p>
+<span class="stato stato-ok">Nella norma</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Le temperature seguono le stagioni, da 8,5 °C in inverno a Subiaco a 21,7 °C in estate nelle stazioni urbane, senza salti che facciano pensare a inquinamento termico.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
+    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>pH</h3>
+      <p class="parametro-unita">unità di pH</p>
+<span class="stato stato-ok">Nella norma</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Il pH resta quasi sempre tra 7,0 e 9,0, dentro l&#39;intervallo compatibile con la vita del fiume. Fanno eccezione due picchi isolati, a Ponte Lucano (10,4) e alla Tenuta del Cavaliere (9,9), da verificare con nuovi rilievi.</dd>
+        <dt>Possibili cause</dt>
+        <dd>I valori più alti coincidono con i tratti a maggiore attività algale e con gli apporti delle acque di cava.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
     <img src="assets/img/strumenti/ossigeno.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
       <h3>Ossigeno disciolto</h3>
@@ -244,15 +266,15 @@
     </div>
   </article>
   <article class="parametro">
-    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>Azoto ammoniacale</h3>
-      <p class="parametro-unita">mg/L di azoto</p>
+      <h3>Conducibilità elettrica</h3>
+      <p class="parametro-unita">µS/cm</p>
 <span class="stato stato-critico">Critico a valle</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>Fino a Ponte Lucano l&#39;ammonio resta nelle classi migliori, con mediane tra 0,03 e 0,06 mg/L. Nel tratto urbano la situazione cambia: la mediana è 0,43 mg/L a Ponte Mammolo e 0,45 a Ponte Salario, cioè sopra la soglia della classe peggiore del LIMeco, con massimi di 2,1 e 1,9 mg/L.</dd>
+        <dd>È il parametro che mostra il salto più netto. A Subiaco i valori stanno tra 351 e 418 µS/cm, a Vicovaro e Tivoli intorno a 600. A Ponte Lucano la mediana sale a 1.277 µS/cm, con punte di 2.000, il limite dello strumento, e da lì in poi tutte le stazioni restano sopra i 1.300 µS/cm di mediana.</dd>
         <dt>Possibili cause</dt>
-        <dd>Scarichi fognari o reflui trattati in modo inadeguato, attività agricole e zootecniche, scarichi industriali. Valori così alti di ammonio, che in presenza di ossigeno si trasforma rapidamente in nitrato, indicano un apporto continuo e non trattato.</dd>
+        <dd>Nel tratto di Ponte Lucano pesano le cave di travertino e le sorgenti solfuree, che alzano naturalmente il valore. Più a valle si aggiunge l&#39;apporto di sali legato a scarichi urbani, industriali e agricoli.</dd>
       </dl>
     </div>
   </article>
@@ -283,28 +305,15 @@
     </div>
   </article>
   <article class="parametro">
-    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>Conducibilità elettrica</h3>
-      <p class="parametro-unita">µS/cm</p>
+      <h3>Azoto ammoniacale</h3>
+      <p class="parametro-unita">mg/L di azoto</p>
 <span class="stato stato-critico">Critico a valle</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>È il parametro che mostra il salto più netto. A Subiaco i valori stanno tra 351 e 418 µS/cm, a Vicovaro e Tivoli intorno a 600. A Ponte Lucano la mediana sale a 1.277 µS/cm, con punte di 2.000, il limite dello strumento, e da lì in poi tutte le stazioni restano sopra i 1.300 µS/cm di mediana.</dd>
+        <dd>Fino a Ponte Lucano l&#39;ammonio resta nelle classi migliori, con mediane tra 0,03 e 0,06 mg/L. Nel tratto urbano la situazione cambia: la mediana è 0,43 mg/L a Ponte Mammolo e 0,45 a Ponte Salario, cioè sopra la soglia della classe peggiore del LIMeco, con massimi di 2,1 e 1,9 mg/L.</dd>
         <dt>Possibili cause</dt>
-        <dd>Nel tratto di Ponte Lucano pesano le cave di travertino e le sorgenti solfuree, che alzano naturalmente il valore. Più a valle si aggiunge l&#39;apporto di sali legato a scarichi urbani, industriali e agricoli.</dd>
-      </dl>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>pH</h3>
-      <p class="parametro-unita">unità di pH</p>
-<span class="stato stato-ok">Nella norma</span>      <dl>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>Il pH resta quasi sempre tra 7,0 e 9,0, dentro l&#39;intervallo compatibile con la vita del fiume. Fanno eccezione due picchi isolati, a Ponte Lucano (10,4) e alla Tenuta del Cavaliere (9,9), da verificare con nuovi rilievi.</dd>
-        <dt>Possibili cause</dt>
-        <dd>I valori più alti coincidono con i tratti a maggiore attività algale e con gli apporti delle acque di cava.</dd>
+        <dd>Scarichi fognari o reflui trattati in modo inadeguato, attività agricole e zootecniche, scarichi industriali. Valori così alti di ammonio, che in presenza di ossigeno si trasforma rapidamente in nitrato, indicano un apporto continuo e non trattato.</dd>
       </dl>
     </div>
   </article>
@@ -331,17 +340,6 @@
         <dd>I coliformi fecali seguono lo stesso andamento di E. coli, con mediane che passano da poche migliaia di UFC nell&#39;alto corso a 152.500 a Ponte delle Valli e 163.500 a Ponte Salario, e massimi di 700.000 e 800.000 UFC/100 mL.</dd>
         <dt>Possibili cause</dt>
         <dd>Contaminazione di origine fecale: scarichi fognari, reflui non depurati, fossi urbani.</dd>
-      </dl>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/subiaco.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>Temperatura</h3>
-      <p class="parametro-unita">°C</p>
-<span class="stato stato-ok">Nella norma</span>      <dl>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>Le temperature seguono le stagioni, da 8,5 °C in inverno a Subiaco a 21,7 °C in estate nelle stazioni urbane, senza salti che facciano pensare a inquinamento termico.</dd>
       </dl>
     </div>
   </article>
@@ -446,6 +444,19 @@
 </p>
 <div class="schede-parametri">
   <article class="parametro">
+    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <div class="parametro-corpo">
+      <h3>pH</h3>
+      <p class="parametro-unita">unità di pH</p>
+<span class="stato stato-attenzione">Da tenere d&#39;occhio a valle</span>      <dl>
+        <dt>Cosa abbiamo trovato</dt>
+        <dd>Nel tratto alto i valori stanno tra 7,6 e 8,9. Nel tratto medio, a novembre 2025, alcuni punti superano il limite di 9. Nel tratto urbano, a febbraio 2026, tutti i punti campionati hanno un pH di almeno 9,8, ben oltre il limite. A giugno 2026 tornano tra 7,5 e 8,2.</dd>
+        <dt>Possibili cause</dt>
+        <dd>Un&#39;intensa attività algale legata all&#39;eccesso di nutrienti e, nel tratto urbano, apporti di scarichi con reazione basica.</dd>
+      </dl>
+    </div>
+  </article>
+  <article class="parametro">
     <img src="assets/img/strumenti/ossigeno.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
       <h3>Ossigeno disciolto</h3>
@@ -459,15 +470,15 @@
     </div>
   </article>
   <article class="parametro">
-    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>Azoto ammoniacale</h3>
-      <p class="parametro-unita">mg/L di azoto</p>
-<span class="stato stato-critico">Critico</span>      <dl>
+      <h3>Conducibilità elettrica</h3>
+      <p class="parametro-unita">µS/cm</p>
+<span class="stato stato-attenzione">Da tenere d&#39;occhio a monte</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>In molti punti l&#39;ammonio supera la soglia più critica del LIMeco, 0,24 mg/L di azoto.</dd>
+        <dd>I valori vanno da 690 µS/cm fino a oltre 2.000, il limite dello strumento. I più alti si registrano nei punti vicini alle sorgenti solfuree e travertinose di Tivoli.</dd>
         <dt>Possibili cause</dt>
-        <dd>Un ammonio elevato indica azoto ridotto, compatibile con apporti organici recenti e con condizioni riducenti. Tra le fonti possibili ci sono scarichi fognari o reflui trattati in modo inadeguato, attività agricole e zootecniche, scarichi industriali.</dd>
+        <dd>In questo contesto la conducibilità non ha soglie ufficiali di qualità, perché dipende molto dalla geologia locale: le sorgenti solfuree e travertinose danno valori naturalmente alti, che non indicano per forza inquinamento.</dd>
       </dl>
     </div>
   </article>
@@ -498,28 +509,15 @@
     </div>
   </article>
   <article class="parametro">
-    <img src="assets/img/strumenti/conduttimetro.jpg" alt="" loading="lazy" width="1200" height="800">
+    <img src="assets/img/foto/fotocolorimetro.jpg" alt="" loading="lazy" width="1200" height="800">
     <div class="parametro-corpo">
-      <h3>pH</h3>
-      <p class="parametro-unita">unità di pH</p>
-<span class="stato stato-attenzione">Da tenere d&#39;occhio a valle</span>      <dl>
+      <h3>Azoto ammoniacale</h3>
+      <p class="parametro-unita">mg/L di azoto</p>
+<span class="stato stato-critico">Critico</span>      <dl>
         <dt>Cosa abbiamo trovato</dt>
-        <dd>Nel tratto alto i valori stanno tra 7,6 e 8,9. Nel tratto medio, a novembre 2025, alcuni punti superano il limite di 9. Nel tratto urbano, a febbraio 2026, tutti i punti campionati hanno un pH di almeno 9,8, ben oltre il limite. A giugno 2026 tornano tra 7,5 e 8,2.</dd>
+        <dd>In molti punti l&#39;ammonio supera la soglia più critica del LIMeco, 0,24 mg/L di azoto.</dd>
         <dt>Possibili cause</dt>
-        <dd>Un&#39;intensa attività algale legata all&#39;eccesso di nutrienti e, nel tratto urbano, apporti di scarichi con reazione basica.</dd>
-      </dl>
-    </div>
-  </article>
-  <article class="parametro">
-    <img src="assets/img/strumenti/app.jpg" alt="" loading="lazy" width="1200" height="800">
-    <div class="parametro-corpo">
-      <h3>Conducibilità elettrica</h3>
-      <p class="parametro-unita">µS/cm</p>
-<span class="stato stato-attenzione">Da tenere d&#39;occhio a monte</span>      <dl>
-        <dt>Cosa abbiamo trovato</dt>
-        <dd>I valori vanno da 690 µS/cm fino a oltre 2.000, il limite dello strumento. I più alti si registrano nei punti vicini alle sorgenti solfuree e travertinose di Tivoli.</dd>
-        <dt>Possibili cause</dt>
-        <dd>In questo contesto la conducibilità non ha soglie ufficiali di qualità, perché dipende molto dalla geologia locale: le sorgenti solfuree e travertinose danno valori naturalmente alti, che non indicano per forza inquinamento.</dd>
+        <dd>Un ammonio elevato indica azoto ridotto, compatibile con apporti organici recenti e con condizioni riducenti. Tra le fonti possibili ci sono scarichi fognari o reflui trattati in modo inadeguato, attività agricole e zootecniche, scarichi industriali.</dd>
       </dl>
     </div>
   </article>

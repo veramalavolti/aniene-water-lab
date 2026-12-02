@@ -9,7 +9,11 @@
 
 <section class="sezione" id="bollettino">
   <div class="contenitore">
-    {{ parti.testa(c.bollettino.titolo, c.bollettino.intro) }}
+    {{ parti.testa(c.bollettino.titolo) }}
+    {# Questa apertura è più lunga delle altre — spiega com'è fatto il
+       bollettino, sezione per sezione — e sta su tutta la larghezza della
+       pagina invece che nella colonna di lettura. #}
+    <p class="occhiello-testo occhiello-largo">{{ c.bollettino.intro|t }}</p>
 
     <article class="articolo-evidenza">
       <div class="testo">
@@ -65,7 +69,6 @@
         </label>
         <div class="bottoni">
           <button class="bottone" type="submit">{{ c.segnalazioni.campi.invia }}</button>
-          <a class="bottone bottone-chiaro" href="mailto:{{ c.segnalazioni.email }}">{{ c.segnalazioni.email }}</a>
         </div>
         <p style="font-size:.88rem;color:var(--text-dim);margin:0">{{ c.segnalazioni.nota|t }}</p>
       </form>

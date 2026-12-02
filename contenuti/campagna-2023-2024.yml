@@ -251,6 +251,18 @@ schede:
   rimando: Che cosa misura ogni parametro, soglia per soglia
   rimando_link: citizen-science.html#parametri
   voci:
+    - parametro: temperatura
+      stato: Nella norma
+      cosa_trovato: >-
+        Segue le stagioni, da 9,2 °C a Tivoli in gennaio a 23 °C a Ponte
+        Salario in luglio, e cresce gradualmente da monte a valle, come ci si
+        aspetta. Nessun salto che faccia pensare a inquinamento termico.
+    - parametro: ph
+      stato: Nella norma
+      cosa_trovato: >-
+        Resta fra 7,2 e 8,7 in ogni stazione e in ogni mese, dentro
+        l'intervallo compatibile con la vita del fiume. Le mediane si muovono
+        poco, fra 7,7 e 8,4, senza differenze fra alto corso e tratto urbano.
     - parametro: ossigeno
       stato: Critico a valle
       cosa_trovato: >-
@@ -264,18 +276,18 @@ schede:
         Un alto carico di sostanza organica, che consuma ossigeno mentre si
         decompone. I minimi coincidono con le stazioni dove anche ammonio ed
         Escherichia coli sono più alti.
-    - parametro: ammonio
+    - parametro: conducibilita
       stato: Critico a valle
       cosa_trovato: >-
-        A Subiaco e Vicovaro è quasi sempre sotto la soglia di rilevamento.
-        Da Ponte Mammolo in giù la mediana sale a 0,20 mg/L e a Ponte Salario
-        a 0,29, cioè oltre lo 0,24 che segna la classe peggiore del LIMeco.
-        I picchi isolati arrivano a 2,1 mg/L a Tivoli e 1,7 a Ponte
-        Mammolo: episodi, non condizioni continue.
+        Il salto più netto di tutta la campagna, e non è graduale: 403 µS/cm
+        a Subiaco, 615 a Vicovaro, 580 a Tivoli, poi 1.244 a Ponte Lucano
+        e da lì in giù tutte le stazioni restano fra 1.400 e 1.570 di mediana,
+        con un massimo di 1.939. Nel bacino calcareo dell'Aniene i valori
+        attesi stanno fra 250 e 800.
       cause: >-
-        Scarichi fognari o reflui trattati in modo inadeguato, attività
-        agricole e zootecniche. I picchi isolati fanno pensare a immissioni
-        occasionali più che a un apporto costante.
+        Il salto avviene a Ponte Lucano, dove si trovano le cave di travertino
+        e le sorgenti solfuree di Tivoli. Più a valle si somma l'apporto di
+        sali delle attività umane.
     - parametro: nitrati
       stato: Da tenere d'occhio a valle
       cosa_trovato: >-
@@ -298,6 +310,18 @@ schede:
       cause: >-
         Scarichi urbani — detergenti e saponi ne contengono molti —
         insediamenti industriali e attività agricole del bacino.
+    - parametro: ammonio
+      stato: Critico a valle
+      cosa_trovato: >-
+        A Subiaco e Vicovaro è quasi sempre sotto la soglia di rilevamento.
+        Da Ponte Mammolo in giù la mediana sale a 0,20 mg/L e a Ponte Salario
+        a 0,29, cioè oltre lo 0,24 che segna la classe peggiore del LIMeco.
+        I picchi isolati arrivano a 2,1 mg/L a Tivoli e 1,7 a Ponte
+        Mammolo: episodi, non condizioni continue.
+      cause: >-
+        Scarichi fognari o reflui trattati in modo inadeguato, attività
+        agricole e zootecniche. I picchi isolati fanno pensare a immissioni
+        occasionali più che a un apporto costante.
     - parametro: ecoli
       stato: Critico a valle
       cosa_trovato: >-
@@ -309,30 +333,6 @@ schede:
       cause: >-
         Inquinamento organico di origine fecale: scarichi fognari, impianti di
         sollevamento e fossi urbani che raccolgono reflui.
-    - parametro: conducibilita
-      stato: Critico a valle
-      cosa_trovato: >-
-        Il salto più netto di tutta la campagna, e non è graduale: 403 µS/cm
-        a Subiaco, 615 a Vicovaro, 580 a Tivoli, poi 1.244 a Ponte Lucano
-        e da lì in giù tutte le stazioni restano fra 1.400 e 1.570 di mediana,
-        con un massimo di 1.939. Nel bacino calcareo dell'Aniene i valori
-        attesi stanno fra 250 e 800.
-      cause: >-
-        Il salto avviene a Ponte Lucano, dove si trovano le cave di travertino
-        e le sorgenti solfuree di Tivoli. Più a valle si somma l'apporto di
-        sali delle attività umane.
-    - parametro: ph
-      stato: Nella norma
-      cosa_trovato: >-
-        Resta fra 7,2 e 8,7 in ogni stazione e in ogni mese, dentro
-        l'intervallo compatibile con la vita del fiume. Le mediane si muovono
-        poco, fra 7,7 e 8,4, senza differenze fra alto corso e tratto urbano.
-    - parametro: temperatura
-      stato: Nella norma
-      cosa_trovato: >-
-        Segue le stagioni, da 9,2 °C a Tivoli in gennaio a 23 °C a Ponte
-        Salario in luglio, e cresce gradualmente da monte a valle, come ci si
-        aspetta. Nessun salto che faccia pensare a inquinamento termico.
     - parametro: torbidita
       stato: Nella norma
       cosa_trovato: >-

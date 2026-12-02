@@ -227,15 +227,15 @@ parametri:
   titolo: I parametri chimico-fisici del fiume Aniene
   # L'ordine in cui compaiono le schede. I nomi corrispondono a contenuti/parametri.yml
   ordine:
+    - temperatura
+    - ph
     - ossigeno
-    - ammonio
+    - conducibilita
     - nitrati
     - fosfati
-    - ph
-    - conducibilita
-    - temperatura
-    - torbidita
+    - ammonio
     - ecoli
+    - torbidita
 
 # ATTENZIONE: questa sezione non è in pagina. È stata tolta dalla pagina il 25
 # novembre 2026, per la decisione della riunione del 6; il testo resta qui
