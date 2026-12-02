@@ -324,9 +324,12 @@
       <dl>
         <dt>Cosa misura</dt>
         <dd>{{ p.cosa_misura|t }}</dd>
-        {% if p.soglie %}
+        {# Le cause del parametro, quando ci sono: prima erano quelle della
+           soglia peggiore, cioè un testo scritto per il grafico. #}
+        {% set cause = p.get('cause') or (p.soglie[-1].cause if p.soglie else none) %}
+        {% if cause %}
         <dt>Possibili cause di superamento</dt>
-        <dd>{{ p.soglie[-1].cause|t }}</dd>
+        <dd>{{ cause|t }}</dd>
         {% endif %}
       </dl>
       {% if p.soglie %}
@@ -494,9 +497,13 @@
     <div class="realta-griglia">
       {% for v in blocco.voci %}
       <a class="realta" href="{{ v.sito }}" rel="noopener">
+        {# Il logo, quando ce l'abbiamo: senza, resta il nome con il suo ruolo,
+           che è l'informazione che conta. #}
+        {% if v.get('logo') %}
         {% set d = dimensioni(v.logo) %}
         <span class="realta-logo"><img src="assets/img/{{ v.logo }}" alt="{{ v.nome }}"
               loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}></span>
+        {% endif %}
         <strong>{{ v.nome }}</strong>
         <span class="realta-ruolo">{{ v.testo }}</span>
       </a>

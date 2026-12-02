@@ -313,3 +313,11 @@ rete:
       logo: partner/periferiacapitale.png
       sito: https://www.periferiacapitale.org
       testo: Il programma della Fondazione Charlemagne che ha sostenuto RomaUp.
+    - nome: Otto per mille Chiesa Valdese
+      logo: partner/ottopermille-valdese.png
+      sito: https://www.ottopermillevaldese.org
+      testo: Sostegno economico alla campagna.
+    - nome: onData APS
+      logo: partner/ondata.png
+      sito: https://www.ondata.it
+      testo: Apertura e pubblicazione dei dati raccolti.

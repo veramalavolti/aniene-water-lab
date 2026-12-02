@@ -240,7 +240,14 @@ rete:
       logo: partner/roma-adventure.png
       sito: https://www.romarafting.com/it/
       testo: Navigazione fluviale e uscite in gommone.
-
+    - nome: Il Cammino dell'Aniene — V.A.R.A.
+      logo: partner/cammino-aniene-vara.png
+      sito: https://www.ilcamminodellaniene.it
+      testo: Il cammino lungo il fiume e la rete di associazioni della valle.
+    - nome: Collettivo L'Aquila Reale ETS
+      logo: partner/aquila-reale.png
+      sito: https://www.collettivolaquilareale.it
+      testo: Ricerca naturalistica e tutela della fauna.
 # Le schede non spiegano che cos'è un parametro: lo dice la pagina sul metodo,
 # a cui porta il bottone in cima. Qui solo quello che i dati di questa
 # campagna dicono. I numeri vengono da dati/campagna-2023-2024.json e dalla
