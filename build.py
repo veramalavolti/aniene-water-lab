@@ -520,6 +520,11 @@ def main() -> int:
             "versione": {
                 "css": impronta(ASSETS / "css" / "sito.css"),
                 "js": impronta(ASSETS / "js" / "dashboard.js"),
+                # L'icona della scheda del browser è la cosa che si incrosta
+                # di più nella cache: senza un'impronta nell'indirizzo, chi ha
+                # già visitato il sito continua a vedere quella vecchia per
+                # settimane, anche ricaricando la pagina.
+                "icona": impronta(ASSETS / "img" / "favicon.svg"),
                 # I file dei dati li chiede il browser, non la pagina: senza
                 # un'impronta chi ha già visitato il sito continuerebbe a
                 # vedere i numeri vecchi anche dopo una correzione.
