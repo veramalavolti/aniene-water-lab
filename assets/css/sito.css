@@ -140,7 +140,8 @@ a:hover { color: var(--verde-testo); }
   width: 100%; max-width: none;
 }
 .marchio { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: inherit; }
-.marchio-segno { width: 44px; height: 44px; flex: none; }
+/* il marchio è largo più del doppio della sua altezza */
+.marchio-segno { width: 66px; height: 28px; flex: none; }
 .marchio-testo { display: flex; flex-direction: column; gap: .15rem; }
 .marchio-nome {
   font-family: var(--font-display); font-size: 1.65rem; font-weight: 900;
@@ -175,7 +176,7 @@ a:hover { color: var(--verde-testo); }
 }
 @media (max-width: 560px) {
   :root { --altezza-testata: 112px; }
-  .marchio-segno { width: 36px; height: 36px; }
+  .marchio-segno { width: 54px; height: 23px; }
   .marchio-nome { font-size: 1.4rem; }
   .marchio-claim { font-size: .74rem; }
   .menu a { font-size: .95rem; }
