@@ -205,6 +205,9 @@ scienza_partecipata:
     link_testo: L'educazione ecologista di A Sud
     link_due: https://trainprd.wpengine.com/corsi/
     link_due_testo: I corsi
+    foto:
+      file: foto/formazione-scuole-fiume.jpg
+      descrizione: Una classe in riva all'Aniene durante un'uscita didattica.
   chiusura_titolo: Un allargamento dei soggetti
   chiusura_foto:
     file: foto/gommone-squadra.jpg

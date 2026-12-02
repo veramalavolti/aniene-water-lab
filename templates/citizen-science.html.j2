@@ -77,6 +77,14 @@
         <a class="bottone" href="{{ f.link }}" rel="noopener">{{ f.link_testo }} ↗</a>
         <a class="bottone bottone-chiaro" href="{{ f.link_due }}" rel="noopener">{{ f.link_due_testo }} ↗</a>
       </p>
+      {% if f.get('foto') %}
+      {% set d = dimensioni(f.foto.file) %}
+      <figure class="riquadro-foto">
+        <img src="assets/img/{{ f.foto.file }}" alt="{{ f.foto.descrizione }}"
+             loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
+        <figcaption>{{ f.foto.descrizione }}</figcaption>
+      </figure>
+      {% endif %}
     </div>
   </div>
 </section>

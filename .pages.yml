@@ -207,6 +207,12 @@ content:
               - { name: link_testo, label: Primo bottone — testo, type: string }
               - { name: link_due, label: Secondo bottone — indirizzo, type: string }
               - { name: link_due_testo, label: Secondo bottone — testo, type: string }
+              - name: foto
+                label: Fotografia in coda al riquadro
+                type: object
+                fields:
+                  - { name: file, label: File, type: image }
+                  - { name: descrizione, label: Didascalia, type: string }
       - name: parametri
         label: "Sezione: i parametri"
         type: object
