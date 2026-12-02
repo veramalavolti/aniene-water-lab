@@ -158,6 +158,13 @@ rete:
       logo: partner/ottopermille-valdese.png
       ruolo: Sostegno economico alle attività di monitoraggio.
       sito: https://www.ottopermillevaldese.org
+    - nome: onData APS
+      logo: partner/ondata.png
+      ruolo: Apertura e pubblicazione dei dati raccolti.
+      sito: https://www.ondata.it
+    - nome: Amici dei Monti Ruffi APS
+      logo: partner/amici-monti-ruffi.png
+      ruolo: Presidio e conoscenza dei Monti Ruffi, nell'alto bacino.
 
   # L'elenco completo di chi ha collaborato dal 2021: qui stanno anche le
   # realtà che non hanno un logo fra quelli qui sopra, scuole comprese.
@@ -168,7 +175,6 @@ rete:
       hanno collaborato con Walk Up Aniene, RomaUP e Aniene WaterLab.
     voci:
       - Agenda Tevere
-      - Amici dei Monti Ruffi APS
       - ARPA Lazio
       - Associazione La Terrazza, Tivoli
       - Associazione Orti irrigui, Tivoli
