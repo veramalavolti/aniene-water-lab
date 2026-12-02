@@ -1278,11 +1278,15 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* il riquadro largo manda il testo su due colonne, per non allungare le righe */
 .riquadro-largo { margin-top: 1.8rem; }
-/* La fotografia che chiude un riquadro: una striscia larga, già ritagliata
-   stretta in alto e in basso, che non allunga il blocco. */
-.riquadro-foto { margin: 1.5rem 0 0; }
+/* La fotografia dentro un riquadro: una striscia già ritagliata stretta in
+   alto e in basso, che non allunga il blocco.
+   La larghezza è ferma a 740 pixel, e non è un capriccio: la fotografia ne
+   ha 1500 di suoi, e uno schermo Retina ne chiede il doppio di quelli che
+   mostra. A tutta larghezza di riquadro — 1123 pixel — ne servirebbero 2246
+   e la fotografia risulterebbe sgranata. A 740 i conti tornano, con un pixel
+   in più di margine. */
+.riquadro-foto { margin: 1.4rem auto 1.5rem; max-width: 740px; }
 .riquadro-foto img { display: block; width: 100%; border-radius: var(--radius-md); }
-.riquadro-foto figcaption { padding: .6rem 0 0; font-size: .86rem; color: var(--text-dim); }
 
 .riquadro-colonne { columns: 2; column-gap: 2.4rem; }
 .riquadro-colonne p { break-inside: avoid; }
