@@ -496,7 +496,9 @@
     {{ testa(blocco.titolo, blocco.intro) }}
     <div class="realta-griglia">
       {% for v in blocco.voci %}
-      <a class="realta" href="{{ v.sito }}" rel="noopener">
+      {# Senza indirizzo la realtà resta una scheda, non un collegamento. #}
+      <{{ 'a' if v.get('sito') else 'div' }} class="realta"
+         {%- if v.get('sito') %} href="{{ v.sito }}" rel="noopener"{% endif %}>
         {# Il logo, quando ce l'abbiamo: senza, resta il nome con il suo ruolo,
            che è l'informazione che conta. #}
         {% if v.get('logo') %}
@@ -506,7 +508,7 @@
         {% endif %}
         <strong>{{ v.nome }}</strong>
         <span class="realta-ruolo">{{ v.testo }}</span>
-      </a>
+      </{{ 'a' if v.get('sito') else 'div' }}>
       {% endfor %}
     </div>
   </div>
