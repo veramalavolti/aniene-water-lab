@@ -195,7 +195,6 @@ a:hover { color: var(--verde-testo); }
 .menu .menu-tendina a { padding: .6rem .85rem; border-bottom: 0; color: var(--teal); }
 .menu .menu-tendina a[aria-current="page"] { background: var(--lime-soft); }
 .menu-gruppo:hover .menu-tendina,
-.menu-gruppo:focus-within .menu-tendina,
 .menu-apri[aria-expanded="true"] + .menu-tendina { opacity: 1; visibility: visible; transform: none; }
 
 .testata-azione {
@@ -1894,7 +1893,6 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
   transition: opacity .16s ease, transform .16s ease, visibility .16s;
 }
 .testata-dati:hover .testata-tendina,
-.testata-dati:focus-within .testata-tendina,
 .testata-azione[aria-expanded="true"] + .testata-tendina {
   opacity: 1; visibility: visible; transform: none;
 }

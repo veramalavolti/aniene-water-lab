@@ -151,8 +151,18 @@
       chiudiTutte();
       bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
     });
+    /* Il mouse se ne va: si richiude, a meno che dentro non ci sia il fuoco
+       della tastiera, perché chi naviga con il tabulatore sta leggendo. */
     gruppo.addEventListener('mouseleave', function () {
-      bottone.setAttribute('aria-expanded', 'false');
+      if (!gruppo.contains(document.activeElement)) {
+        bottone.setAttribute('aria-expanded', 'false');
+      }
+    });
+    /* La tastiera esce dal gruppo: si richiude. */
+    gruppo.addEventListener('focusout', function (ev) {
+      if (!gruppo.contains(ev.relatedTarget)) {
+        bottone.setAttribute('aria-expanded', 'false');
+      }
     });
   });
 

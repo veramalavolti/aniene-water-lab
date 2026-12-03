@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=e72d7ef9">
+  <link rel="stylesheet" href="assets/css/sito.css?v=ba413c4b">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -725,8 +725,18 @@
       chiudiTutte();
       bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
     });
+    /* Il mouse se ne va: si richiude, a meno che dentro non ci sia il fuoco
+       della tastiera, perché chi naviga con il tabulatore sta leggendo. */
     gruppo.addEventListener('mouseleave', function () {
-      bottone.setAttribute('aria-expanded', 'false');
+      if (!gruppo.contains(document.activeElement)) {
+        bottone.setAttribute('aria-expanded', 'false');
+      }
+    });
+    /* La tastiera esce dal gruppo: si richiude. */
+    gruppo.addEventListener('focusout', function (ev) {
+      if (!gruppo.contains(ev.relatedTarget)) {
+        bottone.setAttribute('aria-expanded', 'false');
+      }
     });
   });
 
