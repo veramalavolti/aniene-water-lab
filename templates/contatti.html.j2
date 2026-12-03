@@ -38,8 +38,16 @@
         <h3>{{ c.bollettino.newsletter.titolo }}</h3>
         <p>{{ c.bollettino.newsletter.testo|t }}</p>
       </div>
+      {# Finché l'iscrizione non è pronta il bottone non porta da nessuna
+         parte: resta al suo posto, spento, invece di promettere una pagina
+         che non c'è. Quando arriva l'indirizzo basta rimettere «link». #}
+      {% if c.bollettino.newsletter.get('link') %}
       <a class="bottone" href="{{ c.bollettino.newsletter.link }}" rel="noopener">
         {{ c.bollettino.newsletter.link_testo }} ↗</a>
+      {% else %}
+      <button class="bottone bottone-spento" type="button" disabled>
+        {{ c.bollettino.newsletter.link_testo }}</button>
+      {% endif %}
     </div>
   </div>
 </section>

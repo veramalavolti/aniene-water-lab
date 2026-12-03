@@ -511,6 +511,13 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   padding: .45rem .95rem; font-size: .84rem; border-width: 1.5px;
 }
 .bottone-chiaro { background: var(--lime); color: var(--teal); }
+/* un bottone che non porta ancora da nessuna parte: si vede che c'è,
+   si vede che non si può premere */
+.bottone-spento {
+  background: transparent; color: var(--text-dim);
+  border-color: rgba(26, 51, 64, .3); box-shadow: none;
+  cursor: default; font: inherit; font-weight: 800;
+}
 .bottoni { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
 
 .ancore { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }

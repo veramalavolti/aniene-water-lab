@@ -69,7 +69,8 @@ bollettino:
     testo: >-
       Ci stiamo lavorando! Torna a breve a trovarci e potrai iscriverti alla
       newsletter dedicata agli aggiornamenti sul fiume Aniene, a presto!
-    link: https://dona.asud.net/?act=sndg&rec=OTdbLl03NDljODljMGRjZjQzZDZkYzFhNTJmNTdkMzhjZGUxNlsuXTg5
+    # l'indirizzo dell'iscrizione arriva nelle prossime settimane
+    link: ''
     link_testo: Iscriviti alla newsletter dell'Aniene Water Lab
 
 # ------------------------------------------------------------- segnalazioni
