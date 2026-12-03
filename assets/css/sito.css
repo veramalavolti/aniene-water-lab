@@ -1287,6 +1287,8 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    in più di margine. */
 .riquadro-foto { margin: 1.4rem auto 1.5rem; max-width: 740px; }
 .riquadro-foto img { display: block; width: 100%; border-radius: var(--radius-md); }
+/* i bottoni che seguono la striscia stanno sotto il suo centro, non a sinistra */
+.riquadro-foto + .bottoni { justify-content: center; margin-top: 0; }
 
 .riquadro-colonne { columns: 2; column-gap: 2.4rem; }
 .riquadro-colonne p { break-inside: avoid; }
