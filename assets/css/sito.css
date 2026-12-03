@@ -135,10 +135,11 @@ a:hover { color: var(--verde-testo); }
   border-bottom: 2px solid var(--lime-border);
 }
 .testata-interna {
-  display: flex; align-items: center; gap: 2rem;
-  min-height: var(--altezza-testata); padding: .7rem clamp(1.25rem, 4vw, 3.5rem);
-  width: 100%; max-width: none;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 2rem; min-height: var(--altezza-testata);
+  padding: .7rem clamp(1.25rem, 4vw, 3.5rem); width: 100%; max-width: none;
 }
+.testata-interna > .testata-dati { justify-self: end; }
 .marchio { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: inherit; }
 /* il marchio è largo tre volte la sua altezza */
 .marchio-segno { width: 66px; height: 22px; flex: none; }
@@ -148,10 +149,14 @@ a:hover { color: var(--verde-testo); }
   text-transform: uppercase; letter-spacing: .02em; line-height: 1;
 }
 .marchio-claim { font-size: .8rem; color: var(--text-inv-dim); letter-spacing: .04em; }
-.menu { margin-inline: auto; min-width: 0; }
+.menu { min-width: 0; }
 .menu ul {
   display: flex; gap: 1.9rem; list-style: none; margin: 0; padding: 0;
   overflow-x: auto; scrollbar-width: none;
+  /* le voci si allineano al centro della riga: senza, il bottone del gruppo
+     si stirava per tutta l'altezza e il suo filetto cadeva più in basso
+     degli altri */
+  align-items: center;
 }
 .menu ul::-webkit-scrollbar { display: none; }
 /* le voci hanno un'area da toccare alta a sufficienza anche sul telefono */
@@ -171,6 +176,8 @@ a:hover { color: var(--verde-testo); }
   background: none; border: 0; padding: 0; padding-block: .6rem;
   border-bottom: 2px solid transparent; cursor: pointer;
   font: inherit; font-size: 1rem; font-weight: 600; white-space: nowrap;
+  /* la stessa altezza delle altre voci, che sono collegamenti in riga */
+  line-height: 1.2; align-self: center;
   color: var(--text-inv-dim);
 }
 .menu-apri:hover { color: var(--lime); }
@@ -179,6 +186,13 @@ a:hover { color: var(--verde-testo); }
 /* dentro il pannello valgono le misure della tendina, non quelle del menù:
    senza questo le voci ereditavano lo spazio fra le voci dell'intestazione */
 .menu .menu-tendina { gap: .15rem; }
+/* Il ponte sopra il vuoto fra il bottone e il pannello: senza, scendendo
+   con il mouse verso l'elenco si passava sopra il nulla, il gruppo perdeva
+   il puntatore e la tendina si richiudeva in faccia. */
+.testata-tendina::before {
+  content: ''; position: absolute; left: 0; right: 0;
+  top: -.6rem; height: .6rem;
+}
 .menu .menu-tendina a { padding: .6rem .85rem; border-bottom: 0; color: var(--teal); }
 .menu .menu-tendina a[aria-current="page"] { background: var(--lime-soft); }
 .menu-gruppo:hover .menu-tendina,
@@ -193,8 +207,8 @@ a:hover { color: var(--verde-testo); }
    e la misura va aggiornata, altrimenti il sottomenu ci finisce sotto. */
 @media (max-width: 1100px) {
   :root { --altezza-testata: 124px; }
-  .testata-interna { flex-wrap: wrap; gap: .5rem 1.2rem; }
-  .menu { order: 3; width: 100%; margin-inline: 0; }
+  .testata-interna { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  .menu { order: 3; width: 100%; }
   .menu ul { gap: 1.4rem; padding-bottom: .3rem; }
 }
 @media (max-width: 560px) {
