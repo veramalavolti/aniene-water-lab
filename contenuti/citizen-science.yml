@@ -430,10 +430,6 @@ campagne:
 
 limeco:
   titolo: Che cos'è il LIMeco
-  intro: >-
-    È l'indice con cui la legge italiana misura quanto un fiume è carico di
-    nutrienti. Lo calcoliamo anche noi: è il **ponte tra i dati dei cittadini e
-    quelli delle agenzie ambientali**.
   paragrafi:
     - >-
       Il **LIMeco** (Livello di Inquinamento dai Macrodescrittori per lo stato

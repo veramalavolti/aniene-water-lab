@@ -224,7 +224,6 @@ content:
         type: object
         fields:
           - { name: titolo, label: Titolo, type: string }
-          - { name: intro, label: Testo introduttivo, type: text }
           - { name: paragrafi, label: Paragrafi, type: text, list: true }
           - { name: nota, label: Avvertenze, type: text }
       - name: fresh_water_watch
