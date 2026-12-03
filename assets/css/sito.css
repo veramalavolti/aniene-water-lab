@@ -162,6 +162,29 @@ a:hover { color: var(--verde-testo); }
 .menu a:hover { color: var(--lime); }
 .menu a[aria-current="page"] { color: var(--lime); border-bottom-color: var(--lime); }
 
+/* IL GRUPPO DI VOCI CON LA TENDINA.
+   Il bottone che la apre è identico alle altre voci del menù: stesso colore,
+   stesso corpo, stesso filetto sotto quando sei in una delle sue pagine. */
+.menu-gruppo { position: relative; display: flex; }
+.menu-apri {
+  display: inline-flex; align-items: center; gap: .3rem;
+  background: none; border: 0; padding: 0; padding-block: .6rem;
+  border-bottom: 2px solid transparent; cursor: pointer;
+  font: inherit; font-size: 1rem; font-weight: 600; white-space: nowrap;
+  color: var(--text-inv-dim);
+}
+.menu-apri:hover { color: var(--lime); }
+.menu-apri-attivo { color: var(--lime); border-bottom-color: var(--lime); }
+.menu .menu-tendina { display: grid; right: auto; left: 0; top: calc(100% + .35rem); }
+/* dentro il pannello valgono le misure della tendina, non quelle del menù:
+   senza questo le voci ereditavano lo spazio fra le voci dell'intestazione */
+.menu .menu-tendina { gap: .15rem; }
+.menu .menu-tendina a { padding: .6rem .85rem; border-bottom: 0; color: var(--teal); }
+.menu .menu-tendina a[aria-current="page"] { background: var(--lime-soft); }
+.menu-gruppo:hover .menu-tendina,
+.menu-gruppo:focus-within .menu-tendina,
+.menu-apri[aria-expanded="true"] + .menu-tendina { opacity: 1; visibility: visible; transform: none; }
+
 .testata-azione {
   flex: none; white-space: nowrap; padding: .62rem 1.25rem; font-size: .92rem;
 }
@@ -1871,6 +1894,26 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 @media (max-width: 560px) {
   /* il bottone sparisce: le campagne sono già nel menu qui sopra */
   .testata-interna > .testata-dati { display: none; }
+}
+
+/* SOTTO I 1100 PIXEL IL MENÙ SCORRE DI LATO, e un riquadro che esce dal suo
+   bordo verrebbe tagliato dallo scorrimento. Lì la tendina non serve — la
+   riga scorre, non si allunga — e le campagne tornano voci in fila. Il
+   «display: contents» fa sparire il contenitore lasciando i figli nella
+   riga, senza riscrivere il codice della pagina. */
+@media (max-width: 1100px) {
+  /* la tendina nasce nascosta per comparire: qui torna visibile, perché
+     la visibilità si trasmette ai figli anche senza riquadro */
+  .menu-gruppo, .menu .menu-tendina { display: contents; visibility: visible; }
+  .menu-apri { display: none; }
+  .menu-tendina li { display: block; }
+  .menu-tendina a {
+    padding: 0; padding-block: .6rem; border-radius: 0; background: none;
+    color: var(--text-inv-dim); font-size: 1rem; font-weight: 600;
+    border-bottom: 2px solid transparent;
+  }
+  .menu-tendina a:hover { color: var(--lime); background: none; }
+  .menu-tendina a[aria-current="page"] { color: var(--lime); border-bottom-color: var(--lime); }
 }
 
 /* ============================================================ utilità

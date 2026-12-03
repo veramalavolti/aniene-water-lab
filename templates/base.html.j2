@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="{{ impostazioni.sito.lingua }}">
 <head>
+{# Le campagne stanno tutte nel gruppo del menù: qui si prendono una volta
+   sola, così la tendina dei dati e quella del menù non possono divergere. #}
+{% set campagne = (impostazioni.menu | selectattr('voci', 'defined') | first).voci %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% set titolo_pagina = c.titolo|nudo ~ ' · ' ~ impostazioni.sito.nome %}
@@ -62,7 +65,25 @@
     <nav class="menu" aria-label="Navigazione principale">
       <ul>
         {% for voce in impostazioni.menu %}
+        {% if voce.get('voci') %}
+        {# Un gruppo di pagine sotto una voce sola: l'intestazione resta lunga
+           uguale anche quando le campagne diventeranno sei. #}
+        {% set dentro = voce.voci | selectattr('pagina', 'equalto', pagina) | list %}
+        <li class="menu-gruppo">
+          <button type="button" aria-expanded="false"
+                  aria-controls="menu-{{ voce.voce|ancora }}"
+                  class="menu-apri{% if dentro %} menu-apri-attivo{% endif %}">
+            {{ voce.voce }}<span class="testata-freccia" aria-hidden="true">▾</span>
+          </button>
+          <ul class="testata-tendina menu-tendina" id="menu-{{ voce.voce|ancora }}">
+            {% for sotto in voce.voci %}
+            <li><a href="{{ sotto.pagina }}.html"{% if sotto.pagina == pagina %} aria-current="page"{% endif %}>{{ sotto.voce }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% else %}
         <li><a href="{{ voce.pagina }}.html"{% if voce.pagina == pagina %} aria-current="page"{% endif %}>{{ voce.voce }}</a></li>
+        {% endif %}
         {% endfor %}
       </ul>
     </nav>
@@ -75,7 +96,7 @@
         <span class="testata-freccia" aria-hidden="true">▾</span>
       </button>
       <ul class="testata-tendina" id="menu-dati">
-        {% for b in impostazioni.menu if b.pagina.startswith('campagna') %}
+        {% for b in campagne %}
         <li><a href="{{ b.pagina }}.html#{{ impostazioni.testata.ancora }}">{{ b.voce }}</a></li>
         {% endfor %}
       </ul>
@@ -112,23 +133,37 @@
    che sul telefono e sul tablet non ha un «passaggio del mouse», e la
    chiusura con Esc o cliccando altrove. */
 (function () {
-  var gruppo = document.querySelector('.testata-dati');
-  if (!gruppo) return;
-  var bottone = gruppo.querySelector('.testata-azione');
+  var gruppi = document.querySelectorAll('.testata-dati, .menu-gruppo');
+  if (!gruppi.length) return;
 
-  function chiudi() { bottone.setAttribute('aria-expanded', 'false'); }
+  function chiudiTutte() {
+    gruppi.forEach(function (g) {
+      var b = g.querySelector('.testata-azione, .menu-apri');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
 
-  bottone.addEventListener('click', function () {
-    var aperta = bottone.getAttribute('aria-expanded') === 'true';
-    bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
+  gruppi.forEach(function (gruppo) {
+    var bottone = gruppo.querySelector('.testata-azione, .menu-apri');
+    if (!bottone) return;
+    bottone.addEventListener('click', function () {
+      var aperta = bottone.getAttribute('aria-expanded') === 'true';
+      chiudiTutte();
+      bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
+    });
+    gruppo.addEventListener('mouseleave', function () {
+      bottone.setAttribute('aria-expanded', 'false');
+    });
   });
+
   document.addEventListener('click', function (ev) {
-    if (!gruppo.contains(ev.target)) chiudi();
+    var dentro = false;
+    gruppi.forEach(function (g) { if (g.contains(ev.target)) dentro = true; });
+    if (!dentro) chiudiTutte();
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') chiudi();
+    if (ev.key === 'Escape') chiudiTutte();
   });
-  gruppo.addEventListener('mouseleave', chiudi);
 })();
 
 /* Arrivando con un'ancora nell'indirizzo — per esempio #dashboard — il browser

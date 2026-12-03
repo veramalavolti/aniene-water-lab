@@ -27,12 +27,16 @@ menu:
     voce: Home
   - pagina: citizen-science
     voce: Citizen science
-  - pagina: campagna-2022-2023
-    voce: 2021 | 2022-2023
-  - pagina: campagna-2023-2024
-    voce: 2023-2024
-  - pagina: campagna-2025-2026
-    voce: 2025-2026
+  # Le campagne stanno in una tendina: così l'intestazione resta lunga uguale
+  # anche quando se ne aggiungeranno altre.
+  - voce: Le campagne
+    voci:
+      - pagina: campagna-2022-2023
+        voce: 2021 | 2022-2023
+      - pagina: campagna-2023-2024
+        voce: 2023-2024
+      - pagina: campagna-2025-2026
+        voce: 2025-2026
   - pagina: contatti
     voce: Contatti e bollettino
 

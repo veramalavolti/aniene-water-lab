@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=05120456">
+  <link rel="stylesheet" href="assets/css/sito.css?v=4452b7a1">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -44,9 +44,18 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="citizen-science.html">Citizen science</a></li>
-        <li><a href="campagna-2022-2023.html">2021 | 2022-2023</a></li>
-        <li><a href="campagna-2023-2024.html">2023-2024</a></li>
-        <li><a href="campagna-2025-2026.html">2025-2026</a></li>
+        <li class="menu-gruppo">
+          <button type="button" aria-expanded="false"
+                  aria-controls="menu-le-campagne"
+                  class="menu-apri">
+            Le campagne<span class="testata-freccia" aria-hidden="true">▾</span>
+          </button>
+          <ul class="testata-tendina menu-tendina" id="menu-le-campagne">
+            <li><a href="campagna-2022-2023.html">2021 | 2022-2023</a></li>
+            <li><a href="campagna-2023-2024.html">2023-2024</a></li>
+            <li><a href="campagna-2025-2026.html">2025-2026</a></li>
+          </ul>
+        </li>
         <li><a href="contatti.html" aria-current="page">Contatti e bollettino</a></li>
       </ul>
     </nav>
@@ -309,23 +318,37 @@
    che sul telefono e sul tablet non ha un «passaggio del mouse», e la
    chiusura con Esc o cliccando altrove. */
 (function () {
-  var gruppo = document.querySelector('.testata-dati');
-  if (!gruppo) return;
-  var bottone = gruppo.querySelector('.testata-azione');
+  var gruppi = document.querySelectorAll('.testata-dati, .menu-gruppo');
+  if (!gruppi.length) return;
 
-  function chiudi() { bottone.setAttribute('aria-expanded', 'false'); }
+  function chiudiTutte() {
+    gruppi.forEach(function (g) {
+      var b = g.querySelector('.testata-azione, .menu-apri');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
 
-  bottone.addEventListener('click', function () {
-    var aperta = bottone.getAttribute('aria-expanded') === 'true';
-    bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
+  gruppi.forEach(function (gruppo) {
+    var bottone = gruppo.querySelector('.testata-azione, .menu-apri');
+    if (!bottone) return;
+    bottone.addEventListener('click', function () {
+      var aperta = bottone.getAttribute('aria-expanded') === 'true';
+      chiudiTutte();
+      bottone.setAttribute('aria-expanded', aperta ? 'false' : 'true');
+    });
+    gruppo.addEventListener('mouseleave', function () {
+      bottone.setAttribute('aria-expanded', 'false');
+    });
   });
+
   document.addEventListener('click', function (ev) {
-    if (!gruppo.contains(ev.target)) chiudi();
+    var dentro = false;
+    gruppi.forEach(function (g) { if (g.contains(ev.target)) dentro = true; });
+    if (!dentro) chiudiTutte();
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') chiudi();
+    if (ev.key === 'Escape') chiudiTutte();
   });
-  gruppo.addEventListener('mouseleave', chiudi);
 })();
 
 /* Arrivando con un'ancora nell'indirizzo — per esempio #dashboard — il browser
