@@ -152,7 +152,6 @@ a:hover { color: var(--verde-testo); }
 .menu { min-width: 0; }
 .menu ul {
   display: flex; gap: 1.9rem; list-style: none; margin: 0; padding: 0;
-  overflow-x: auto; scrollbar-width: none;
   /* le voci si allineano al centro della riga: senza, il bottone del gruppo
      si stirava per tutta l'altezza e il suo filetto cadeva più in basso
      degli altri */
@@ -209,7 +208,9 @@ a:hover { color: var(--verde-testo); }
   :root { --altezza-testata: 124px; }
   .testata-interna { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
   .menu { order: 3; width: 100%; }
-  .menu ul { gap: 1.4rem; padding-bottom: .3rem; }
+  /* qui la riga è stretta e scorre di lato; la tendina non c'è, quindi il
+     ritaglio dello scorrimento non taglia via niente */
+  .menu ul { gap: 1.4rem; padding-bottom: .3rem; overflow-x: auto; scrollbar-width: none; }
 }
 @media (max-width: 560px) {
   :root { --altezza-testata: 112px; }
@@ -1916,10 +1917,18 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    «display: contents» fa sparire il contenitore lasciando i figli nella
    riga, senza riscrivere il codice della pagina. */
 @media (max-width: 1100px) {
-  /* la tendina nasce nascosta per comparire: qui torna visibile, perché
-     la visibilità si trasmette ai figli anche senza riquadro */
-  .menu-gruppo, .menu .menu-tendina { display: contents; visibility: visible; }
+  /* Sotto i 1100 pixel niente tendina: le tre campagne tornano voci in fila
+     dentro la riga che scorre. Il pannello smette di essere un riquadro
+     sospeso e diventa un pezzo della riga, con le stesse distanze. */
   .menu-apri { display: none; }
+  .menu-gruppo { display: flex; gap: 1.4rem; }
+  .menu .menu-tendina {
+    position: static; display: flex; gap: 1.4rem;
+    opacity: 1; visibility: visible; transform: none;
+    background: none; border: 0; box-shadow: none;
+    padding: 0; min-width: 0; border-radius: 0;
+  }
+  .menu .menu-tendina::before { content: none; }
   .menu-tendina li { display: block; }
   .menu-tendina a {
     padding: 0; padding-block: .6rem; border-radius: 0; background: none;
