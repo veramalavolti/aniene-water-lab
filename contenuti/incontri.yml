@@ -40,7 +40,7 @@ campagna:
       foto_descrizione: >-
         Il racconto dell'esperienza dell'Aniene durante le giornate di Palermo.
 
-    - quando: 9 maggio · Roma
+    - quando: 9-13 maggio · Roma e fiume Aniene
       titolo: Collaborazione con il progetto europeo Horizon TULIP
       paragrafi:
         - >-
@@ -52,22 +52,6 @@ campagna:
           nella ricerca partecipata, abbiamo discusso strumenti, metodologie e
           pratiche per la raccolta dati dal basso, rafforzando il ruolo delle
           comunità nella produzione di conoscenza ambientale.
-      link: https://planetaryhealthcluster.eu/cluster/the-tulip-project/
-      link_testo: Il progetto TULIP
-      foto: incontri/tulip-roma-sala.jpg
-      foto_descrizione: >-
-        La sede di A Sud durante la giornata di scambio con TULIP e Innoceana.
-      galleria:
-        - file: incontri/tulip-roma-incontro.jpg
-          descrizione: Il confronto fra le realtà presenti.
-        - file: incontri/tulip-roma-confronto.jpg
-          descrizione: La presentazione delle metodologie di ricerca partecipata.
-        - file: incontri/tulip-roma-presentazione.jpg
-          descrizione: Uno degli interventi della giornata.
-
-    - quando: 11 maggio · fiume Aniene
-      titolo: Una giornata di monitoraggio congiunto
-      paragrafi:
         - >-
           L'11 maggio è stato il secondo appuntamento, con una giornata di
           monitoraggio congiunto lungo il fiume Aniene. Abbiamo analizzato la
@@ -75,20 +59,6 @@ campagna:
           e condiviso i dati raccolti. È stato possibile mettere a confronto le
           diverse metodologie utilizzate e dedicare del tempo a uno scambio di
           saperi ed esperienze.
-      foto: incontri/aniene-riva.jpg
-      foto_descrizione: >-
-        Il gruppo al lavoro sulla sponda durante la giornata congiunta.
-      galleria:
-        - file: incontri/aniene-ampolla.jpg
-          descrizione: Un campione prelevato lungo il corso del fiume.
-        - file: incontri/aniene-sonda-dettaglio.jpg
-          descrizione: La misura della temperatura e dei solidi disciolti.
-        - file: incontri/aniene-conducibilita.jpg
-          descrizione: La lettura della conducibilità elettrica sul posto.
-
-    - quando: 13 maggio · Istituto Superiore di Sanità, Roma
-      titolo: La General Assembly di TULIP
-      paragrafi:
         - >-
           Il 13 maggio abbiamo partecipato alla General Assembly di TULIP,
           presso l'Istituto Superiore di Sanità a Roma, dove abbiamo portato la
@@ -97,10 +67,22 @@ campagna:
           inoltre sottolineato l'importanza di stabilire un lavoro congiunto
           con le istituzioni e gli enti di ricerca a livello nazionale e
           internazionale.
-      foto: incontri/tulip-assemblea-iss.jpg
+      link: https://planetaryhealthcluster.eu/cluster/the-tulip-project/
+      link_testo: Il progetto TULIP
+      foto: incontri/tulip-roma-sala.jpg
       foto_descrizione: >-
-        L'intervento di A Sud alla General Assembly, all'Istituto Superiore di
-        Sanità.
+        La sede di A Sud durante la giornata di scambio con TULIP e Innoceana.
+      # Una fotografia per ciascuna delle tre giornate: l'incontro a Roma sta
+      # già nel riquadro qui sopra, qui il fiume e l'assemblea.
+      galleria:
+        - file: incontri/aniene-riva.jpg
+          descrizione: Il gruppo al lavoro sulla sponda durante la giornata congiunta.
+        - file: incontri/aniene-conducibilita.jpg
+          descrizione: La lettura della conducibilità elettrica sul posto.
+        - file: incontri/tulip-assemblea-iss.jpg
+          descrizione: >-
+            L'intervento di A Sud alla General Assembly, all'Istituto Superiore
+            di Sanità.
 
     - quando: 2 dicembre 2026
       titolo: Workshop organizzato da TULIP
