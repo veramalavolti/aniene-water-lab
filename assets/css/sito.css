@@ -239,7 +239,13 @@ a:hover { color: var(--verde-testo); }
    riga vuota di fianco. Con 24 ci sta su una riga sola fin sotto i 600 px,
    e più stretto di così va a capo per forza, com'è giusto. */
 .hero-compatto h1 { max-width: 24ch; }
-.hero-compatto p { max-width: 70ch; }
+/* La riga che spiega il titolo prende tutta la larghezza, come il titolo
+   sopra: nella banda scura una colonna stretta con metà riga vuota di
+   fianco si legge come un testo lasciato lì per sbaglio.
+   Il doppio nome di classe serve: più sotto «.hero p» limita il testo a 56
+   caratteri, ha la stessa forza di «.hero-compatto p» e, venendo dopo,
+   vincerebbe. */
+.hero.hero-compatto p { max-width: none; }
 
 /* La fascia fotografica dentro l'intestazione. Le proporzioni seguono quelle
    delle altre fotografie larghe del sito — stessa altezza, stesso raggio —
@@ -260,10 +266,6 @@ a:hover { color: var(--verde-testo); }
   min-height: 0; max-height: none; flex: none;
   object-fit: cover; object-position: center 58%;
 }
-/* La riga che spiega il titolo prende la larghezza della fascia che ha
-   sopra: così i due blocchi hanno lo stesso margine e si leggono come una
-   cosa sola, invece che come un testo stretto sotto un'immagine larga. */
-.hero-compatto .hero-banda + p { max-width: none; }
 
 @media (max-width: 760px) {
   .hero .hero-banda { margin: 1.2rem 0; }
