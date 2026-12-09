@@ -1119,6 +1119,13 @@ td.oltre { font-weight: 800; }
   .articolo-evidenza .testo { padding: 1.6rem 1.4rem; }
 }
 
+/* GLI INCONTRI.
+   Una scheda per appuntamento e, quando ci sono, le altre fotografie
+   attaccate subito sotto: così restano legate al loro incontro invece di
+   galleggiare fra uno e l'altro. */
+.incontro + .incontro { margin-top: 2.4rem; }
+.incontro .galleria { margin-top: .9rem; }
+
 .newsletter {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.6rem 2rem; align-items: center;
   margin-top: 1.4rem; padding: 1.8rem 2.2rem; border-radius: var(--radius-lg);

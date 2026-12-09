@@ -1,0 +1,117 @@
+# Pagina INCONTRI E COLLABORAZIONI.
+# Il diario degli appuntamenti con le altre reti: chi abbiamo incontrato,
+# dove e che cosa ci siamo portati a casa.
+#
+# Per mettere in evidenza una parola, circondala con due asterischi: **così**.
+# Per mettere un collegamento dentro al testo si scrive [le parole](indirizzo).
+
+titolo: Incontri e collaborazioni
+sottotitolo: >-
+  Il monitoraggio dell'Aniene non si ferma al fiume: quello che impariamo qui
+  lo **portiamo altrove e lo confrontiamo con chi fa lo stesso lavoro**, in
+  Italia e in Europa. Questa pagina tiene il filo degli incontri, campagna per
+  campagna.
+foto_copertina: incontri/tulip-roma-sala.jpg
+foto_copertina_descrizione: >-
+  La giornata di scambio del 9 maggio nella sede di A Sud a Roma.
+
+# ------------------------------------------------------- campagna 2025-2026
+#
+# Ogni voce è un appuntamento: la riga in alto dice quando e dove, poi il
+# racconto e una fotografia. «galleria» è facoltativa: quando c'è, le
+# fotografie in più compaiono in fila sotto al riquadro.
+
+campagna:
+  titolo: Campagna 2025-2026
+  intro: >-
+    Gli appuntamenti di questa annualità, in ordine di tempo.
+
+  incontri:
+    - quando: 13 e 14 aprile · Palermo
+      titolo: "Oreto bene comune: il patto educativo del fiume Oreto"
+      paragrafi:
+        - >-
+          A Sud ha partecipato a due giornate di incontro tra diverse realtà a
+          Palermo. Abbiamo condiviso l'esperienza dell'utilizzo della citizen
+          science nei contesti scolastici in Sicilia con il progetto Open
+          Science, dei patti educativi di comunità a Roma e dell'esperienza di
+          monitoraggio ambientale partecipato con la rete Aniene Water Lab.
+      foto: incontri/oreto-palermo.jpg
+      foto_descrizione: >-
+        Il racconto dell'esperienza dell'Aniene durante le giornate di Palermo.
+
+    - quando: 9 maggio · Roma
+      titolo: Collaborazione con il progetto europeo Horizon TULIP
+      paragrafi:
+        - >-
+          Il primo appuntamento si è tenuto il 9 maggio a Roma, un momento di
+          scambio e confronto tra attivisti e attiviste, ricercatori e
+          ricercatrici e realtà territoriali impegnate nel monitoraggio dei
+          fiumi. Insieme a [Innoceana](https://oceancitizen.eu/news/innoceana-as-a-possible-new-partner-for-the-ocean-citizen-project/),
+          organizzazione internazionale attiva nella conservazione marina e
+          nella ricerca partecipata, abbiamo discusso strumenti, metodologie e
+          pratiche per la raccolta dati dal basso, rafforzando il ruolo delle
+          comunità nella produzione di conoscenza ambientale.
+      link: https://planetaryhealthcluster.eu/cluster/the-tulip-project/
+      link_testo: Il progetto TULIP
+      foto: incontri/tulip-roma-sala.jpg
+      foto_descrizione: >-
+        La sede di A Sud durante la giornata di scambio con TULIP e Innoceana.
+      galleria:
+        - file: incontri/tulip-roma-incontro.jpg
+          descrizione: Il confronto fra le realtà presenti.
+        - file: incontri/tulip-roma-confronto.jpg
+          descrizione: La presentazione delle metodologie di ricerca partecipata.
+        - file: incontri/tulip-roma-presentazione.jpg
+          descrizione: Uno degli interventi della giornata.
+
+    - quando: 11 maggio · fiume Aniene
+      titolo: Una giornata di monitoraggio congiunto
+      paragrafi:
+        - >-
+          L'11 maggio è stato il secondo appuntamento, con una giornata di
+          monitoraggio congiunto lungo il fiume Aniene. Abbiamo analizzato la
+          qualità dell'acqua, rilevato la presenza di inquinamento da plastica
+          e condiviso i dati raccolti. È stato possibile mettere a confronto le
+          diverse metodologie utilizzate e dedicare del tempo a uno scambio di
+          saperi ed esperienze.
+      foto: incontri/aniene-riva.jpg
+      foto_descrizione: >-
+        Il gruppo al lavoro sulla sponda durante la giornata congiunta.
+      galleria:
+        - file: incontri/aniene-ampolla.jpg
+          descrizione: Un campione prelevato lungo il corso del fiume.
+        - file: incontri/aniene-sonda-dettaglio.jpg
+          descrizione: La misura della temperatura e dei solidi disciolti.
+        - file: incontri/aniene-conducibilita.jpg
+          descrizione: La lettura della conducibilità elettrica sul posto.
+
+    - quando: 13 maggio · Istituto Superiore di Sanità, Roma
+      titolo: La General Assembly di TULIP
+      paragrafi:
+        - >-
+          Il 13 maggio abbiamo partecipato alla General Assembly di TULIP,
+          presso l'Istituto Superiore di Sanità a Roma, dove abbiamo portato la
+          nostra esperienza, con un focus sul monitoraggio di parametri
+          microbiologici come Escherichia coli e coliformi totali. Abbiamo
+          inoltre sottolineato l'importanza di stabilire un lavoro congiunto
+          con le istituzioni e gli enti di ricerca a livello nazionale e
+          internazionale.
+      foto: incontri/tulip-assemblea-iss.jpg
+      foto_descrizione: >-
+        L'intervento di A Sud alla General Assembly, all'Istituto Superiore di
+        Sanità.
+
+    - quando: 2 dicembre 2026
+      titolo: Workshop organizzato da TULIP
+      paragrafi:
+        - >-
+          A questo incontro ha partecipato A Sud, al panel 2 dedicato alle
+          azioni di innovazione sociale, portando l'esperienza sull'Aniene, gli
+          obiettivi raggiunti e le principali sfide che stiamo affrontando.
+          Abbiamo raccontato anche la trasformazione del progetto nel tempo e
+          l'aumento della partecipazione di diverse realtà, che hanno reso
+          possibile la consolidazione di una rete sempre più stabile.
+      foto: incontri/tulip-workshop.jpg
+      foto_descrizione: >-
+        Il panel dedicato all'innovazione sociale durante il workshop di TULIP.

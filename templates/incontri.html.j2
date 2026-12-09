@@ -1,0 +1,46 @@
+{% extends "base.html.j2" %}
+{% import "parti.html.j2" as parti %}
+
+{% block contenuto %}
+
+{{ parti.hero(c) }}
+
+{# -------------------------------------------------- gli incontri, in ordine
+
+   Ogni appuntamento è una scheda come quella dell'articolo in evidenza del
+   bollettino: la riga in alto dice quando e dove, poi il racconto e la
+   fotografia di fianco. Quando ci sono altre fotografie, stanno in fila
+   subito sotto alla scheda, così restano legate al loro incontro. #}
+
+<section class="sezione" id="campagna-2025-2026">
+  <div class="contenitore">
+    {{ parti.testa(c.campagna.titolo, c.campagna.intro) }}
+
+    {% for i in c.campagna.incontri %}
+    <div class="incontro">
+      <article class="articolo-evidenza">
+        <div class="testo">
+          <span class="occhiello">{{ i.quando }}</span>
+          <h3>{{ i.titolo }}</h3>
+          {{ parti.paragrafi(i.paragrafi) }}
+          {% if i.get('link') %}
+          <p class="bottoni senza-coda">
+            <a class="bottone" href="{{ i.link }}" rel="noopener">{{ i.link_testo }} ↗</a>
+          </p>
+          {% endif %}
+        </div>
+        <figure>
+          {% set d = dimensioni(i.foto) %}
+          <img src="assets/img/{{ i.foto }}" alt="{{ i.foto_descrizione|nudo }}"
+               loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
+        </figure>
+      </article>
+      {% if i.get('galleria') %}
+      {{ parti.galleria(i.galleria) }}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

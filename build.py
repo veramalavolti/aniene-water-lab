@@ -42,6 +42,7 @@ PAGINE = [
     ("campagna-2022-2023", "campagna-2022-2023.html.j2", "campagna-2022-2023.yml"),
     ("campagna-2023-2024", "campagna-2023-2024.html.j2", "campagna-2023-2024.yml"),
     ("campagna-2025-2026", "campagna-2025-2026.html.j2", "campagna-2025-2026.yml"),
+    ("incontri", "incontri.html.j2", "incontri.yml"),
     ("contatti", "contatti.html.j2", "contatti.yml"),
 ]
 
@@ -76,17 +77,28 @@ def senza_segni(testo) -> str:
 
 
 def grassetto(testo) -> "Markup":
-    """Permette grassetto e corsivo nei testi di contenuto: **così** e *così*.
+    """Permette grassetto, corsivo e collegamenti nei testi di contenuto.
 
     Chi scrive dal pannello di redazione non deve conoscere l'HTML: mette gli
     asterischi attorno alle parole da mettere in evidenza, due per il grassetto
-    e uno per il corsivo. Il testo viene prima reso innocuo, quindi non può
-    rompere la pagina. L'ordine conta: prima i doppi, altrimenti il corsivo si
-    mangerebbe metà di ogni grassetto.
+    e uno per il corsivo, e scrive i collegamenti come [testo](indirizzo). Il
+    testo viene prima reso innocuo, quindi non può rompere la pagina. L'ordine
+    conta: prima i doppi, altrimenti il corsivo si mangerebbe metà di ogni
+    grassetto.
+
+    Dei collegamenti si accettano solo quelli che cominciano per http:// o
+    https://: così una scrittura distratta non può trasformarsi in un indirizzo
+    che esegue codice nella pagina.
     """
     t = str(escape(str(testo)))
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
     t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t, flags=re.S)
+    t = re.sub(
+        r"\[([^\]]+?)\]\((https?://[^\s)]+)\)",
+        r'<a href="\2" rel="noopener">\1</a>',
+        t,
+        flags=re.S,
+    )
     return Markup(t)
 
 
