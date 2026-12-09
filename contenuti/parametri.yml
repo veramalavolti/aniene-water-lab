@@ -49,7 +49,7 @@ parametri:
     nome: pH
     unita: unità di pH
     verso: intervallo
-    foto: strumenti/conduttimetro.jpg
+    foto: strumenti/phmetro.jpg
     cosa_misura: >-
       Indica l'acidità o la basicità dell'acqua. I processi vitali
       funzionano solo entro valori ben precisi: il range considerato
