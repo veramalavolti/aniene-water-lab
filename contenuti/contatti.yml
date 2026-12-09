@@ -6,13 +6,21 @@ sottotitolo: >-
   Gli aggiornamenti sullo stato del fiume, il modo per **segnalarci quello che
   vedi** lungo le sponde e la rete di realtà che rende possibile il
   monitoraggio.
-foto_copertina: foto/gommone-squadra.jpg
-# Il taglio della cartolina per i social parte un po' più in basso del centro:
-# lì ci sono le persone, che sono il senso della fotografia.
-foto_copertina_taglio: 0.6
+foto_copertina: foto/fiume-ponte-inverno.jpg
 foto_copertina_descrizione: >-
-  La squadra di una discesa in gommone lungo l'Aniene: associazioni,
-  volontarie e volontari della rete al lavoro insieme.
+  L'Aniene visto dalla riva, fra gli alberi.
+
+# La fascia larga che apre la pagina, fra il titolo e la riga che lo spiega,
+# come nella pagina della citizen science. La didascalia è il testo
+# alternativo dell'immagine: deve dire quello che nella fotografia si vede.
+foto_apertura:
+  file: foto/fiume-ponte-inverno.jpg
+  # Al centro la fotografia è solo acqua: la fascia buona sta un po' più in
+  # alto, dove si vedono il ramo in primo piano e la riva di fronte.
+  posizione: 38%
+  descrizione: >-
+    Un tratto dell'Aniene visto dalla riva, con la corrente che scorre fra
+    gli alberi.
 
 # ------------------------------------------------------------- il bollettino
 

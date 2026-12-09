@@ -12,9 +12,13 @@
          didascalia resta solo come testo alternativo, perché qui una riga in
          più sotto l'immagine spezzerebbe di nuovo il blocco. #}
       {% if banda %}
+      {# «posizione» dice quale fascia della fotografia tenere, quando il
+         centro non è la parte che conta: 0% è il bordo di sopra, 100% quello
+         di sotto. Senza, vale il 58% del foglio di stile. #}
       <figure class="hero-banda">
         <img src="assets/img/{{ banda.file }}" alt="{{ banda.descrizione }}"
-             width="1600" height="900">
+             width="1600" height="900"
+             {% if banda.get('posizione') %}style="object-position: center {{ banda.posizione }}"{% endif %}>
       </figure>
       {% endif %}
       <p>{{ c.sottotitolo|t }}</p>
