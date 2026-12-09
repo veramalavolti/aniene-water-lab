@@ -170,17 +170,6 @@ parametri:
       agricoli. Piogge intense la abbassano temporaneamente per
       diluizione.
     soglie:
-      - valore: 800
-        etichetta: 800 µS/cm · massimo dei valori normali in area calcarea
-        livello: 2
-        spiegazione: >-
-          Fino a 800 µS/cm i valori sono compatibili con la geologia calcarea
-          del bacino. Oltre questa soglia la mineralizzazione è superiore a
-          quella attesa per il tipo di rocce attraversate dal fiume.
-        cause: >-
-          Apporti di sali legati ad attività umane, e nel tratto di Tivoli
-          anche le sorgenti solfuree e travertinose, che danno valori
-          naturalmente alti.
       - valore: 1000
         etichetta: 1.000 µS/cm · segnale di intensa attività umana
         livello: 4

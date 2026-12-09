@@ -112,12 +112,6 @@
   </div>
 </section>
 
-<section class="sezione">
-  <div class="contenitore">
-    {{ parti.schede_campagna(c.gommone.schede, parametri) }}
-  </div>
-</section>
-
 <section class="sezione" id="hotspot">
   <div class="contenitore">
     {{ parti.testa(c.gommone.hotspot.titolo) }}
@@ -149,10 +143,33 @@
   </div>
 </section>
 
+<section class="sezione">
+  <div class="contenitore">
+    {{ parti.schede_campagna(c.gommone.schede, parametri) }}
+  </div>
+</section>
+
 {# Le osservazioni naturalistiche: stanno dopo i dati chimici perché sono
    l'altra metà della stessa domanda, non un'appendice. Il testo a sinistra,
    una sola fotografia di spalla per alleggerire. #}
-<section class="sezione sezione-chiara" id="natura">
+<section class="sezione sezione-chiara">
+  <div class="contenitore">
+    {{ parti.testa(c.gommone.metodologia.titolo) }}
+    <ul class="elenco-spunte">
+      {% for v in c.gommone.metodologia.voci %}
+      <li><b>{{ v.titolo }}.</b> {{ v.testo }}</li>
+      {% endfor %}
+    </ul>
+    <div class="stacco">
+      {{ parti.galleria(c.gommone.foto) }}
+    </div>
+    <p class="bottoni stacco">
+      <a class="bottone bottone-chiaro" href="#dati-fissi">Torna ai dati dei punti fissi ↑</a>
+    </p>
+  </div>
+</section>
+
+<section class="sezione" id="natura">
   <div class="contenitore">
     {{ parti.testa(c.gommone.natura.titolo) }}
     {# L'apertura sta dentro la colonna del testo, non sopra le due colonne:
@@ -185,23 +202,6 @@
     <div class="nota">
       <p><b>{{ c.gommone.natura.pressioni.titolo }}.</b> {{ c.gommone.natura.pressioni.testo|t }}</p>
     </div>
-  </div>
-</section>
-
-<section class="sezione">
-  <div class="contenitore">
-    {{ parti.testa(c.gommone.metodologia.titolo) }}
-    <ul class="elenco-spunte">
-      {% for v in c.gommone.metodologia.voci %}
-      <li><b>{{ v.titolo }}.</b> {{ v.testo }}</li>
-      {% endfor %}
-    </ul>
-    <div class="stacco">
-      {{ parti.galleria(c.gommone.foto) }}
-    </div>
-    <p class="bottoni stacco">
-      <a class="bottone bottone-chiaro" href="#dati-fissi">Torna ai dati dei punti fissi ↑</a>
-    </p>
   </div>
 </section>
 

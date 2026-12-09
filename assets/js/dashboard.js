@@ -134,6 +134,11 @@
 
   function Dashboard(nodo, dati, schede) {
     this.nodo = nodo;
+    /* I punti si leggono come il fiume sulla mappa: a sinistra la foce, a
+       destra il tratto più a monte. I dati arrivano nell'ordine opposto, da
+       monte a valle, quindi si girano una volta sola qui: pulsanti, grafici
+       e menu seguono tutti questo stesso elenco. */
+    dati.stazioni = dati.stazioni.slice().reverse();
     this.dati = dati;
     this.schede = schede;
     this.parametriDisponibili = this.trovaParametri();
@@ -270,6 +275,11 @@
     // intestazione del parametro
     this.intestazione = html('div', 'dash-intestazione');
     this.nodo.appendChild(this.intestazione);
+
+    /* Una riga che compare solo sugli schermi stretti: lì il disegno è più
+       largo dello schermo apposta, per restare leggibile, e va scorso. */
+    this.nodo.appendChild(html('p', 'dash-scorri',
+      'Scorri il grafico di lato, o gira il telefono, per vederlo intero.'));
 
     // area del grafico
     this.areaGrafico = html('div', 'dash-grafico');
@@ -625,10 +635,6 @@
         verso + formatta(s.valore) + ' ' + (p.unita || ''));
       self.legenda.appendChild(pastiglia);
     });
-    var entro = html('span', 'pastiglia', 'entro le soglie');
-    entro.style.background = DENTRO;
-    entro.style.color = '#fff';
-    this.legenda.appendChild(entro);
   };
 
   /* Disegna le linee di soglia con l'etichetta sempre visibile e il riquadro
@@ -721,7 +727,11 @@
     if (opzioni.mini) {
       return { l: 300, h: 160, sinistra: 34, destra: 8, sopra: 10, sotto: 26 };
     }
-    var larghezza = Math.max(this.areaGrafico.clientWidth - 24, 320);
+    /* Sotto i 700 pixel il disegno non si lascia schiacciare: tiene una
+       larghezza leggibile e la scheda si scorre di lato. Dodici mesi e nove
+       punti dentro 340 pixel non si distinguono. */
+    var minimo = window.innerWidth <= 700 ? 640 : 320;
+    var larghezza = Math.max(this.areaGrafico.clientWidth - 24, minimo);
     var alta = this.vista === 'profilo' && this.dati.stazioni.length > 12;
     return {
       l: larghezza,
@@ -859,8 +869,8 @@
     opzioni = opzioni || {};
     var self = this, m = this.misure(opzioni), svg = this.creaSvg(m);
     var y = this.scalaY(m);
-    // da valle (sinistra) a monte (destra)
-    var stazioni = this.stazioniVisibili().slice().reverse();
+    // l'elenco è già da valle (sinistra) a monte (destra)
+    var stazioni = this.stazioniVisibili();
     var larghezzaUtile = m.l - m.sinistra - m.destra;
     var passo = larghezzaUtile / Math.max(stazioni.length, 1);
     var larghezzaBarra = Math.min(passo * 0.62, 46);

@@ -6,10 +6,13 @@ sottotitolo: >-
   Gli aggiornamenti sullo stato del fiume, il modo per **segnalarci quello che
   vedi** lungo le sponde e la rete di realtà che rende possibile il
   monitoraggio.
-foto_copertina: foto/postazione-fiume.jpg
+foto_copertina: foto/gommone-squadra.jpg
+# Il taglio della cartolina per i social parte un po' più in basso del centro:
+# lì ci sono le persone, che sono il senso della fotografia.
+foto_copertina_taglio: 0.6
 foto_copertina_descrizione: >-
-  La postazione di analisi allestita lungo il fiume durante una giornata di
-  monitoraggio.
+  La squadra di una discesa in gommone lungo l'Aniene: associazioni,
+  volontarie e volontari della rete al lavoro insieme.
 
 # ------------------------------------------------------------- il bollettino
 

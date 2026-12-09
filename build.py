@@ -102,6 +102,23 @@ def grassetto(testo) -> "Markup":
     return Markup(t)
 
 
+def senza_marcatori(valore):
+    """Lo stesso testo, ma senza i segni della scrittura semplificata.
+
+    Le schede dei parametri finiscono anche dentro le dashboard, dove il
+    browser le scrive come testo e non come HTML: lì **gli asterischi** del
+    grassetto e le parentesi dei collegamenti si leggerebbero in chiaro.
+    """
+    if isinstance(valore, str):
+        t = re.sub(r"\[([^\]]+?)\]\(https?://[^\s)]+\)", r"\1", valore)
+        return re.sub(r"\*+", "", t)
+    if isinstance(valore, list):
+        return [senza_marcatori(v) for v in valore]
+    if isinstance(valore, dict):
+        return {c: senza_marcatori(v) for c, v in valore.items()}
+    return valore
+
+
 def impronta_cartella(cartella: Path) -> str:
     """Un codice che cambia quando cambia uno qualunque dei file dentro."""
     h = hashlib.sha1()
@@ -557,7 +574,7 @@ def main() -> int:
     n = copia_cartella(DATI, DIST / "dati")
     # le schede dei parametri servono anche al browser, per i tooltip delle soglie
     (DIST / "dati" / "parametri.json").write_text(
-        json.dumps(parametri_file, ensure_ascii=False, separators=(",", ":")),
+        json.dumps(senza_marcatori(parametri_file), ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
     print(f"  {n + 1} file in dist/dati/")

@@ -38,6 +38,12 @@
   --l5: #B03A2E;
   --larghezza: 1180px;
   --altezza-testata: 92px;
+  /* L'altezza vera della barra e lo spazio da lasciare sopra un titolo
+     richiamato da un'ancora: le riscrive il browser a ogni ridimensionamento,
+     perché sotto certe larghezze il menu va a capo e la barra cresce. Questi
+     due valori sono solo la partenza, prima che la misura arrivi. */
+  --altezza-barra: 94px;
+  --salto-ancora: 118px;
   --larghezza-testo: 66ch;
   /* scala tipografica: ogni livello si distingue dal successivo */
   --t-h1: clamp(2.3rem, 4.2vw, 3.8rem);
@@ -295,7 +301,7 @@ a:hover { color: var(--verde-testo); }
 }
 
 main { padding-bottom: 4rem; }
-.sezione { padding-block: var(--stacco-banda); scroll-margin-top: calc(var(--altezza-testata) + 24px); }
+.sezione { padding-block: var(--stacco-banda); scroll-margin-top: var(--salto-ancora); }
 /* due fasce dello stesso colore sono una fascia sola: non si sommano */
 .sezione + .sezione { padding-top: 0; }
 .sezione-scura { background: var(--teal); color: var(--text-inv); padding-block: var(--stacco-banda); }
@@ -706,6 +712,20 @@ footer li a { display: inline-block; padding-block: .35rem; }
 .dash-intestazione p { font-size: .95rem; color: var(--text-dim); margin: .35rem 0 0; max-width: 75ch; }
 
 .dash-grafico { position: relative; padding: .5rem 1rem 1rem; }
+
+/* IL GRAFICO SUL TELEFONO.
+   Schiacciato in 340 pixel diventa illeggibile: dodici mesi e nove punti non
+   ci stanno. Sotto i 700 pixel il disegno tiene la sua larghezza e la scheda
+   si scorre di lato, come una tabella; girando il telefono ci sta intero. */
+@media (max-width: 700px) {
+  .dash-grafico { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  /* width:auto su un SVG con viewBox vuol dire «quanto il contenitore», non
+     «quanto il disegno»: serve il minimo, altrimenti si schiaccia lo stesso. */
+  .dash-grafico svg { min-width: 640px; }
+  .dash-scorri { font-size: .82rem; color: var(--text-dim); margin: 0 1rem .2rem; }
+}
+.dash-scorri { display: none; }
+@media (max-width: 700px) { .dash-scorri { display: block; } }
 .dash-grafico svg { width: 100%; height: auto; display: block; overflow: visible; }
 
 .serie-linea { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
@@ -850,7 +870,7 @@ td.oltre { font-weight: 800; }
   padding: .7rem 1.1rem; font-size: .86rem; color: var(--text-dim); max-width: none;
 }
 /* di fianco al testo la mappa segue la lettura invece di scorrere via */
-.luoghi .mappa { position: sticky; top: calc(var(--altezza-testata) + 24px); }
+.luoghi .mappa { position: sticky; top: var(--salto-ancora); }
 @media (max-width: 980px) {
   .luoghi { grid-template-columns: 1fr; }
   .luoghi .mappa { position: static; order: -1; }
@@ -1241,7 +1261,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 
 /* la metodologia: testo a sinistra, la rete internazionale a destra */
 .metodo-griglia { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
-.fww-stretto { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.8rem 1.9rem; position: sticky; top: calc(var(--altezza-testata) + 24px); }
+.fww-stretto { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.8rem 1.9rem; position: sticky; top: var(--salto-ancora); }
 .fww-stretto .fww-qr { justify-self: stretch; }
 .fww-stretto h3 { font-size: 1.45rem; }
 @media (max-width: 980px) {
@@ -1396,7 +1416,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 /* La barra dei capitoli resta discreta — non deve competere con la testata —
    ma si stacca dal fondo con la riga verde del resto del sito. */
 .sottomenu {
-  position: sticky; top: calc(var(--altezza-testata) + 2px); z-index: 40;
+  position: sticky; top: calc(var(--altezza-barra) + 2px); z-index: 40;
   background: var(--cream-card); border-bottom: 2px solid var(--lime-dark);
   box-shadow: 0 3px 10px rgba(26, 51, 64, .08);
 }
@@ -1415,9 +1435,12 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
 }
 .sottomenu a:hover { color: var(--verde-testo); border-bottom-color: var(--lime-dark); }
 .sottomenu a[aria-current] { color: var(--verde-testo); border-bottom-color: var(--lime-dark); }
-.sottomenu + .sezione { scroll-margin-top: calc(var(--altezza-testata) + 58px); }
-.sottomenu ~ * [id] { scroll-margin-top: calc(var(--altezza-testata) + 64px); }
-#dati-fissi, #dati-gommone, #report, #hotspot { scroll-margin-top: calc(var(--altezza-testata) + 64px); }
+.sottomenu + .sezione { scroll-margin-top: var(--salto-ancora); }
+/* Le ancore della campagna: sia le sezioni stesse sia i pezzi dentro di
+   esse. Prima qui c'era solo il secondo caso, e i titoli delle sezioni
+   senza un nome nell'elenco qui sotto finivano sotto la barra. */
+.sottomenu ~ [id], .sottomenu ~ * [id] { scroll-margin-top: var(--salto-ancora); }
+
 
 
 @media (max-width: 760px) {
@@ -1441,7 +1464,7 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    una volta sola, invece di un margine scritto su ognuno. */
 .testo-lato .spalla {
   display: grid; gap: var(--stacco-blocco); align-content: start;
-  position: sticky; top: calc(var(--altezza-testata) + 32px);
+  position: sticky; top: var(--salto-ancora);
 }
 .testo-lato figure {
   margin: 0; background: var(--cream-card); border: 1px solid var(--border);

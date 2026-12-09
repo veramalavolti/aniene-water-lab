@@ -92,31 +92,20 @@
   </div>
 </section>
 
-<section class="sezione-scura" id="contratto-di-fiume">
+<section class="sezione" id="obiettivi">
   <div class="contenitore">
-    {{ parti.testa(c.contratto.titolo) }}
-    {{ parti.foto_larga(c.contratto.foto, c.contratto.foto_descrizione) }}
-    <div class="affiancate">
-      <div>
-        <h3 class="sotto-titolo" style="color:var(--lime)">{{ c.contratto.cosa_e.titolo }}</h3>
-        {{ parti.paragrafi(c.contratto.cosa_e.paragrafi) }}
-      </div>
-      <div>
-        <h3 class="sotto-titolo" style="color:var(--lime)">{{ c.contratto.aniene.titolo }}</h3>
-        {{ parti.paragrafi(c.contratto.aniene.paragrafi) }}
+    <div class="obiettivi">
+      <h2 class="titolo-sezione">{{ c.obiettivi.titolo }}</h2>
+      <p class="occhiello-testo">{{ c.obiettivi.intro|t }}</p>
+      <div class="obiettivi-griglia">
+        {% for v in c.obiettivi.voci %}
+        <div>
+          <b>{{ '%02d'|format(loop.index) }}</b>
+          <p>{{ v|t }}</p>
+        </div>
+        {% endfor %}
       </div>
     </div>
-    <div class="numeri">
-      {% for n in c.contratto.aniene.numeri %}
-      <div>
-        <div class="numero-valore">{{ n.valore }}</div>
-        <div class="numero-etichetta">{{ n.etichetta }}</div>
-      </div>
-      {% endfor %}
-    </div>
-    <p class="bottoni">
-      <a class="bottone" href="{{ c.contratto.aniene.link }}" rel="noopener">{{ c.contratto.aniene.link_testo }} ↗</a>
-    </p>
   </div>
 </section>
 
@@ -179,20 +168,31 @@
   </div>
 </section>
 
-<section class="sezione" id="obiettivi">
+<section class="sezione-scura" id="contratto-di-fiume">
   <div class="contenitore">
-    <div class="obiettivi">
-      <h2 class="titolo-sezione">{{ c.obiettivi.titolo }}</h2>
-      <p class="occhiello-testo">{{ c.obiettivi.intro|t }}</p>
-      <div class="obiettivi-griglia">
-        {% for v in c.obiettivi.voci %}
-        <div>
-          <b>{{ '%02d'|format(loop.index) }}</b>
-          <p>{{ v|t }}</p>
-        </div>
-        {% endfor %}
+    {{ parti.testa(c.contratto.titolo) }}
+    {{ parti.foto_larga(c.contratto.foto, c.contratto.foto_descrizione) }}
+    <div class="affiancate">
+      <div>
+        <h3 class="sotto-titolo" style="color:var(--lime)">{{ c.contratto.cosa_e.titolo }}</h3>
+        {{ parti.paragrafi(c.contratto.cosa_e.paragrafi) }}
+      </div>
+      <div>
+        <h3 class="sotto-titolo" style="color:var(--lime)">{{ c.contratto.aniene.titolo }}</h3>
+        {{ parti.paragrafi(c.contratto.aniene.paragrafi) }}
       </div>
     </div>
+    <div class="numeri">
+      {% for n in c.contratto.aniene.numeri %}
+      <div>
+        <div class="numero-valore">{{ n.valore }}</div>
+        <div class="numero-etichetta">{{ n.etichetta }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="bottoni">
+      <a class="bottone" href="{{ c.contratto.aniene.link }}" rel="noopener">{{ c.contratto.aniene.link_testo }} ↗</a>
+    </p>
   </div>
 </section>
 

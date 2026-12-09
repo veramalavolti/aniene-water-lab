@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=85cd1c55">
+  <link rel="stylesheet" href="assets/css/sito.css?v=16349393">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -270,7 +270,6 @@
         <dd>Valori molto superiori a quelli tipici, per esempio oltre 1.500 µS/cm, possono verificarsi in aree con intensa attività antropica o forti fenomeni di evaporazione e indicare inquinamento da scarichi urbani, industriali o agricoli, oppure l&#39;aggiunta di sali derivanti da attività umane, come fertilizzanti e scarichi di depuratori.</dd>
       </dl>
       <p class="scheda-soglie">
-        <span class="pastiglia soglia-attenzione">800 µS/cm</span>
         <span class="pastiglia soglia-attenzione">1.000 µS/cm</span>
         <span class="pastiglia soglia-limite">1.500 µS/cm</span>
       </p>
@@ -771,6 +770,35 @@
       if (meta) meta.scrollIntoView();
     }, 450);
   });
+})();
+
+/* QUANTO È ALTA DAVVERO LA BARRA IN ALTO.
+
+   La barra resta appiccicata in cima, e sotto certe larghezze il menu va a
+   capo e la barra cresce: dal telefono arrivava a 127 pixel invece dei 112
+   scritti nel foglio di stile, e quando si saltava a una sezione il titolo
+   finiva nascosto proprio sotto di essa. Invece di indovinare l'altezza per
+   ogni larghezza, qui la si misura — barra più, dove c'è, la riga delle
+   sezioni della campagna — e si scrive in due variabili che il foglio di
+   stile usa per le ancore e per le cose appiccicate.
+
+   L'altezza minima della barra resta --altezza-testata, che non si tocca:
+   riscriverla qui farebbe crescere la barra a ogni misura. */
+(function () {
+  var radice = document.documentElement;
+  function misura() {
+    var barra = document.querySelector('.testata');
+    if (!barra) return;
+    var alta = Math.round(barra.getBoundingClientRect().height);
+    var sotto = document.querySelector('.sottomenu');
+    var altaSotto = sotto ? Math.round(sotto.getBoundingClientRect().height) : 0;
+    radice.style.setProperty('--altezza-barra', alta + 'px');
+    radice.style.setProperty('--salto-ancora', (alta + altaSotto + 20) + 'px');
+  }
+  misura();
+  window.addEventListener('load', misura);
+  window.addEventListener('resize', misura);
+  window.addEventListener('orientationchange', misura);
 })();
 </script>
 
