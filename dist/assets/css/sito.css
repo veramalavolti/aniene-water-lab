@@ -234,7 +234,11 @@ a:hover { color: var(--verde-testo); }
 }
 .hero-compatto { padding-block: 2.4rem; }
 .hero-compatto .hero-griglia { grid-template-columns: 1fr; gap: 0; }
-.hero-compatto h1 { max-width: 20ch; }
+/* Il titolo non si stira per tutta la pagina, ma 20 caratteri erano pochi:
+   «Incontri e collaborazioni» ne chiede 23 e andava a capo lasciando mezza
+   riga vuota di fianco. Con 24 ci sta su una riga sola fin sotto i 600 px,
+   e più stretto di così va a capo per forza, com'è giusto. */
+.hero-compatto h1 { max-width: 24ch; }
 .hero-compatto p { max-width: 70ch; }
 
 /* La fascia fotografica dentro l'intestazione. Le proporzioni seguono quelle
