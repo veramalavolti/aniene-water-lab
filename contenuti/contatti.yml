@@ -6,21 +6,21 @@ sottotitolo: >-
   Gli aggiornamenti sullo stato del fiume, il modo per **segnalarci quello che
   vedi** lungo le sponde e la rete di realtà che rende possibile il
   monitoraggio.
-foto_copertina: foto/fiume-subiaco.jpg
+foto_copertina: foto/cascata-aniene.jpg
 foto_copertina_descrizione: >-
-  L'Aniene nel tratto alto, a Subiaco.
+  Una cascata dell'Aniene fra le rocce e la vegetazione.
 
 # La fascia larga che apre la pagina, fra il titolo e la riga che lo spiega,
 # come nella pagina della citizen science. La didascalia è il testo
 # alternativo dell'immagine: deve dire quello che nella fotografia si vede.
 foto_apertura:
-  file: foto/fiume-subiaco.jpg
-  # Il centro esatto, invece del 58% di solito: così la fascia tiene insieme
-  # le due rive e l'acqua in mezzo.
-  posizione: 50%
+  file: foto/cascata-aniene.jpg
+  # Un po' sotto il centro: lì la cascata si apre a ventaglio e riempie tutta
+  # la fascia, invece di mostrarne solo il salto di sopra tagliato a metà.
+  posizione: 55%
   descrizione: >-
-    L'Aniene a Subiaco: l'acqua corre fra le due rive verdi, nel tratto alto
-    del fiume.
+    Una cascata dell'Aniene: l'acqua scende a ventaglio sulla roccia, fra la
+    vegetazione delle due sponde.
 
 # ------------------------------------------------------------- il bollettino
 
