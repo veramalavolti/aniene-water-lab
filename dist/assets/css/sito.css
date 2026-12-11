@@ -227,7 +227,25 @@ a:hover { color: var(--verde-testo); }
 
 /* --------------------------------------------------------------------- hero */
 
-.hero { background: var(--teal); color: var(--text-inv); padding-block: 2.6rem 2rem; }
+/* LA BANDA SCURA È ALTA UGUALE SU TUTTE LE PAGINE.
+   Prima ogni intestazione era alta quanto il suo contenuto: dove c'era la
+   fascia fotografica la banda scendeva molto, dove c'erano solo il titolo e
+   una riga restava un filo. Qui si fissa un'altezza minima — quella della
+   banda con la fotografia — e il contenuto sta in mezzo. Le pagine con meno
+   testo restano con dello spazio vuoto: lo riempiremo. Le poche che hanno
+   più contenuto di così continuano a crescere, perché tagliarle vorrebbe
+   dire nascondere quello che dicono. */
+/* L'altezza di riferimento è quella della banda con la fotografia: lo spazio
+   fisso sopra e sotto, più l'immagine, che segue la larghezza della finestra
+   con la stessa regola della fascia. Così la misura minima cresce e cala
+   insieme a lei, invece di restare indietro sugli schermi larghi. */
+:root { --altezza-banda: calc(236px + clamp(170px, 19vw, 260px)); }
+
+.hero {
+  background: var(--teal); color: var(--text-inv); padding-block: 2.6rem 2rem;
+  min-height: var(--altezza-banda);
+  display: flex; flex-direction: column; justify-content: center;
+}
 .hero-griglia {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 3rem; align-items: stretch;
