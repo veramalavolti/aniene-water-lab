@@ -169,6 +169,48 @@
     return this.dati.stazioni.filter(function (s) { return !spente[s.id]; });
   };
 
+  /* L'AVVISO CHE SI LEGGE MEGLIO DA COMPUTER.
+
+     Prima era una riga di testo sopra il grafico: in mezzo al resto non si
+     leggeva. Ora è un riquadro che compare in basso sullo schermo quando la
+     dashboard entra in vista, e si chiude con la ×. Ogni dashboard ha il suo:
+     chiuderne uno non chiude l'altro. Da computer non compare mai — lì il
+     grafico si vede intero. */
+  Dashboard.prototype.costruisciAvviso = function () {
+    var avviso = html('div', 'dash-avviso');
+    avviso.setAttribute('role', 'status');
+    avviso.appendChild(html('p', null,
+      'I grafici si leggono meglio da computer. Da qui puoi scorrerli di lato, '
+      + 'o girare il telefono, per vederli interi.'));
+
+    var chiudi = html('button', 'dash-avviso-chiudi', '×');
+    chiudi.type = 'button';
+    chiudi.setAttribute('aria-label', 'Chiudi l\u2019avviso');
+    avviso.appendChild(chiudi);
+    this.nodo.appendChild(avviso);
+
+    var chiuso = false;
+    chiudi.addEventListener('click', function () {
+      chiuso = true;
+      avviso.classList.remove('dash-avviso-su');
+    });
+
+    /* Compare solo mentre la sua dashboard è sotto gli occhi: altrimenti,
+       con due dashboard nella stessa pagina, i due riquadri si sovrapporrebbero. */
+    if (window.IntersectionObserver) {
+      var osservatore = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) {
+          if (chiuso) return;
+          avviso.classList.toggle('dash-avviso-su', v.isIntersecting);
+        });
+      }, { rootMargin: '-25% 0px -25% 0px' });
+      osservatore.observe(this.nodo);
+    } else {
+      avviso.classList.add('dash-avviso-su');
+    }
+    return avviso;
+  };
+
   Dashboard.prototype.costruisci = function () {
     var self = this;
     this.nodo.textContent = '';
@@ -278,9 +320,7 @@
 
     /* Una riga che compare solo sugli schermi stretti: lì il disegno è più
        largo dello schermo apposta, per restare leggibile, e va scorso. */
-    this.nodo.appendChild(html('p', 'dash-scorri',
-      '* I grafici si leggono meglio da computer. Da qui puoi scorrerli di lato, '
-      + 'o girare il telefono, per vederli interi.'));
+    this.avviso = this.costruisciAvviso();
 
     // area del grafico
     this.areaGrafico = html('div', 'dash-grafico');

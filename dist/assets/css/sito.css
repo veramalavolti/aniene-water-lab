@@ -727,10 +727,37 @@ footer li a { display: inline-block; padding-block: .35rem; }
   /* width:auto su un SVG con viewBox vuol dire «quanto il contenitore», non
      «quanto il disegno»: serve il minimo, altrimenti si schiaccia lo stesso. */
   .dash-grafico svg { min-width: 640px; }
-  .dash-scorri { font-size: .82rem; color: var(--text-dim); margin: 0 1rem .2rem; }
 }
-.dash-scorri { display: none; }
-@media (max-width: 700px) { .dash-scorri { display: block; } }
+
+/* L'AVVISO CHE I GRAFICI SI LEGGONO MEGLIO DA COMPUTER.
+   Da computer non esiste: lì il grafico si vede intero. Sul telefono è un
+   riquadro in basso sullo schermo, che compare quando la dashboard entra in
+   vista e si chiude con la ×. */
+.dash-avviso { display: none; }
+@media (max-width: 700px) {
+  .dash-avviso {
+    display: flex; align-items: flex-start; gap: .6rem;
+    position: fixed; left: .7rem; right: .7rem; bottom: .7rem; z-index: 80;
+    padding: .8rem .7rem .8rem .95rem;
+    background: var(--teal); color: var(--text-inv);
+    border: 2px solid var(--lime-border); border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(26, 51, 64, .28);
+    /* finché non compare non deve rubare i tocchi al grafico */
+    opacity: 0; visibility: hidden; transform: translateY(.6rem);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .dash-avviso.dash-avviso-su { opacity: 1; visibility: visible; transform: none; }
+  .dash-avviso p { margin: 0; font-size: .86rem; line-height: 1.4; }
+  .dash-avviso-chiudi {
+    flex: none; margin-left: auto; width: 2rem; height: 2rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: none; border: 0; border-radius: 50%; cursor: pointer;
+    color: var(--lime); font-size: 1.5rem; line-height: 1; padding: 0;
+  }
+  .dash-avviso-chiudi:hover, .dash-avviso-chiudi:focus-visible {
+    background: rgba(212, 236, 94, .16);
+  }
+}
 .dash-grafico svg { width: 100%; height: auto; display: block; overflow: visible; }
 
 .serie-linea { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
