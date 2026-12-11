@@ -37,14 +37,14 @@ menu:
         voce: 2023-2024
       - pagina: campagna-2025-2026
         voce: 2025-2026
+  # La pagina del bollettino e quella dei contatti sono separate: la prima
+  # è quello che pubblichiamo, la seconda chi fa il monitoraggio.
+  - pagina: bollettino
+    voce: Bollettino e segnalazioni
   # In alto la voce è corta — «Incontri» — perché l'intestazione non si
   # allunghi: il titolo per esteso resta sulla pagina.
   - pagina: incontri
     voce: Incontri
-  # La pagina del bollettino e quella dei contatti sono separate: la prima
-  # è quello che pubblichiamo, la seconda chi fa il monitoraggio.
-  - pagina: bollettino
-    voce: Bollettino
   - pagina: contatti
     voce: Contatti
 
