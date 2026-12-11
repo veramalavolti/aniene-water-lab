@@ -22,15 +22,12 @@ foto_copertina_descrizione: >-
 campagne:
   - anni: 2021 | 2022-2023
     nome: Walk Up Aniene e RomaUp
-    descrizione: Le prime mappature e cinque stazioni nel tratto urbano.
     pagina: campagna-2022-2023
   - anni: 2023-2024
     nome: Aniene WaterLab
-    descrizione: Nove stazioni da Subiaco al Tevere e le prime discese in gommone.
     pagina: campagna-2023-2024
   - anni: 2025-2026
     nome: Aniene WaterLab
-    descrizione: Punti fissi, immissioni campionate in gommone e macroinvertebrati.
     pagina: campagna-2025-2026
 
 # I numeri in evidenza sotto i riquadri.

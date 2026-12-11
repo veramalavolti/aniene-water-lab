@@ -361,7 +361,6 @@ main { padding-bottom: 4rem; }
   font-weight: 800; font-size: .78rem; text-transform: uppercase;
   letter-spacing: .07em; color: var(--teal); opacity: .75;
 }
-.campagna-desc { font-size: .88rem; line-height: 1.45; color: var(--teal); opacity: .85; }
 .campagna-vai {
   margin-top: .55rem; font-size: .88rem; font-weight: 800; color: var(--teal);
   display: inline-flex; align-items: center; gap: .35rem;
