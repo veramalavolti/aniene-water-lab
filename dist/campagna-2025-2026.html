@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=2647a701">
+  <link rel="stylesheet" href="assets/css/sito.css?v=647396bd">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -886,8 +886,11 @@
     var barra = document.querySelector('.testata');
     if (!barra) return;
     var alta = Math.round(barra.getBoundingClientRect().height);
+    /* la barra delle sezioni conta solo quando resta appiccicata in alto:
+       sul telefono scorre via con la pagina e non copre niente */
     var sotto = document.querySelector('.sottomenu');
-    var altaSotto = sotto ? Math.round(sotto.getBoundingClientRect().height) : 0;
+    var appiccicata = sotto && getComputedStyle(sotto).position === 'sticky';
+    var altaSotto = appiccicata ? Math.round(sotto.getBoundingClientRect().height) : 0;
     radice.style.setProperty('--altezza-barra', alta + 'px');
     radice.style.setProperty('--salto-ancora', (alta + altaSotto + 20) + 'px');
   }
@@ -898,7 +901,7 @@
 })();
 </script>
 
-<script src="assets/js/dashboard.js?v=214aca50" defer></script>
+<script src="assets/js/dashboard.js?v=1ca51b5f" defer></script>
 <script>
 /* Segna nella barra la sezione che si sta leggendo. Le due metà della pagina
    sono fatte di più sezioni ciascuna, quindi non basta osservare un solo

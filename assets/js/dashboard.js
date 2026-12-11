@@ -279,7 +279,8 @@
     /* Una riga che compare solo sugli schermi stretti: lì il disegno è più
        largo dello schermo apposta, per restare leggibile, e va scorso. */
     this.nodo.appendChild(html('p', 'dash-scorri',
-      'Scorri il grafico di lato, o gira il telefono, per vederlo intero.'));
+      '* I grafici si leggono meglio da computer. Da qui puoi scorrerli di lato, '
+      + 'o girare il telefono, per vederli interi.'));
 
     // area del grafico
     this.areaGrafico = html('div', 'dash-grafico');

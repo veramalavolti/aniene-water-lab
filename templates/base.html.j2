@@ -216,8 +216,11 @@
     var barra = document.querySelector('.testata');
     if (!barra) return;
     var alta = Math.round(barra.getBoundingClientRect().height);
+    /* la barra delle sezioni conta solo quando resta appiccicata in alto:
+       sul telefono scorre via con la pagina e non copre niente */
     var sotto = document.querySelector('.sottomenu');
-    var altaSotto = sotto ? Math.round(sotto.getBoundingClientRect().height) : 0;
+    var appiccicata = sotto && getComputedStyle(sotto).position === 'sticky';
+    var altaSotto = appiccicata ? Math.round(sotto.getBoundingClientRect().height) : 0;
     radice.style.setProperty('--altezza-barra', alta + 'px');
     radice.style.setProperty('--salto-ancora', (alta + altaSotto + 20) + 'px');
   }

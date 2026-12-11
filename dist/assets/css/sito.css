@@ -1950,8 +1950,8 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    riga scorre, non si allunga — e le campagne tornano voci in fila. Il
    «display: contents» fa sparire il contenitore lasciando i figli nella
    riga, senza riscrivere il codice della pagina. */
-@media (max-width: 1100px) {
-  /* Sotto i 1100 pixel niente tendina: le tre campagne tornano voci in fila
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* Fra i 761 e i 1100 pixel niente tendina: le tre campagne tornano voci in fila
      dentro la riga che scorre. Il pannello smette di essere un riquadro
      sospeso e diventa un pezzo della riga, con le stesse distanze. */
   .menu-apri { display: none; }
@@ -1978,3 +1978,32 @@ a.rete-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); b
    componente su cui viene messa, e in CSS a parità di peso vince l'ultima. */
 .stacco { margin-top: var(--stacco-blocco); }
 .senza-coda { margin-bottom: 0; }
+
+/* ====================================================== il menù sul telefono
+
+   Sotto i 760 pixel la riga del menù non scorre più di lato: scorrendo, le
+   campagne restavano fuori dallo schermo a destra e al loro posto si vedeva
+   solo un vuoto. Qui le voci vanno a capo, e le campagne tornano una tendina
+   che si apre con un tocco — una voce sola al posto di tre. */
+@media (max-width: 760px) {
+  .menu ul {
+    flex-wrap: wrap; overflow-x: visible;
+    gap: .35rem 1.15rem; padding-bottom: 0;
+  }
+  .menu a, .menu-apri { font-size: .92rem; padding-block: .5rem; }
+  /* Il pannello prende tutta la larghezza del menù e si apre sotto la riga.
+     Ancorato alla voce usciva dallo schermo a destra, e la pagina scorreva
+     di lato per inseguirlo. */
+  .menu { position: relative; }
+  .menu-gruppo { position: static; }
+  .menu .menu-tendina {
+    left: 0; right: 0; top: calc(100% + .4rem);
+    min-width: 0; max-width: none;
+  }
+
+  /* La barra delle sezioni non sta più appiccicata in alto: con il menù su
+     due righe le due barre insieme si mangiavano un quarto dello schermo.
+     Scorre via con la pagina, e le voci vanno a capo invece di sparire. */
+  .sottomenu { position: static; }
+  .sottomenu-interno { flex-wrap: wrap; overflow-x: visible; gap: .2rem 1.1rem; }
+}
