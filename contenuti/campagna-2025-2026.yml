@@ -8,9 +8,15 @@ sottotitolo: >-
   La rete di monitoraggio partecipato lavora su due fronti: i punti fissi
   campionati ogni mese da terra e le discese in gommone, che raggiungono gli
   scarichi e le immissioni nel fiume.
-foto_copertina: foto/gommone-sul-fiume.jpg
+foto_copertina: foto/provetta-campionamento.jpg
 foto_copertina_descrizione: >-
-  Una delle discese in gommone lungo il basso corso dell'Aniene, 2026.
+  Una provetta passata di mano durante un campionamento sulla riva.
+
+foto_apertura:
+  file: foto/provetta-campionamento.jpg
+  descrizione: >-
+    Una provetta passata di mano durante un campionamento sulla riva.
+  posizione: 50%
 
 introduzione:
   paragrafi:

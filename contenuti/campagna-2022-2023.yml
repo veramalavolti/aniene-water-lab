@@ -5,8 +5,15 @@ titolo: Campagna 2021 e 2022-2023
 sottotitolo: >-
   Dalle passeggiate di Walk Up Aniene alle cinque stazioni fisse di RomaUp, nel
   tratto urbano del fiume.
-foto_copertina: foto/fiume-sotto-il-ponte.jpg
-foto_copertina_descrizione: L'Aniene nel tratto urbano, all'interno della Riserva.
+foto_copertina: foto/phmetro-secchio-fascia.jpg
+foto_copertina_descrizione: >-
+  Il pHmetro immerso nel secchio del campione, durante un'analisi sul campo.
+
+foto_apertura:
+  file: foto/phmetro-secchio-fascia.jpg
+  descrizione: >-
+    Il pHmetro immerso nel secchio del campione, durante un'analisi sul campo.
+  posizione: 25%
 
 walkup:
   titolo: Walk Up Aniene (2021)

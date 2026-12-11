@@ -7,9 +7,17 @@ titolo: Contatti e ringraziamenti
 sottotitolo: >-
   Le realtà, le scuole e le persone che rendono possibile il monitoraggio
   partecipato dell'Aniene, e **chi contattare** per prenderne parte.
-foto_copertina: foto/cascata-aniene.jpg
+foto_copertina: foto/gruppo-parco.jpg
 foto_copertina_descrizione: >-
-  Una cascata dell'Aniene fra le rocce e la vegetazione.
+  Il gruppo di monitoraggio riunito attorno al kit di analisi, lungo il fiume.
+
+# La fascia fotografica sotto il titolo. «posizione» dice quale striscia
+# dell'immagine tenere: 0% è il bordo di sopra, 100% quello di sotto.
+foto_apertura:
+  file: foto/gruppo-parco.jpg
+  descrizione: >-
+    Il gruppo di monitoraggio riunito attorno al kit di analisi, lungo il fiume.
+  posizione: 42%
 
 # ------------------------------------------- la rete (ultima sezione: grazie)
 

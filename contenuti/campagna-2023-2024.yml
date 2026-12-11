@@ -5,9 +5,15 @@ titolo: Campagna 2023-2024
 sottotitolo: >-
   Aniene WaterLab esce dalla città: nove stazioni da Subiaco al Tevere, undici
   mesi di campionamenti e tre discese in gommone.
-foto_copertina: foto/studenti-fiume.jpg
+foto_copertina: foto/scheda-nitrati.jpg
 foto_copertina_descrizione: >-
-  Studentesse e studenti lungo l'Aniene durante un campionamento.
+  La scheda colorimetrica dei nitrati, con la provetta accostata alla scala.
+
+foto_apertura:
+  file: foto/scheda-nitrati.jpg
+  descrizione: >-
+    La scheda colorimetrica dei nitrati, con la provetta accostata alla scala.
+  posizione: 30%
 
 introduzione:
   paragrafi:
