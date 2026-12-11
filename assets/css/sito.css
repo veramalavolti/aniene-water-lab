@@ -149,12 +149,13 @@ a:hover { color: var(--verde-testo); }
 .marchio { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: inherit; }
 /* il marchio è largo tre volte la sua altezza */
 .marchio-segno { width: 66px; height: 22px; flex: none; }
-.marchio-testo { display: flex; flex-direction: column; gap: .15rem; }
+/* Una riga sola, che non si spezza: senza il sottotitolo sotto, il nome
+   restava stretto e andava a capo in «ANIENE / WATER LAB». */
+.marchio-testo { display: flex; align-items: center; flex: none; white-space: nowrap; }
 .marchio-nome {
   font-family: var(--font-display); font-size: 1.65rem; font-weight: 900;
   text-transform: uppercase; letter-spacing: .02em; line-height: 1;
 }
-.marchio-claim { font-size: .8rem; color: var(--text-inv-dim); letter-spacing: .04em; }
 .menu { min-width: 0; }
 .menu ul {
   display: flex; gap: 1.9rem; list-style: none; margin: 0; padding: 0;
@@ -221,7 +222,6 @@ a:hover { color: var(--verde-testo); }
   :root { --altezza-testata: 112px; }
   .marchio-segno { width: 54px; height: 18px; }
   .marchio-nome { font-size: 1.4rem; }
-  .marchio-claim { font-size: .74rem; }
   .menu a { font-size: .95rem; }
 }
 
