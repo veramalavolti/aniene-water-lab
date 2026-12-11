@@ -1,0 +1,123 @@
+{% extends "base.html.j2" %}
+{% import "parti.html.j2" as parti %}
+
+{% block contenuto %}
+
+{{ parti.hero(c, compatto=true, banda=c.foto_apertura) }}
+
+{# ------------------------------------------------------------ il bollettino #}
+
+<section class="sezione" id="bollettino">
+  <div class="contenitore">
+    {{ parti.testa(c.bollettino.titolo) }}
+    {# Questa apertura è più lunga delle altre — spiega com'è fatto il
+       bollettino, sezione per sezione — e sta su tutta la larghezza della
+       pagina invece che nella colonna di lettura. #}
+    <p class="occhiello-testo occhiello-largo">{{ c.bollettino.intro|t }}</p>
+
+    <article class="articolo-evidenza">
+      <div class="testo">
+        <span class="occhiello">{{ c.bollettino.in_evidenza.occhiello }}</span>
+        <h3>{{ c.bollettino.in_evidenza.titolo }}</h3>
+        <p class="articolo-firma">di {{ c.bollettino.in_evidenza.autore }}</p>
+        <p class="articolo-sommario">{{ c.bollettino.in_evidenza.sommario|t }}</p>
+        {{ parti.paragrafi(c.bollettino.in_evidenza.paragrafi) }}
+        <p class="bottoni senza-coda">
+          <a class="bottone" href="{{ c.bollettino.in_evidenza.link }}" rel="noopener">
+            {{ c.bollettino.in_evidenza.link_testo }} ↗</a>
+        </p>
+      </div>
+      <figure>
+        <img src="assets/img/{{ c.bollettino.in_evidenza.foto }}"
+             alt="{{ c.bollettino.in_evidenza.foto_descrizione }}" loading="lazy" width="1200" height="900">
+      </figure>
+    </article>
+
+    <div class="newsletter">
+      <div>
+        <h3>{{ c.bollettino.newsletter.titolo }}</h3>
+        <p>{{ c.bollettino.newsletter.testo|t }}</p>
+      </div>
+      {# Finché l'iscrizione non è pronta il bottone non porta da nessuna
+         parte: resta al suo posto, spento, invece di promettere una pagina
+         che non c'è. Quando arriva l'indirizzo basta rimettere «link». #}
+      {% if c.bollettino.newsletter.get('link') %}
+      <a class="bottone" href="{{ c.bollettino.newsletter.link }}" rel="noopener">
+        {{ c.bollettino.newsletter.link_testo }} ↗</a>
+      {% else %}
+      <button class="bottone bottone-spento" type="button" disabled>
+        {{ c.bollettino.newsletter.link_testo }}</button>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ----------------------------------------------------------- segnalazioni #}
+
+<section class="sezione sezione-chiara" id="segnalazioni">
+  <div class="contenitore">
+    {{ parti.testa(c.segnalazioni.titolo, c.segnalazioni.intro) }}
+    <div class="cs-griglia">
+      <form class="modulo" id="modulo-segnalazione" data-destinatario="{{ c.segnalazioni.email }}">
+        <label>
+          <span>{{ c.segnalazioni.campi.nome }}</span>
+          <input type="text" name="nome" autocomplete="name" required>
+        </label>
+        <label>
+          <span>{{ c.segnalazioni.campi.email }}</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>{{ c.segnalazioni.campi.luogo }}</span>
+          <input type="text" name="luogo" placeholder="Per esempio: Ponte Mammolo, sponda destra">
+        </label>
+        <label>
+          <span>{{ c.segnalazioni.campi.messaggio }}</span>
+          <textarea name="messaggio" required></textarea>
+        </label>
+        <div class="bottoni">
+          <button class="bottone" type="submit">{{ c.segnalazioni.campi.invia }}</button>
+        </div>
+        <p style="font-size:.88rem;color:var(--text-dim);margin:0">{{ c.segnalazioni.nota|t }}</p>
+      </form>
+      <div class="riquadro">
+        <h3>{{ c.segnalazioni.consigli.titolo }}</h3>
+        <ul class="elenco-spunte">
+          {% for v in c.segnalazioni.consigli.voci %}
+          <li>{{ v|t }}</li>
+          {% endfor %}
+        </ul>
+        {# Chi arriva qui dopo aver visto qualcosa di brutto deve sapere subito
+           che questo non è un numero di emergenza. #}
+        <p class="avvertenza">{{ c.segnalazioni.consigli.avvertenza|t }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block script %}
+<script>
+/* Il modulo prepara una email già compilata: il sito è statico e non invia
+   nulla da solo, così non servono servizi esterni né dati conservati altrove. */
+(function () {
+  var modulo = document.getElementById('modulo-segnalazione');
+  if (!modulo) return;
+  modulo.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(modulo);
+    var corpo = [
+      'Nome: ' + (d.get('nome') || ''),
+      'Email: ' + (d.get('email') || ''),
+      'Luogo: ' + (d.get('luogo') || ''),
+      '',
+      d.get('messaggio') || ''
+    ].join('\n');
+    window.location.href = 'mailto:' + modulo.dataset.destinatario +
+      '?subject=' + encodeURIComponent('Segnalazione sul fiume Aniene') +
+      '&body=' + encodeURIComponent(corpo);
+  });
+})();
+</script>
+{% endblock %}

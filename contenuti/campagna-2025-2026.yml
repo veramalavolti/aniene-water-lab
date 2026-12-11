@@ -65,7 +65,7 @@ fissi:
     titolo: I risultati nei punti fissi
     dati: campagna-2025-2026
   sintesi:
-    titolo: In breve
+    titolo: Risultati aggregati
     spalla:
       titolo: I tre dati da ricordare
       voci:
@@ -262,7 +262,7 @@ gommone:
     titolo: I risultati delle campagne in gommone
     dati: campagna-2025-2026-gommone
   sintesi:
-    titolo: In breve
+    titolo: Risultati aggregati
     spalla:
       titolo: I tre dati da ricordare
       voci:

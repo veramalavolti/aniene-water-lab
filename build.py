@@ -43,6 +43,7 @@ PAGINE = [
     ("campagna-2023-2024", "campagna-2023-2024.html.j2", "campagna-2023-2024.yml"),
     ("campagna-2025-2026", "campagna-2025-2026.html.j2", "campagna-2025-2026.yml"),
     ("incontri", "incontri.html.j2", "incontri.yml"),
+    ("bollettino", "bollettino.html.j2", "bollettino.yml"),
     ("contatti", "contatti.html.j2", "contatti.yml"),
 ]
 

@@ -41,8 +41,12 @@ menu:
   # allunghi: il titolo per esteso resta sulla pagina.
   - pagina: incontri
     voce: Incontri
+  # La pagina del bollettino e quella dei contatti sono separate: la prima
+  # è quello che pubblichiamo, la seconda chi fa il monitoraggio.
+  - pagina: bollettino
+    voce: Bollettino
   - pagina: contatti
-    voce: Contatti e bollettino
+    voce: Contatti
 
 pie_di_pagina:
   testo: >-
