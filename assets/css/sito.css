@@ -1215,6 +1215,41 @@ td.oltre { font-weight: 800; }
 .incontro + .incontro { margin-top: 2.4rem; }
 .incontro .galleria { margin-top: .9rem; }
 
+/* Un gruppo di appuntamenti dello stesso progetto. La testa dice una volta
+   sola di che cosa si tratta, e le schede stanno visibilmente dentro: la
+   fascia di fondo più calda e la riga verde a sinistra sono lì per far
+   vedere che i due incontri appartengono alla stessa cosa, invece di
+   ripetere il nome del progetto in ogni titolo. */
+.gruppo-incontri {
+  background: var(--cream-alt); border-left: 5px solid var(--lime);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  padding: 2rem 2.2rem 2.2rem;
+}
+.incontro + .gruppo-incontri, .gruppo-incontri + .incontro,
+.gruppo-incontri + .gruppo-incontri { margin-top: 2.4rem; }
+.gruppo-testa { max-width: 74ch; margin-bottom: 1.8rem; }
+.gruppo-testa .occhiello {
+  font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--l5); display: block; margin-bottom: .5rem;
+}
+.gruppo-testa h3 {
+  font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 900; text-transform: uppercase; color: var(--teal);
+  line-height: 1.02; margin-bottom: var(--sotto-blocco);
+}
+.gruppo-testa p:last-of-type { margin-bottom: 0; }
+/* dentro al gruppo i titoli delle schede scendono di un gradino */
+.gruppo-incontri .articolo-evidenza h4 {
+  font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 900; text-transform: uppercase; color: var(--teal);
+  line-height: 1.1; margin-bottom: var(--sotto-scheda);
+}
+.gruppo-incontri .incontro + .incontro { margin-top: 1.4rem; }
+
+@media (max-width: 600px) {
+  .gruppo-incontri { padding: 1.4rem 1.2rem 1.5rem; }
+}
+
 .newsletter {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.6rem 2rem; align-items: center;
   margin-top: 1.4rem; padding: 1.8rem 2.2rem; border-radius: var(--radius-lg);

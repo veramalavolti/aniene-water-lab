@@ -1,6 +1,34 @@
 {% extends "base.html.j2" %}
 {% import "parti.html.j2" as parti %}
 
+{# Una scheda per appuntamento. «livello» dice se il titolo è un h3 (un
+   incontro che sta per conto suo) o un h4 (un appuntamento dentro a un
+   gruppo, sotto al titolo del progetto). #}
+{% macro scheda(i, livello='h3') %}
+<div class="incontro">
+  <article class="articolo-evidenza">
+    <div class="testo">
+      <span class="occhiello">{{ i.quando }}</span>
+      <{{ livello }}>{{ i.titolo }}</{{ livello }}>
+      {{ parti.paragrafi(i.paragrafi) }}
+      {% if i.get('link') %}
+      <p class="bottoni senza-coda">
+        <a class="bottone" href="{{ i.link }}" rel="noopener">{{ i.link_testo }} ↗</a>
+      </p>
+      {% endif %}
+    </div>
+    <figure>
+      {% set d = dimensioni(i.foto) %}
+      <img src="assets/img/{{ i.foto }}" alt="{{ i.foto_descrizione|nudo }}"
+           loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
+    </figure>
+  </article>
+  {% if i.get('galleria') %}
+  {{ parti.galleria(i.galleria) }}
+  {% endif %}
+</div>
+{% endmacro %}
+
 {% block contenuto %}
 
 {{ parti.hero(c, compatto=true) }}
@@ -10,35 +38,36 @@
    Ogni appuntamento è una scheda come quella dell'articolo in evidenza del
    bollettino: la riga in alto dice quando e dove, poi il racconto e la
    fotografia di fianco. Quando ci sono altre fotografie, stanno in fila
-   subito sotto alla scheda, così restano legate al loro incontro. #}
+   subito sotto alla scheda, così restano legate al loro incontro.
+
+   Una voce con «gruppo» invece raccoglie più appuntamenti dello stesso
+   progetto: la testa racconta il progetto una volta sola, le schede stanno
+   dentro. #}
 
 <section class="sezione" id="campagna-2025-2026">
   <div class="contenitore">
     {{ parti.testa(c.campagna.titolo, c.campagna.intro) }}
 
     {% for i in c.campagna.incontri %}
-    <div class="incontro">
-      <article class="articolo-evidenza">
-        <div class="testo">
-          <span class="occhiello">{{ i.quando }}</span>
-          <h3>{{ i.titolo }}</h3>
-          {{ parti.paragrafi(i.paragrafi) }}
-          {% if i.get('link') %}
-          <p class="bottoni senza-coda">
-            <a class="bottone" href="{{ i.link }}" rel="noopener">{{ i.link_testo }} ↗</a>
-          </p>
-          {% endif %}
-        </div>
-        <figure>
-          {% set d = dimensioni(i.foto) %}
-          <img src="assets/img/{{ i.foto }}" alt="{{ i.foto_descrizione|nudo }}"
-               loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
-        </figure>
-      </article>
-      {% if i.get('galleria') %}
-      {{ parti.galleria(i.galleria) }}
-      {% endif %}
+    {% if i.get('gruppo') %}
+    <div class="gruppo-incontri">
+      <div class="gruppo-testa">
+        <span class="occhiello">{{ i.quando }}</span>
+        <h3>{{ i.gruppo }}</h3>
+        {{ parti.paragrafi(i.intro) }}
+        {% if i.get('link') %}
+        <p class="bottoni senza-coda">
+          <a class="bottone" href="{{ i.link }}" rel="noopener">{{ i.link_testo }} ↗</a>
+        </p>
+        {% endif %}
+      </div>
+      {% for s in i.incontri %}
+      {{ scheda(s, 'h4') }}
+      {% endfor %}
     </div>
+    {% else %}
+    {{ scheda(i) }}
+    {% endif %}
     {% endfor %}
   </div>
 </section>
