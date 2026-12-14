@@ -259,11 +259,17 @@
 
 {# I due codici da inquadrare, accanto al riquadro di FreshWater Watch.
    Stessa forma nella home e nella pagina sul metodo: si scrive una volta. #}
-{% macro qr_coppia(codici) %}
+{% macro qr_coppia(codici, logo=none, logo_descrizione='') %}
 <div class="qr-coppia">
   <p class="qr-titolo">Inquadra con la fotocamera</p>
   {% for q in codici %}
-  <div class="fww-qr">
+  <div class="fww-qr{% if logo and loop.first %} fww-qr-marchio{% endif %}">
+    {% if logo and loop.first %}
+    {% set dl = dimensioni(logo) %}
+    <span class="qr-marchio">
+      <img src="assets/img/{{ logo }}" alt="{{ logo_descrizione|nudo }}" loading="lazy"{% if dl[0] %} width="{{ dl[0] }}" height="{{ dl[1] }}"{% endif %}>
+    </span>
+    {% endif %}
     <img src="assets/img/{{ q.immagine }}" alt="{{ q.descrizione }}" width="180" height="180">
     <span class="qr-nome">{{ q.etichetta }}</span>
     <span class="qr-desc">{{ q.descrizione }}</span>

@@ -338,6 +338,10 @@ citizen_science_italia:
     - immagine: qr-citizen-science-italia.svg
       etichetta: Citizen Science Italia
       descrizione: Il sito dell'associazione nazionale di citizen science.
+  # Il marchio dell'associazione sopra al codice: si riconosce a colpo
+  # d'occhio, e il codice resta quello che serve per andarci.
+  logo: partner/citizen-science-italia.png
+  logo_descrizione: Il marchio di Citizen Science Italia.
 
 # La rete internazionale a cui mandiamo i dati raccolti sull'Aniene.
 fresh_water_watch:

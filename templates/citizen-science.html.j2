@@ -149,7 +149,9 @@
           <a class="bottone" href="{{ c.citizen_science_italia.link }}" rel="noopener">{{ c.citizen_science_italia.link_testo }} ↗</a>
         </p>
       </div>
-      {{ parti.qr_coppia(c.citizen_science_italia.qr) }}
+      {{ parti.qr_coppia(c.citizen_science_italia.qr,
+                   c.citizen_science_italia.logo,
+                   c.citizen_science_italia.logo_descrizione) }}
     </div>
   </div>
 </section>

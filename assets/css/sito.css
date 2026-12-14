@@ -1017,6 +1017,22 @@ td.oltre { font-weight: 800; }
 .fww-chiaro .qr-coppia { align-self: center; }
 .fww-chiaro :focus-visible { outline-color: var(--teal); box-shadow: 0 0 0 5px var(--lime-soft); }
 
+/* Il marchio dell'associazione in cima alla scheda del codice: si
+   riconosce prima ancora di leggere, e sotto la riga resta il codice con
+   il suo nome. La riga sottile tiene separate le due cose. */
+.fww-qr-marchio { padding-top: 1.2rem; }
+.fww-qr-marchio .qr-marchio {
+  grid-column: 1 / -1; display: flex; justify-content: center;
+  padding-bottom: 1.05rem; margin-bottom: 1.05rem;
+  border-bottom: 1px solid var(--border);
+}
+.fww-qr .qr-marchio img {
+  width: auto; height: 44px; max-width: 100%;
+  grid-row: auto; align-self: auto;
+}
+/* il codice scende di una riga, perché la prima ora è del marchio */
+.fww-qr-marchio > img { grid-row: 2 / span 2; }
+
 @media (max-width: 860px) {
   .fww { grid-template-columns: 1fr; gap: 1.6rem; padding: 1.6rem 1.4rem; }
   .fww-qr { justify-self: stretch; }
