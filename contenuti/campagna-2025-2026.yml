@@ -8,6 +8,9 @@ sottotitolo: >-
   La rete di monitoraggio partecipato lavora su due fronti: i punti fissi
   campionati ogni mese da terra e le discese in gommone, che raggiungono gli
   scarichi e le immissioni nel fiume.
+# La riga resta come descrizione della pagina, ma non si vede:
+# al suo posto la fascia fotografica cresce.
+sottotitolo_nascosto: true
 foto_copertina: foto/provetta-campionamento.jpg
 foto_copertina_descrizione: >-
   Una provetta passata di mano durante un campionamento sulla riva.

@@ -3,7 +3,12 @@
    filtro |t lo trasforma in <strong> e rende innocuo tutto il resto. #}
 
 {% macro hero(c, compatto=false, banda=none) %}
-<section class="hero{% if compatto %} hero-compatto{% endif %}">
+{# «sottotitolo_nascosto» toglie dalla pagina la riga che spiega il titolo,
+   senza cancellarla dal contenuto: resta la descrizione della pagina per i
+   motori di ricerca e per le anteprime quando il link viene condiviso.
+   Quando sparisce, la fotografia prende il posto che si libera. #}
+{% set mostra_sottotitolo = not c.get('sottotitolo_nascosto') %}
+<section class="hero{% if compatto %} hero-compatto{% endif %}{% if banda and not mostra_sottotitolo %} hero-pieno{% endif %}">
   <div class="contenitore hero-griglia">
     <div>
       <h1>{{ c.titolo }}</h1>
@@ -21,7 +26,9 @@
              {% if banda.get('posizione') %}style="object-position: center {{ banda.posizione }}"{% endif %}>
       </figure>
       {% endif %}
+      {% if mostra_sottotitolo %}
       <p>{{ c.sottotitolo|t }}</p>
+      {% endif %}
     </div>
     {% if c.get('foto_copertina') and not compatto %}
     <figure>

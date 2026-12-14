@@ -285,9 +285,32 @@ a:hover { color: var(--verde-testo); }
   object-fit: cover; object-position: center 58%;
 }
 
+/* Senza la riga sotto il titolo resterebbe uno spazio scuro vuoto, perché
+   la banda ha comunque la sua altezza minima. Qui la fotografia se lo
+   prende: cresce fino a riempire quello che avanza, e la banda resta alta
+   quanto quelle delle altre pagine senza che nessuno debba contare i
+   pixel. */
+.hero-pieno { justify-content: stretch; }
+.hero-pieno > .contenitore { flex: 1 1 auto; }
+.hero-pieno .hero-griglia { align-items: stretch; }
+.hero-pieno .hero-griglia > div { display: flex; flex-direction: column; }
+/* L'immagine deve misurarsi sullo spazio che avanza, non sulle proprie
+   proporzioni: «height: 100%» dentro un contenitore che si adatta al
+   contenuto non vuol dire niente, e tornerebbe alta quanto il suo
+   rapporto 16:9. Come per la fotografia di copertina, l'altezza parte da
+   zero e cresce con «flex». */
+.hero-pieno .hero-banda {
+  display: flex; flex-direction: column;
+  flex: 1 1 auto; margin-bottom: 0; min-height: 0;
+}
+.hero-pieno .hero-banda img {
+  flex: 1 1 0; height: 0; min-height: clamp(170px, 19vw, 260px);
+}
+
 @media (max-width: 760px) {
   .hero .hero-banda { margin: 1.2rem 0; }
   .hero .hero-banda img { height: clamp(150px, 34vw, 200px); }
+  .hero-pieno .hero-banda img { height: 0; min-height: clamp(150px, 34vw, 200px); }
 }
 .hero h1 {
   font-size: var(--t-h1); font-weight: 900; text-transform: uppercase;
