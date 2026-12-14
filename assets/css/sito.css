@@ -998,6 +998,22 @@ td.oltre { font-weight: 800; }
   align-self: start; font-size: .82rem; line-height: 1.45;
   color: var(--text-dim); font-weight: 600;
 }
+/* La versione chiara dello stesso blocco. Di fila c'erano tre riquadri
+   scuri - Citizen Science Italia, FreshWater Watch e i suoi passi - subito
+   dopo due sezioni chiare: un muro. Qui il peso resta chiaro, e lo scuro
+   torna a segnare una cosa sola, la banca dati internazionale. */
+.fww-chiaro {
+  background: var(--cream-card); color: var(--text);
+  border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  --grassetto: var(--verde-testo);
+}
+.fww-chiaro h3 { color: var(--teal); }
+.fww-chiaro p { color: var(--text-dim); }
+.fww-chiaro .qr-titolo { color: var(--verde-testo); }
+/* il codice sta su un fondo appena più caldo della scheda, se no sparisce */
+.fww-chiaro .fww-qr { background: var(--cream); border: 1px solid var(--border); }
+.fww-chiaro :focus-visible { outline-color: var(--teal); box-shadow: 0 0 0 5px var(--lime-soft); }
+
 @media (max-width: 860px) {
   .fww { grid-template-columns: 1fr; gap: 1.6rem; padding: 1.6rem 1.4rem; }
   .fww-qr { justify-self: stretch; }
