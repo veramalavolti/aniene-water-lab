@@ -11,6 +11,15 @@ sottotitolo: >-
   lo **portiamo altrove e lo confrontiamo con chi fa lo stesso lavoro**, in
   Italia e in Europa. Questa pagina tiene il filo degli incontri, campagna per
   campagna.
+# La riga resta come descrizione della pagina, ma non si vede:
+# al suo posto la fascia fotografica cresce.
+sottotitolo_nascosto: true
+foto_apertura:
+  file: foto/mappa-aniene-roma-tivoli.jpg
+  descrizione: >-
+    Il bacino dell'Aniene visto dal satellite, da Roma a Tivoli e fino ai monti:
+    il territorio su cui si muove la rete del monitoraggio.
+  posizione: 50%
 foto_copertina: incontri/tulip-roma-sala.jpg
 foto_copertina_descrizione: >-
   La giornata di scambio del 9 maggio nella sede di A Sud a Roma.
