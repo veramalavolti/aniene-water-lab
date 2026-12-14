@@ -1012,6 +1012,9 @@ td.oltre { font-weight: 800; }
 .fww-chiaro .qr-titolo { color: var(--verde-testo); }
 /* il codice sta su un fondo appena più caldo della scheda, se no sparisce */
 .fww-chiaro .fww-qr { background: var(--cream); border: 1px solid var(--border); }
+/* il testo ora è più lungo del codice: il codice si mette in mezzo, così il
+   vuoto non resta tutto in fondo alla colonna di destra */
+.fww-chiaro .qr-coppia { align-self: center; }
 .fww-chiaro :focus-visible { outline-color: var(--teal); box-shadow: 0 0 0 5px var(--lime-soft); }
 
 @media (max-width: 860px) {
