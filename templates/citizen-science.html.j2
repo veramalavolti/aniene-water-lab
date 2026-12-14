@@ -136,6 +136,26 @@
   </div>
 </section>
 
+<section class="sezione" id="citizen-science-italia">
+  <div class="contenitore">
+    {# Stessa forma del blocco di FreshWater Watch — testo a sinistra, QR a
+       destra — perché sono due adesioni dello stesso tipo: una nazionale e
+       una internazionale. #}
+    <div class="fww-blocco">
+      <div class="fww">
+        <div>
+          <h3>{{ c.citizen_science_italia.titolo }}</h3>
+          {{ parti.paragrafi(c.citizen_science_italia.paragrafi) }}
+          <p class="bottoni senza-coda">
+            <a class="bottone" href="{{ c.citizen_science_italia.link }}" rel="noopener">{{ c.citizen_science_italia.link_testo }} ↗</a>
+          </p>
+        </div>
+        {{ parti.qr_coppia(c.citizen_science_italia.qr) }}
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sezione" id="fresh-water-watch">
   <div class="contenitore">
     {# Il riquadro e i tre passaggi sono la stessa cosa: che cos'è Fresh Water
