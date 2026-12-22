@@ -177,6 +177,29 @@
         {{ parti.qr_coppia(c.metodologia.fresh_water_watch.qr) }}
       </aside>
     </div>
+
+    {# Che cosa pesa sul fiume, subito dopo il modo in cui lo misuriamo: le
+       due cose si leggono di fila. Le fotografie stanno in fondo alla voce
+       che illustrano, così ogni immagine ha il suo perché. #}
+    <div class="pressioni" id="pressioni">
+      <h3>{{ c.pressioni.titolo }}</h3>
+      <div class="pressioni-griglia">
+        {% for v in c.pressioni.voci %}
+        <article>
+          <h4>{{ v.titolo }}</h4>
+          <p>{{ v.testo|t }}</p>
+          {% if v.get('foto') %}
+          {% set d = dimensioni(v.foto) %}
+          <figure>
+            <img src="assets/img/{{ v.foto }}" alt="{{ v.foto_descrizione|nudo }}"
+                 loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
+            <figcaption>{{ v.foto_descrizione }}</figcaption>
+          </figure>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>
 
