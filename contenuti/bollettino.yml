@@ -86,14 +86,18 @@ bollettino:
 # ------------------------------------------------------------- segnalazioni
 
 segnalazioni:
-  titolo: Raccontaci quello che vedi
+  titolo: Segnala quello che vedi
   intro: >-
-    Hai visto uno **scarico**, una **discarica**, una **moria di pesci** o
-    qualcosa che non torna lungo il fiume? Scrivici. Quello che ci mandi entra
-    nell'**archivio del monitoraggio civico**: lo leggiamo, lo teniamo accanto
-    ai dati delle campagne e, quando possiamo, andiamo a verificarlo durante
-    un'uscita. Serve a tenere memoria di come cambia l'Aniene, nel tempo e
-    punto per punto: **non è un canale di pronto intervento.**
+    Ogni segnalazione che invii viene presa in visione e arricchisce la rete di
+    monitoraggio partecipato di Aniene Water Lab. **Non riceverai una mail di
+    conferma personalizzata né un intervento immediato**: le segnalazioni
+    vengono raccolte, verificate e rielaborate in forma aggregata dalla rete,
+    come archivio storico e strumento di monitoraggio per riconoscere criticità
+    nuove, attivare la cooperazione tra cittadini e comunicare con le
+    istituzioni coinvolte. Il loro utilizzo è puramente informativo e **non
+    sostituiscono in alcun modo le segnalazioni o denunce alle autorità
+    competenti**, a cui rivolgerti in caso di urgenza. Ti invitiamo a
+    partecipare e a monitorare il territorio insieme a noi.
   email: segreteria@asud.net
   nota: >-
     Il modulo apre il tuo programma di posta con il messaggio già pronto: il

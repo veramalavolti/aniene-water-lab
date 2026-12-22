@@ -40,6 +40,19 @@
       </div>
       {% endfor %}
     </div>
+    {# Lo stesso riquadro scuro degli obiettivi, qui al passato: sta sotto ai
+       numeri perché è la loro lettura, non un elenco a parte. #}
+    <div class="obiettivi obiettivi-sotto-numeri" id="obiettivi-raggiunti">
+      <h2 class="titolo-sezione">{{ c.obiettivi_raggiunti.titolo }}</h2>
+      <div class="obiettivi-griglia obiettivi-griglia-cinque">
+        {% for v in c.obiettivi_raggiunti.voci %}
+        <div>
+          <b>{{ '%02d'|format(loop.index) }}</b>
+          <p>{{ v|t }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>
 

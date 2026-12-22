@@ -372,6 +372,9 @@ main { padding-bottom: 4rem; }
 .sezione-scura .titolo-sezione { color: var(--text-inv); }
 
 .occhiello-testo { font-size: 1.12rem; color: var(--text-dim); max-width: var(--larghezza-testo); margin-bottom: 2rem; }
+/* Dove il testo di apertura e' lungo e vale come avviso, prende tutta la
+   larghezza invece di restare in una colonna stretta. */
+.occhiello-testo.largo { max-width: none; }
 .sezione-scura .occhiello-testo { color: var(--text-inv-dim); }
 /* un'apertura lunga, che prende tutta la larghezza invece della sola
    colonna di lettura: la usa il bollettino, che si spiega per esteso */
@@ -1181,7 +1184,16 @@ td.oltre { font-weight: 800; }
   color: var(--lime); line-height: 1; margin-bottom: .35rem;
 }
 .obiettivi-griglia p { font-size: .94rem; color: var(--text-inv-dim); margin: 0; line-height: 1.55; }
+/* Il riquadro degli obiettivi raggiunti sta dentro alla sezione chiara dei
+   numeri: qui si stacca da loro invece di appoggiarcisi sopra. */
+.obiettivi-sotto-numeri { margin-top: 2.4rem; }
+.obiettivi-sotto-numeri .titolo-sezione { margin-bottom: 1.6rem; }
+/* Cinque voci in quattro colonne lascerebbero l'ultima sola su una riga
+   vuota: tre e due stanno meglio, e i testi qui sono piu' lunghi. */
+.obiettivi-griglia-cinque { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 @media (max-width: 980px) { .obiettivi-griglia { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 980px) { .obiettivi-griglia-cinque { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .obiettivi-griglia { grid-template-columns: 1fr; } .obiettivi { padding: 1.6rem 1.4rem; } }
 
 /* ============================================ citizen science: testo e foto */

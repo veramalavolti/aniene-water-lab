@@ -41,9 +41,11 @@
 {% endmacro %}
 
 
-{% macro testa(titolo, testo='') %}
+{% macro testa(titolo, testo='', largo=false) %}
 <h2 class="titolo-sezione">{{ titolo }}</h2>
-{% if testo %}<p class="occhiello-testo">{{ testo|t }}</p>{% endif %}
+{# «largo» serve dove il testo di apertura e' lungo e vale come avviso: in
+   una colonna stretta diventerebbe una striscia di venti righe. #}
+{% if testo %}<p class="occhiello-testo{% if largo %} largo{% endif %}">{{ testo|t }}</p>{% endif %}
 {% endmacro %}
 
 
