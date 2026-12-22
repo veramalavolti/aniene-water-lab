@@ -190,10 +190,14 @@
           <p>{{ v.testo|t }}</p>
           {% if v.get('foto') %}
           {% set d = dimensioni(v.foto) %}
+          {# Senza didascalia sotto: le immagini parlano da sole e la riga
+             spezzava il ritmo delle schede. Il testo resta in «alt», per chi
+             legge con lo schermo e per i motori di ricerca. La fonte, dove
+             serve citarla, sta in un angolo dell'immagine. #}
           <figure>
             <img src="assets/img/{{ v.foto }}" alt="{{ v.foto_descrizione|nudo }}"
                  loading="lazy"{% if d[0] %} width="{{ d[0] }}" height="{{ d[1] }}"{% endif %}>
-            <figcaption>{{ v.foto_descrizione }}</figcaption>
+            {% if v.get('fonte') %}<span class="fonte-foto">{{ v.fonte }}</span>{% endif %}
           </figure>
           {% endif %}
         </article>

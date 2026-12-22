@@ -394,7 +394,8 @@ pressioni:
       foto: foto/depuratore-roma-est.jpg
       foto_descrizione: >-
         Il depuratore di Roma Est visto dall'alto, nell'ansa dell'Aniene.
-        Immagine satellitare: Google Maps.
+      # Le immagini di Google Maps vanno pubblicate con la loro attribuzione.
+      fonte: Google Maps
     - titolo: Rifiuti di ogni tipo nel fiume
       testo: >-
         Dai rifiuti plastici agli elettrodomestici nel tratto urbano, i rifiuti
