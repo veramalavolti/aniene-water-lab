@@ -24,6 +24,25 @@ foto_apertura:
 rete:
   # In pagina resta il solo titolo: niente sopratitolo né testo di apertura.
   titolo: La rete del monitoraggio
+  # Chi ha costruito il sito e chi tiene in piedi il monitoraggio: i nomi
+  # per esteso, con il ruolo davanti, perché si capisca chi ha fatto cosa.
+  piattaforma:
+    titolo: Ringraziamenti speciali per lo sviluppo della piattaforma
+    voci:
+      - ruolo: Grafica della piattaforma e sviluppo tecnico
+        chi: Vera Malavolti (A Sud)
+      - ruolo: Testi e contenuti
+        chi: Ana Maria Pulido e Vera Malavolti (A Sud); Emanuela Fiorenza (Retake Roma)
+      - ruolo: Fotografia
+        chi: Francisco Navarrete (Collettivo L'Aquila Reale)
+      - ruolo: Comunicazione e divulgazione
+        chi: Segreteria Tecnica dei Contratti di Fiume
+      - ruolo: Coordinamento campagna 2025-2026
+        chi: Sergio Barbadoro (A.D.A APS); Ana Maria Pulido (A Sud)
+      - ruolo: Referente scientifica
+        chi: professoressa Bruna Gumiero
+      - ruolo: Moderazione della piattaforma
+        chi: A Sud
   supervisione:
     titolo: Supervisione scientifica
     testo: >-

@@ -40,10 +40,8 @@ menu:
   # è quello che pubblichiamo, la seconda chi fa il monitoraggio.
   - pagina: bollettino
     voce: Bollettino e segnalazioni
-  # In alto la voce è corta — «Incontri» — perché l'intestazione non si
-  # allunghi: il titolo per esteso resta sulla pagina.
   - pagina: incontri
-    voce: Incontri
+    voce: Collaborazioni
   - pagina: contatti
     voce: Contatti
 

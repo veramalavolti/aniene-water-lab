@@ -48,6 +48,20 @@
       </ul>
     </div>
 
+    {# Chi ha costruito la piattaforma: il ruolo e, sotto, i nomi. Una voce
+       per riga su due colonne, perché i nomi non si confondano fra loro. #}
+    <div class="grazie crediti">
+      <h3>{{ c.rete.piattaforma.titolo }}</h3>
+      <dl class="crediti-elenco">
+        {% for v in c.rete.piattaforma.voci %}
+        <div>
+          <dt>{{ v.ruolo }}</dt>
+          <dd>{{ v.chi|t }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </div>
+
     <div class="nota">
       <p><b>{{ c.rete.supervisione.titolo }}.</b> {{ c.rete.supervisione.testo|t }}</p>
     </div>
