@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/sito.css?v=4ae2d4e3">
+  <link rel="stylesheet" href="assets/css/sito.css?v=f37a7ca8">
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto principale</a>
@@ -133,34 +133,87 @@ style="object-position: center 55%">
     <h2 class="titolo-sezione">Segnala quello che vedi</h2>
 <p class="occhiello-testo largo">Ogni segnalazione che invii viene presa in visione e arricchisce la rete di monitoraggio partecipato di Aniene Water Lab. <strong>Non riceverai una mail di conferma personalizzata né un intervento immediato</strong>: le segnalazioni vengono raccolte, verificate e rielaborate in forma aggregata dalla rete, come archivio storico e strumento di monitoraggio per riconoscere criticità nuove, attivare la cooperazione tra cittadini e comunicare con le istituzioni coinvolte. Il loro utilizzo è puramente informativo e <strong>non sostituiscono in alcun modo le segnalazioni o denunce alle autorità competenti</strong>, a cui rivolgerti in caso di urgenza. Ti invitiamo a partecipare e a monitorare il territorio insieme a noi.</p>
     <div class="cs-griglia">
-      <form class="modulo" id="modulo-segnalazione" data-destinatario="segreteria@asud.net">
+      <form class="modulo" id="modulo-segnalazione" data-destinatario="segreteria@asud.net"
+            data-manca-tipo="Scegli almeno un tipo di segnalazione.">
+        <p class="modulo-intro">
+          Per inviare una segnalazione, compila i campi qui sotto.
+          <span class="modulo-obbligatori">I campi con l&#39;asterisco sono obbligatori.</span>
+        </p>
         <label>
-          <span>Il tuo nome</span>
-          <input type="text" name="nome" autocomplete="name" required>
+          <span>Data e ora <b class="obbligatorio" aria-hidden="true">*</b></span>
+          <input type="datetime-local" name="quando" required>
         </label>
+        <fieldset class="modulo-scelte">
+          <legend>Tipo di segnalazione <b class="obbligatorio" aria-hidden="true">*</b></legend>
+          <p class="modulo-aiuto">Puoi scegliere più di una voce.</p>
+          <div class="modulo-caselle">
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Discarica">
+              <span>Discarica</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Captazione o prelievo idrico sospetto">
+              <span>Captazione o prelievo idrico sospetto</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Abbandono di rifiuti">
+              <span>Abbandono di rifiuti</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Inquinamento da plastiche e microplastiche">
+              <span>Inquinamento da plastiche e microplastiche</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Rifiuti agro-zootecnici">
+              <span>Rifiuti agro-zootecnici</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Schiuma nell&#39;acqua">
+              <span>Schiuma nell&#39;acqua</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Moria di pesci">
+              <span>Moria di pesci</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Erosione delle sponde">
+              <span>Erosione delle sponde</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Odori o miasmi intensi">
+              <span>Odori o miasmi intensi</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Presenza di specie invasive">
+              <span>Presenza di specie invasive</span>
+            </label>
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="Altro">
+              <span>Altro</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="modulo-nota-campo">
+          <span class="modulo-nome-campo">Foto o video</span>
+          <p class="modulo-aiuto">Allegali all&#39;email che si apre: il sito non può caricarli da solo.</p>
+        </div>
         <label>
-          <span>La tua email</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-        <label>
-          <span>Dove l&#39;hai visto</span>
-          <input type="text" name="luogo" placeholder="Per esempio: Ponte Mammolo, sponda destra">
-        </label>
-        <label>
-          <span>Che cosa hai visto</span>
-          <textarea name="messaggio" required></textarea>
+          <span>Note</span>
+          <span class="modulo-aiuto">Scrivi qui <strong>il punto preciso</strong> — un nome di ponte, una via o le coordinate del telefono — e che cosa hai visto.</span>
+          <textarea name="note" placeholder="Per esempio: Ponte Mammolo, sponda destra. Schiuma bianca lungo la riva per una decina di metri."></textarea>
         </label>
         <div class="bottoni">
           <button class="bottone" type="submit">Prepara il messaggio</button>
         </div>
+        <p class="modulo-privacy"><strong>Informativa privacy.</strong> Le segnalazioni vengono inviate tramite mail, per evitare spam. Le informazioni inviate non vengono pubblicate e sono accessibili soltanto ai moderatori della piattaforma.</p>
         <p style="font-size:.88rem;color:var(--text-dim);margin:0">Il modulo apre il tuo programma di posta con il messaggio già pronto: il sito non invia nulla da solo e non conserva i tuoi dati.</p>
       </form>
       <div class="riquadro">
         <h3>Cosa ci aiuta di più</h3>
         <ul class="elenco-spunte">
-          <li>Il <strong>punto preciso</strong>: un nome di ponte, una via, o le coordinate del telefono.</li>
-          <li>Il <strong>giorno e l&#39;ora</strong> in cui hai visto la cosa.</li>
-          <li>Una o due <strong>fotografie</strong>, che puoi allegare all&#39;email.</li>
+          <li>Il <strong>punto preciso</strong> nelle note: un nome di ponte, una via o le coordinate del telefono. È la cosa che ci manca più spesso.</li>
+          <li><strong>Che cosa hai visto</strong>, in due righe: il colore dell&#39;acqua, l&#39;odore, quanto durava, se c&#39;era qualcuno.</li>
+          <li>Una o due <strong>fotografie</strong>, o un video: allegali all&#39;email che si apre, valgono più di una descrizione.</li>
         </ul>
         <p class="avvertenza"><strong>Se la cosa è urgente, non aspettare noi.</strong> Siamo volontarie e volontari: leggiamo i messaggi quando riusciamo e non abbiamo alcun potere di intervento o di sanzione. Davanti a uno scarico in corso, a una moria di pesci o a un rischio per le persone, chiama i <strong>Carabinieri Forestali, numero 1515</strong>, e avvisa <strong>ARPA Lazio</strong> e il Comune. Poi, se vuoi, raccontalo anche a noi: entrerà comunque nell&#39;archivio.</p>
       </div>
@@ -300,15 +353,41 @@ style="object-position: center 55%">
 (function () {
   var modulo = document.getElementById('modulo-segnalazione');
   if (!modulo) return;
+  var caselle = modulo.querySelectorAll('input[name="tipo"]');
+
+  /* Le caselle sono facoltative una per una, ma almeno una va scelta: il
+     messaggio lo dà il browser, sulla prima, come per gli altri campi. */
+  function controllaTipo() {
+    var scelta = false, i;
+    for (i = 0; i < caselle.length; i++) if (caselle[i].checked) scelta = true;
+    if (caselle.length) {
+      caselle[0].setCustomValidity(scelta ? '' : modulo.dataset.mancaTipo);
+    }
+    return scelta;
+  }
+  for (var i = 0; i < caselle.length; i++) {
+    caselle[i].addEventListener('change', controllaTipo);
+  }
+
   modulo.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (!controllaTipo()) { modulo.reportValidity(); return; }
     var d = new FormData(modulo);
+    var quando = d.get('quando') || '';
+    /* 2026-12-22T17:30 si legge male in una email: diventa 22/12/2026, 17:30 */
+    if (quando) {
+      var p = quando.split('T');
+      var g = p[0].split('-');
+      quando = g[2] + '/' + g[1] + '/' + g[0] + (p[1] ? ', ore ' + p[1] : '');
+    }
     var corpo = [
-      'Nome: ' + (d.get('nome') || ''),
-      'Email: ' + (d.get('email') || ''),
-      'Luogo: ' + (d.get('luogo') || ''),
+      'Data e ora: ' + quando,
+      'Tipo di segnalazione: ' + d.getAll('tipo').join(', '),
       '',
-      d.get('messaggio') || ''
+      'Note:',
+      d.get('note') || '',
+      '',
+      '(Se hai foto o video, allegali a questa email.)'
     ].join('\n');
     window.location.href = 'mailto:' + modulo.dataset.destinatario +
       '?subject=' + encodeURIComponent('Segnalazione sul fiume Aniene') +

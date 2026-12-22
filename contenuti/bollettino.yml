@@ -102,20 +102,53 @@ segnalazioni:
   nota: >-
     Il modulo apre il tuo programma di posta con il messaggio già pronto: il
     sito non invia nulla da solo e non conserva i tuoi dati.
+  modulo_intro: >-
+    Per inviare una segnalazione, compila i campi qui sotto.
+  obbligatori: I campi con l'asterisco sono obbligatori.
   campi:
-    nome: Il tuo nome
-    email: La tua email
-    luogo: Dove l'hai visto
-    messaggio: Che cosa hai visto
+    quando: Data e ora
+    tipo: Tipo di segnalazione
+    tipo_aiuto: Puoi scegliere più di una voce.
+    tipi:
+      - Discarica
+      - Captazione o prelievo idrico sospetto
+      - Abbandono di rifiuti
+      - Inquinamento da plastiche e microplastiche
+      - Rifiuti agro-zootecnici
+      - Schiuma nell'acqua
+      - Moria di pesci
+      - Erosione delle sponde
+      - Odori o miasmi intensi
+      - Presenza di specie invasive
+      - Altro
+    media: Foto o video
+    # Il modulo apre l'email già scritta: gli allegati li aggiunge chi scrive,
+    # perché un sito statico non può attaccare un file da solo.
+    media_aiuto: >-
+      Allegali all'email che si apre: il sito non può caricarli da solo.
+    note: Note
+    note_aiuto: >-
+      Scrivi qui **il punto preciso** — un nome di ponte, una via o le
+      coordinate del telefono — e che cosa hai visto.
+    note_esempio: 'Per esempio: Ponte Mammolo, sponda destra. Schiuma bianca lungo la riva per una decina di metri.'
     invia: Prepara il messaggio
+    manca_tipo: Scegli almeno un tipo di segnalazione.
+  privacy: >-
+    **Informativa privacy.** Le segnalazioni vengono inviate tramite mail, per
+    evitare spam. Le informazioni inviate non vengono pubblicate e sono
+    accessibili soltanto ai moderatori della piattaforma.
   consigli:
     titolo: Cosa ci aiuta di più
     voci:
       - >-
-        Il **punto preciso**: un nome di ponte, una via, o le coordinate del
-        telefono.
-      - Il **giorno e l'ora** in cui hai visto la cosa.
-      - Una o due **fotografie**, che puoi allegare all'email.
+        Il **punto preciso** nelle note: un nome di ponte, una via o le
+        coordinate del telefono. È la cosa che ci manca più spesso.
+      - >-
+        **Che cosa hai visto**, in due righe: il colore dell'acqua, l'odore,
+        quanto durava, se c'era qualcuno.
+      - >-
+        Una o due **fotografie**, o un video: allegali all'email che si apre,
+        valgono più di una descrizione.
     # Il punto che mancava: siamo un archivio, non un pronto intervento. Sta
     # nel riquadro e non nella nota in fondo, perché deve vedersi.
     avvertenza: >-

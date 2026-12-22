@@ -703,6 +703,40 @@ a.rete-card:hover .vai, .report-card:hover .report-azione {
   border-radius: var(--radius-sm); background: var(--cream-card); color: var(--text);
 }
 .modulo textarea { min-height: 140px; resize: vertical; }
+.modulo-intro { font-size: .95rem; color: var(--text-dim); margin: 0; }
+.modulo-obbligatori { display: block; font-size: .85rem; margin-top: .2rem; }
+.obbligatorio { color: var(--l5); }
+/* Le righe di aiuto sotto al nome del campo: spiegano senza gridare, e non
+   devono sembrare un'etichetta a loro volta. */
+.modulo-aiuto { font-size: .84rem; font-weight: 500; color: var(--text-dim); line-height: 1.45; margin: 0 0 .15rem; }
+.modulo-nome-campo { font-size: .88rem; font-weight: 700; color: var(--teal); display: block; margin-bottom: .3rem; }
+.modulo-nota-campo { display: grid; gap: .1rem; }
+/* Il gruppo delle caselle: niente cornice del browser, che qui farebbe
+   rumore, ma lo stesso stacco delle altre etichette. */
+.modulo-scelte { border: 0; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.modulo-scelte legend { font-size: .88rem; font-weight: 700; color: var(--teal); padding: 0; }
+.modulo-caselle {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem 1.2rem; margin-top: .35rem;
+}
+/* Il doppio nome serve: «.modulo label» impone la griglia e il grassetto a
+   tutte le etichette, e qui la casella deve stare di fianco al testo. */
+.modulo .casella {
+  display: flex; align-items: flex-start; gap: .55rem;
+  font-size: .92rem; font-weight: 500; color: var(--text);
+  line-height: 1.35; cursor: pointer;
+}
+.modulo .casella input {
+  width: 1.05rem; height: 1.05rem; margin: .1rem 0 0; flex: none;
+  accent-color: var(--verde-testo);
+}
+.modulo-privacy {
+  font-size: .84rem; line-height: 1.5; color: var(--text-dim);
+  border-top: 1px solid var(--border); padding-top: .9rem; margin: 0;
+}
+@media (max-width: 560px) {
+  .modulo-caselle { grid-template-columns: 1fr; }
+}
 
 .articolo {
   display: grid; gap: .4rem; padding: 1.5rem 1.6rem; background: var(--cream-card);

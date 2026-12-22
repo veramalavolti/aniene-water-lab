@@ -58,26 +58,42 @@
   <div class="contenitore">
     {{ parti.testa(c.segnalazioni.titolo, c.segnalazioni.intro, largo=true) }}
     <div class="cs-griglia">
-      <form class="modulo" id="modulo-segnalazione" data-destinatario="{{ c.segnalazioni.email }}">
+      <form class="modulo" id="modulo-segnalazione" data-destinatario="{{ c.segnalazioni.email }}"
+            data-manca-tipo="{{ c.segnalazioni.campi.manca_tipo }}">
+        <p class="modulo-intro">
+          {{ c.segnalazioni.modulo_intro|t }}
+          <span class="modulo-obbligatori">{{ c.segnalazioni.obbligatori }}</span>
+        </p>
         <label>
-          <span>{{ c.segnalazioni.campi.nome }}</span>
-          <input type="text" name="nome" autocomplete="name" required>
+          <span>{{ c.segnalazioni.campi.quando }} <b class="obbligatorio" aria-hidden="true">*</b></span>
+          <input type="datetime-local" name="quando" required>
         </label>
+        {# Più di una voce per volta: le caselle, non un menù a tendina. #}
+        <fieldset class="modulo-scelte">
+          <legend>{{ c.segnalazioni.campi.tipo }} <b class="obbligatorio" aria-hidden="true">*</b></legend>
+          <p class="modulo-aiuto">{{ c.segnalazioni.campi.tipo_aiuto }}</p>
+          <div class="modulo-caselle">
+            {% for v in c.segnalazioni.campi.tipi %}
+            <label class="casella">
+              <input type="checkbox" name="tipo" value="{{ v|nudo }}">
+              <span>{{ v }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="modulo-nota-campo">
+          <span class="modulo-nome-campo">{{ c.segnalazioni.campi.media }}</span>
+          <p class="modulo-aiuto">{{ c.segnalazioni.campi.media_aiuto|t }}</p>
+        </div>
         <label>
-          <span>{{ c.segnalazioni.campi.email }}</span>
-          <input type="email" name="email" autocomplete="email" required>
-        </label>
-        <label>
-          <span>{{ c.segnalazioni.campi.luogo }}</span>
-          <input type="text" name="luogo" placeholder="Per esempio: Ponte Mammolo, sponda destra">
-        </label>
-        <label>
-          <span>{{ c.segnalazioni.campi.messaggio }}</span>
-          <textarea name="messaggio" required></textarea>
+          <span>{{ c.segnalazioni.campi.note }}</span>
+          <span class="modulo-aiuto">{{ c.segnalazioni.campi.note_aiuto|t }}</span>
+          <textarea name="note" placeholder="{{ c.segnalazioni.campi.note_esempio|nudo }}"></textarea>
         </label>
         <div class="bottoni">
           <button class="bottone" type="submit">{{ c.segnalazioni.campi.invia }}</button>
         </div>
+        <p class="modulo-privacy">{{ c.segnalazioni.privacy|t }}</p>
         <p style="font-size:.88rem;color:var(--text-dim);margin:0">{{ c.segnalazioni.nota|t }}</p>
       </form>
       <div class="riquadro">
@@ -104,15 +120,41 @@
 (function () {
   var modulo = document.getElementById('modulo-segnalazione');
   if (!modulo) return;
+  var caselle = modulo.querySelectorAll('input[name="tipo"]');
+
+  /* Le caselle sono facoltative una per una, ma almeno una va scelta: il
+     messaggio lo dà il browser, sulla prima, come per gli altri campi. */
+  function controllaTipo() {
+    var scelta = false, i;
+    for (i = 0; i < caselle.length; i++) if (caselle[i].checked) scelta = true;
+    if (caselle.length) {
+      caselle[0].setCustomValidity(scelta ? '' : modulo.dataset.mancaTipo);
+    }
+    return scelta;
+  }
+  for (var i = 0; i < caselle.length; i++) {
+    caselle[i].addEventListener('change', controllaTipo);
+  }
+
   modulo.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (!controllaTipo()) { modulo.reportValidity(); return; }
     var d = new FormData(modulo);
+    var quando = d.get('quando') || '';
+    /* 2026-12-22T17:30 si legge male in una email: diventa 22/12/2026, 17:30 */
+    if (quando) {
+      var p = quando.split('T');
+      var g = p[0].split('-');
+      quando = g[2] + '/' + g[1] + '/' + g[0] + (p[1] ? ', ore ' + p[1] : '');
+    }
     var corpo = [
-      'Nome: ' + (d.get('nome') || ''),
-      'Email: ' + (d.get('email') || ''),
-      'Luogo: ' + (d.get('luogo') || ''),
+      'Data e ora: ' + quando,
+      'Tipo di segnalazione: ' + d.getAll('tipo').join(', '),
       '',
-      d.get('messaggio') || ''
+      'Note:',
+      d.get('note') || '',
+      '',
+      '(Se hai foto o video, allegali a questa email.)'
     ].join('\n');
     window.location.href = 'mailto:' + modulo.dataset.destinatario +
       '?subject=' + encodeURIComponent('Segnalazione sul fiume Aniene') +
